@@ -2,14 +2,20 @@ import 'bootstrap';
 
 /**
  * Helper interaksi global Portal Web Terpadu Desa Sukomulyo.
- * Kompatibel dengan Bootstrap 5 & Vite.
+ * Menggabungkan helper Bootstrap 5 & fitur interaktif adaptasi Bistro Elegance.
  */
+document.documentElement.classList.add('js');
+
 const DesaApp = {
     init() {
         this.initNavbarScroll();
         this.initBackToTop();
         this.initTooltips();
         this.initMobileNavAutoClose();
+        this.initFilterGroups();
+        this.initLightbox();
+        this.initDetailModal();
+        this.initReveal();
     },
 
     /**
@@ -73,6 +79,145 @@ const DesaApp = {
                 }
             });
         });
+    },
+
+    /**
+     * Filter kategori (Berita, Galeri, Potensi Desa, Layanan).
+     * Adaptasi dari Bistro Elegance [data-filter-group].
+     */
+    initFilterGroups() {
+        document.querySelectorAll('[data-filter-group]').forEach((group) => {
+            const targetSelector = group.getAttribute('data-filter-target');
+            if (!targetSelector) return;
+
+            const items = document.querySelectorAll(targetSelector);
+            const countEl = group.parentElement?.querySelector('[data-filter-count]');
+            const noun = group.getAttribute('data-filter-noun') || 'item';
+
+            const apply = (value) => {
+                let shown = 0;
+                items.forEach((item) => {
+                    const match = value === 'all' || item.getAttribute('data-category') === value;
+                    item.hidden = !match;
+                    if (match) shown += 1;
+                });
+
+                group.querySelectorAll('[data-filter]').forEach((btn) => {
+                    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === value));
+                });
+
+                if (countEl) {
+                    countEl.textContent = `Menampilkan ${shown} ${noun}`;
+                }
+            };
+
+            group.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-filter]');
+                if (btn) apply(btn.getAttribute('data-filter'));
+            });
+
+            const initialBtn = group.querySelector('[data-filter][aria-pressed="true"]');
+            apply(initialBtn ? initialBtn.getAttribute('data-filter') : 'all');
+        });
+    },
+
+    /**
+     * Lightbox galeri menggunakan native <dialog>.
+     * Adaptasi dari Bistro Elegance [data-lightbox-dialog].
+     */
+    initLightbox() {
+        const lightbox = document.querySelector('[data-lightbox-dialog]');
+        if (!lightbox || typeof lightbox.showModal !== 'function') return;
+
+        const img = lightbox.querySelector('[data-lightbox-img]');
+        const caption = lightbox.querySelector('[data-lightbox-caption]');
+        let lastTrigger = null;
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-lightbox]');
+            if (!trigger || !img) return;
+
+            const thumb = trigger.querySelector('img');
+            img.src = trigger.getAttribute('data-lightbox') || '';
+            img.alt = thumb ? thumb.alt : '';
+            if (caption) caption.textContent = trigger.getAttribute('data-caption') || '';
+            lastTrigger = trigger;
+            lightbox.showModal();
+        });
+
+        lightbox.querySelector('[data-lightbox-close]')?.addEventListener('click', () => lightbox.close());
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.close();
+        });
+        lightbox.addEventListener('close', () => lastTrigger?.focus());
+    },
+
+    /**
+     * Modal detail persyaratan / informasi menggunakan native <dialog>.
+     * Adaptasi dari Bistro Elegance [data-detail-dialog].
+     */
+    initDetailModal() {
+        const modal = document.querySelector('[data-detail-dialog]');
+        if (!modal || typeof modal.showModal !== 'function') return;
+
+        const titleEl = modal.querySelector('[data-detail-title]');
+        const listEl = modal.querySelector('[data-detail-list]');
+        let lastTrigger = null;
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-detail-trigger]');
+            if (!btn) return;
+
+            const card = btn.closest('[data-detail-card]');
+            if (!card) return;
+
+            if (titleEl) {
+                titleEl.textContent = card.querySelector('[data-detail-source-title]')?.textContent || '';
+            }
+            if (listEl) {
+                const items = Array.from(card.querySelectorAll('[data-detail-source-list] li')).map((li) => {
+                    const el = document.createElement('li');
+                    el.textContent = li.textContent;
+                    return el;
+                });
+                listEl.replaceChildren(...items);
+            }
+
+            lastTrigger = btn;
+            modal.showModal();
+        });
+
+        modal.querySelector('[data-detail-close]')?.addEventListener('click', () => modal.close());
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.close();
+        });
+        modal.addEventListener('close', () => lastTrigger?.focus());
+    },
+
+    /**
+     * Animasi muncul halus saat elemen masuk viewport.
+     */
+    initReveal() {
+        const els = document.querySelectorAll('.desa-reveal');
+        if (!els.length) return;
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                },
+                { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+            );
+
+            els.forEach((el) => io.observe(el));
+        } else {
+            els.forEach((el) => el.classList.add('is-visible'));
+        }
     },
 
     /**

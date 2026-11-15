@@ -1,0 +1,77 @@
+[33mfc99bc1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m first commit
+ .editorconfig                                      |   18 [32m+[m
+ .env.example                                       |   65 [32m+[m
+ .gitattributes                                     |   11 [32m+[m
+ .gitignore                                         |   27 [32m+[m
+ .npmrc                                             |    2 [32m+[m
+ AGENTS.md                                          |   47 [32m+[m
+ CLAUDE.md                                          |   47 [32m+[m
+ README.md                                          |   58 [32m+[m
+ app/Http/Controllers/Controller.php                |    8 [32m+[m
+ app/Models/User.php                                |   32 [32m+[m
+ app/Providers/AppServiceProvider.php               |   24 [32m+[m
+ artisan                                            |   18 [32m+[m
+ bootstrap/app.php                                  |   21 [32m+[m
+ bootstrap/cache/.gitignore                         |    2 [32m+[m
+ bootstrap/providers.php                            |    7 [32m+[m
+ composer.json                                      |   86 [32m+[m
+ composer.lock                                      | 8688 [32m++++++++++++++++++++[m
+ config/app.php                                     |  126 [32m+[m
+ config/auth.php                                    |  117 [32m+[m
+ config/cache.php                                   |  136 [32m+[m
+ config/database.php                                |  184 [32m+[m
+ config/filesystems.php                             |   80 [32m+[m
+ config/logging.php                                 |  140 [32m+[m
+ config/mail.php                                    |  118 [32m+[m
+ config/queue.php                                   |  129 [32m+[m
+ config/services.php                                |   38 [32m+[m
+ config/session.php                                 |  233 [32m+[m
+ database/.gitignore                                |    1 [32m+[m
+ database/factories/UserFactory.php                 |   45 [32m+[m
+ .../0001_01_01_000000_create_users_table.php       |   49 [32m+[m
+ .../0001_01_01_000001_create_cache_table.php       |   35 [32m+[m
+ .../0001_01_01_000002_create_jobs_table.php        |   59 [32m+[m
+ database/seeders/DatabaseSeeder.php                |   25 [32m+[m
+ package-lock.json                                  | 2349 [32m++++++[m
+ package.json                                       |   23 [32m+[m
+ phpunit.xml                                        |   36 [32m+[m
+ public/.htaccess                                   |   25 [32m+[m
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   20 [32m+[m
+ public/robots.txt                                  |    2 [32m+[m
+ resources/css/app.css                              | 1125 [32m+++[m
+ resources/js/app.js                                |  103 [32m+[m
+ resources/views/admin/dashboard.blade.php          |    0
+ .../views/components/editorial-link.blade.php      |   27 [32m+[m
+ resources/views/components/footer.blade.php        |   91 [32m+[m
+ resources/views/components/navbar.blade.php        |   76 [32m+[m
+ resources/views/components/topbar.blade.php        |    9 [32m+[m
+ resources/views/layouts/admin.blade.php            |    0
+ resources/views/layouts/app.blade.php              |   64 [32m+[m
+ resources/views/pages/e-lapor/index.blade.php      |    0
+ resources/views/pages/e-lapor/tracking.blade.php   |    0
+ resources/views/pages/e-surat/index.blade.php      |    0
+ resources/views/pages/home.blade.php               |  384 [32m+[m
+ resources/views/pages/karya-warga/index.blade.php  |    0
+ resources/views/pages/profil/index.blade.php       |    0
+ resources/views/pages/umkm/index.blade.php         |    0
+ resources/views/pages/wisata/index.blade.php       |    0
+ resources/views/welcome.blade.php                  |  223 [32m+[m
+ routes/console.php                                 |    8 [32m+[m
+ routes/web.php                                     |    7 [32m+[m
+ storage/app/.gitignore                             |    4 [32m+[m
+ storage/app/private/.gitignore                     |    2 [32m+[m
+ storage/app/public/.gitignore                      |    2 [32m+[m
+ storage/framework/.gitignore                       |   10 [32m+[m
+ storage/framework/cache/.gitignore                 |    4 [32m+[m
+ storage/framework/cache/data/.gitignore            |    2 [32m+[m
+ storage/framework/cache/locks/.gitignore           |    2 [32m+[m
+ storage/framework/sessions/.gitignore              |    2 [32m+[m
+ storage/framework/testing/.gitignore               |    2 [32m+[m
+ storage/framework/views/.gitignore                 |    2 [32m+[m
+ storage/logs/.gitignore                            |    2 [32m+[m
+ tests/Feature/ExampleTest.php                      |   19 [32m+[m
+ tests/TestCase.php                                 |   10 [32m+[m
+ tests/Unit/ExampleTest.php                         |   16 [32m+[m
+ vite.config.js                                     |   15 [32m+[m
+ 75 files changed, 15342 insertions(+)
