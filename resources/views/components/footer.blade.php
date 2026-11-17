@@ -10,6 +10,7 @@
         'umkm' => \Illuminate\Support\Facades\Route::has('umkm.index') ? route('umkm.index') : url('/#potensi-desa'),
         'karya' => \Illuminate\Support\Facades\Route::has('karya.index') ? route('karya.index') : url('/#potensi-desa'),
         'berita' => \Illuminate\Support\Facades\Route::has('berita.index') ? route('berita.index') : url('/#berita-terbaru'),
+        'galeri' => \Illuminate\Support\Facades\Route::has('galeri.index') ? route('galeri.index') : url('/#berita-terbaru'),
     ];
 @endphp
 
@@ -49,6 +50,7 @@
                                 <li><a href="{{ $routes['profil'] }}">Profil Desa</a></li>
                                 <li><a href="{{ $routes['statistik'] }}">Statistik Desa</a></li>
                                 <li><a href="{{ $routes['berita'] }}">Berita &amp; Pengumuman</a></li>
+                                <li><a href="{{ $routes['galeri'] }}">Galeri Kegiatan</a></li>
                                 <li><a href="{{ $routes['wisata'] }}">Potensi Wisata</a></li>
                             </ul>
                         </div>

@@ -675,6 +675,11 @@
     transition: box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
+.desa-official-card > div,
+.desa-sotk-staff > div {
+    min-width: 0;
+}
+
 .desa-official-card:hover {
     box-shadow: var(--card-shadow-hover);
     border-color: #CBD5E1;
@@ -820,6 +825,36 @@
     padding: 0.2rem 0.65rem;
     border-radius: 4px;
     margin-bottom: 0.45rem;
+}
+
+.desa-history-facts {
+    border-left: 3px solid var(--color-gold);
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.desa-history-fact dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+    margin-bottom: 0.2rem;
+}
+
+.desa-history-fact dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-navy);
+    line-height: 1.5;
+}
+
+.desa-history-fact dd.is-highlight {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
 }
 
 .desa-visi-mantap-grid {

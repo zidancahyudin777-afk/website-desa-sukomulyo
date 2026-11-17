@@ -3,17 +3,6 @@
 @section('title', 'Berita & Informasi Desa')
 @section('meta_description', 'Berita kegiatan, informasi pemerintahan, pembangunan, sosial budaya, serta pengumuman resmi Pemerintah Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')
 
-@include('pages.berita._data')
-
-@php
-    $beritaUtama = collect($daftarBerita)->firstWhere('is_utama', true) ?? ($daftarBerita[0] ?? null);
-    $kategoriAktif = request()->query('kategori', 'all');
-    $validKategoriSlugs = array_column($kategoriBeritaList, 'slug');
-    if (!in_array($kategoriAktif, $validKategoriSlugs, true)) {
-        $kategoriAktif = 'all';
-    }
-@endphp
-
 @section('content')
 
     {{-- ================================================================
@@ -43,7 +32,7 @@
     <section id="berita-utama" class="section-padding pb-4" aria-labelledby="sorotan-title">
         <div class="container">
             {{-- Pemberitahuan Status Konten Pratinjau / DEMO jika belum ada rilis resmi --}}
-            @if (count($beritaImageFiles) === 0)
+            @if (! $adaFotoAsli)
                 <div class="desa-info-card mb-4 desa-reveal">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                         <span class="desa-info-card-kicker mb-0">Status Publikasi Berita</span>
@@ -119,31 +108,31 @@
                     <h2 id="daftar-berita-title" class="editorial-title mb-0">Daftar Berita &amp; Artikel Terbaru</h2>
                 </div>
                 <div class="col-lg-5 text-lg-end">
-                    <span class="small fw-semibold text-muted-gov" data-filter-count>
-                        Menampilkan {{ count($daftarBerita) }} berita
+                    <span class="small fw-semibold text-muted-gov" >
+                        Menampilkan {{ $paginator->count() }} dari {{ $paginator->total() }} berita
                     </span>
                 </div>
             </div>
 
             {{-- Filter Kategori Berita --}}
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-4 mb-4 hairline-bottom">
-                <div class="desa-filter-bar" role="toolbar" aria-label="Filter kategori berita" data-filter-group data-filter-target=".js-berita-item" data-filter-noun="berita">
-                    @foreach ($kategoriBeritaList as $kat)
-                        <button
-                            type="button"
-                            class="desa-filter-btn"
-                            data-filter="{{ $kat['slug'] }}"
-                            aria-pressed="{{ $kategoriAktif === $kat['slug'] ? 'true' : 'false' }}">
+                <nav class="desa-filter-bar" aria-label="Filter kategori berita">
+                    @foreach ($kategoriList as $kat)
+                        <a
+                            href="{{ $kat['slug'] === 'all' ? route('berita.index') : route('berita.index', ['kategori' => $kat['slug']]) }}#daftar-berita"
+                            class="desa-filter-btn text-decoration-none"
+                            aria-pressed="{{ $kategoriAktif === $kat['slug'] ? 'true' : 'false' }}"
+                            @if ($kategoriAktif === $kat['slug']) aria-current="true" @endif>
                             {{ $kat['label'] }}
-                        </button>
+                        </a>
                     @endforeach
-                </div>
+                </nav>
             </div>
 
             {{-- Grid Kartu Berita --}}
             <div class="row g-4">
-                @forelse ($daftarBerita as $berita)
-                    <div class="col-md-6 col-lg-4 js-berita-item desa-reveal" data-category="{{ $berita['kategori_slug'] }}">
+                @forelse ($paginator->items() as $berita)
+                    <div class="col-md-6 col-lg-4 desa-reveal">
                         <article class="desa-news-card">
                             <a href="{{ route('berita.show', ['slug' => $berita['slug']]) }}" class="desa-news-card-thumb">
                                 <img src="{{ $berita['gambar'] }}" alt="{{ $berita['judul'] }}" loading="lazy">
@@ -195,22 +184,36 @@
             </div>
 
             {{-- Navigasi Pagination --}}
+            @if ($paginator->total() > 0)
             <nav class="mt-5 pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3" aria-label="Navigasi halaman daftar berita">
                 <span class="small text-muted-gov">
-                    Halaman <strong>1</strong> dari <strong>1</strong> ({{ count($daftarBerita) }} publikasi)
+                    Halaman <strong>{{ $paginator->currentPage() }}</strong> dari <strong>{{ $paginator->lastPage() }}</strong> ({{ $paginator->total() }} publikasi)
                 </span>
-                <ul class="desa-pagination">
-                    <li>
-                        <span class="desa-page-link is-disabled" aria-disabled="true">&larr; Sebelumnya</span>
-                    </li>
-                    <li>
-                        <a href="{{ route('berita.index') }}" class="desa-page-link is-active" aria-current="page">1</a>
-                    </li>
-                    <li>
-                        <span class="desa-page-link is-disabled" aria-disabled="true">Berikutnya &rarr;</span>
-                    </li>
-                </ul>
+                @if ($paginator->hasPages())
+                    <ul class="desa-pagination">
+                        <li>
+                            @if ($paginator->onFirstPage())
+                                <span class="desa-page-link is-disabled" aria-disabled="true">&larr; Sebelumnya</span>
+                            @else
+                                <a href="{{ $paginator->previousPageUrl() }}#daftar-berita" class="desa-page-link" rel="prev">&larr; Sebelumnya</a>
+                            @endif
+                        </li>
+                        @foreach (range(1, $paginator->lastPage()) as $nomor)
+                            <li>
+                                <a href="{{ $paginator->url($nomor) }}#daftar-berita" class="desa-page-link {{ $nomor === $paginator->currentPage() ? 'is-active' : '' }}" @if ($nomor === $paginator->currentPage()) aria-current="page" @endif>{{ $nomor }}</a>
+                            </li>
+                        @endforeach
+                        <li>
+                            @if ($paginator->hasMorePages())
+                                <a href="{{ $paginator->nextPageUrl() }}#daftar-berita" class="desa-page-link" rel="next">Berikutnya &rarr;</a>
+                            @else
+                                <span class="desa-page-link is-disabled" aria-disabled="true">Berikutnya &rarr;</span>
+                            @endif
+                        </li>
+                    </ul>
+                @endif
             </nav>
+            @endif
         </div>
     </section>
 
@@ -232,7 +235,7 @@
             </div>
 
             <div class="row g-4">
-                @foreach ($daftarPengumumanResmi as $edaran)
+                @foreach ($pengumuman as $edaran)
                     <div class="col-lg-4 desa-reveal">
                         <article class="desa-info-card d-flex flex-column justify-content-between">
                             <div>

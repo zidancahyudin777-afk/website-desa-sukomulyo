@@ -1,39 +1,5 @@
 @extends('layouts.app')
 
-@include('pages.berita._data')
-
-@php
-    $safeSlug = isset($slug) ? preg_replace('/[^a-z0-9-]/', '', strtolower((string) $slug)) : '';
-    $artikel = collect($daftarBerita)->firstWhere('slug', $safeSlug);
-
-    if (!$artikel) {
-        $judulFallback = ucwords(str_replace('-', ' ', $safeSlug ?: 'detail-publikasi-desa'));
-        $artikel = [
-            'slug' => $safeSlug ?: 'detail-publikasi-desa',
-            'judul' => $judulFallback,
-            'kategori' => 'Pemerintahan',
-            'kategori_slug' => 'pemerintahan',
-            'tanggal' => 'Contoh Publikasi (DEMO)',
-            'is_demo' => true,
-            'penulis' => 'Pengelola Sistem Informasi Desa Suko Mulyo',
-            'sumber' => 'Pratinjau Artikel Portal Pemerintah Desa Suko Mulyo',
-            'gambar' => $getBeritaPhoto(0) ?? $makeSvgPlaceholder('INFORMASI DESA', $judulFallback, 'Desa Suko Mulyo • Kecamatan Sepaku'),
-            'ringkasan' => 'Halaman pratinjau detail berita pada portal resmi Pemerintah Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.',
-            'isi' => [
-                'Halaman ini merupakan tampilan detail artikel berstatus DEMO pada portal resmi Pemerintah Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.',
-                'Untuk menjaga akurasi informasi publik, isi berita, tanggal kegiatan, dan kutipan resmi hanya akan dipublikasikan berdasarkan rilis arsip resmi Pemerintah Desa Suko Mulyo.',
-            ],
-            'catatan_resmi' => 'Konten ini berstatus DEMO (Contoh Struktur Halaman Detail Berita).',
-        ];
-    }
-
-    $beritaTerkait = collect($daftarBerita)
-        ->reject(fn ($item) => $item['slug'] === $artikel['slug'])
-        ->take(3)
-        ->values()
-        ->all();
-@endphp
-
 @section('title', $artikel['judul'])
 @section('meta_description', $artikel['ringkasan'])
 
@@ -184,7 +150,7 @@
                         <span class="desa-info-card-kicker d-block">Telusuri Kategori</span>
                         <h3 class="h5 text-navy mb-3">Kategori Berita Desa</h3>
                         <div class="d-flex flex-wrap gap-2">
-                            @foreach ($kategoriBeritaList as $kat)
+                            @foreach ($kategoriList as $kat)
                                 <a
                                     href="{{ $kat['slug'] === 'all' ? route('berita.index') : route('berita.index', ['kategori' => $kat['slug']]) }}#daftar-berita"
                                     class="desa-filter-btn text-decoration-none {{ $artikel['kategori_slug'] === $kat['slug'] ? 'is-active' : '' }}">

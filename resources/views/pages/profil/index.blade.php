@@ -8,67 +8,6 @@
     $profilFiles = glob(public_path('images/profil/*.{jpg,jpeg,png,webp}'), GLOB_BRACE) ?: [];
     $profilImage = count($profilFiles) ? asset('images/profil/' . basename($profilFiles[0])) : null;
 
-    /* A. Kronologi Sejarah Resmi Desa Suko Mulyo (Sumber: Dokumen Sejarah Desa Suko Mulyo, 4 Oktober 2024) */
-    $tahapanSejarah = $tahapanSejarah ?? [
-        [
-            'periode' => '1968',
-            'judul' => 'SK Gubernur Kalimantan Timur Nomor 57/TH-Pem/1968',
-            'deskripsi' => 'Berawal dari Surat Keputusan Gubernur Provinsi Kalimantan Timur Nomor 57/TH-Pem/1968 tentang penyerahan tanah seluas 30.000 Ha yang terletak di Sepaku dan Kampung Semoi, Kecamatan Balikpapan Seberang, Kotamadya Balikpapan untuk diperuntukkan bagi penempatan para transmigran.',
-        ],
-        [
-            'periode' => '1975–1984',
-            'judul' => 'Periode Penempatan Transmigrasi di Sepaku dan Semoi',
-            'deskripsi' => 'Penempatan transmigrasi dimulai pada 26 Agustus 1975 di Desa Bukit Raya (sebelumnya Desa Sepaku 1) dan terus didatangkan setiap tahun secara berangsur hingga berakhir pada tahun 1984 di Desa Wonosari (dulunya Desa Semoi 4), dengan masing-masing desa berjumlah 500 Kepala Keluarga (KK) asal Jawa Timur. Dari 8 desa yang ada, total keseluruhan transmigran mencapai 4.000 KK dan setiap desa dipimpin oleh seorang Kepala Unit Permukiman Transmigrasi (Ka. UPT).',
-        ],
-        [
-            'periode' => '4 Oktober 1982',
-            'judul' => 'Kedatangan Warga Pertama dari Kabupaten Ponorogo di Semoi 3',
-            'deskripsi' => 'Kedatangan warga transmigran pertama kalinya di Desa Semoi 3 berasal dari Kabupaten Ponorogo tepat pada tanggal 4 Oktober 1982. Momen bersejarah inilah yang kemudian ditetapkan sebagai Hari Jadi Desa Suko Mulyo.',
-        ],
-        [
-            'periode' => '1988',
-            'judul' => 'Perubahan Administrasi Wilayah ke Kabupaten Pasir',
-            'deskripsi' => 'Kecamatan Balikpapan Seberang—termasuk di dalamnya wilayah yang ada di Sepaku dan Semoi—diserahkan oleh Kotamadya Balikpapan kepada Kabupaten Pasir (kini Kabupaten Paser), dan nama Kecamatan Balikpapan Seberang diubah menjadi Kecamatan Penajam.',
-        ],
-        [
-            'periode' => '1996 (25 September 1996)',
-            'judul' => 'Kecamatan Sepaku Menjadi Kecamatan Definitif',
-            'deskripsi' => 'Berdasarkan Peraturan Pemerintah Republik Indonesia Nomor 38 Tahun 1996 tentang Pembentukan 13 (Tiga Belas) Kecamatan di wilayah Provinsi Daerah Tingkat I Kalimantan Timur (Pasal 8 Ayat 1), Kecamatan Sepaku ditetapkan terdiri dari 8 desa dan 4 kelurahan yang sebelumnya bagian dari Kecamatan Penajam Kabupaten Dati II Pasir dengan luas wilayah 11.732,36 km². Pada 25 September 1996, Sepaku diresmikan menjadi Kecamatan Sepaku Kabupaten Dati II Pasir oleh Gubernur Kepala Daerah Tk. I Kaltim H.M. Ardans, SH.',
-        ],
-        [
-            'periode' => '1998',
-            'judul' => 'Perubahan Nama Desa Semoi 3 Menjadi Desa Suko Mulyo',
-            'deskripsi' => 'Berdasarkan hasil musyawarah warga masyarakat Desa Semoi 3 serta digagas oleh Kepala Desa Pertama yang bernama Untung Wityo Carito, nama Desa Semoi 3 diubah menjadi Desa Suko Mulyo. Nama ini berasal dari Bahasa Jawa, yaitu "Suko" yang berarti "Suka" dan "Mulyo" yang berarti "Mulya", yang mencerminkan kehidupan yang sejahtera dan makmur.',
-        ],
-        [
-            'periode' => '1999 (5 Maret 1999)',
-            'judul' => 'Penetapan Perubahan Nama Desa Melalui SK Gubernur Nomor 10 Tahun 1999',
-            'deskripsi' => 'Melalui Surat Keputusan Gubernur Kepala Daerah Tingkat I Kalimantan Timur Nomor 10 Tahun 1999 tanggal 5 Maret 1999 tentang Penetapan Perubahan Nama-nama Desa dalam Wilayah Kecamatan Sepaku Kabupaten Daerah Tingkat II Pasir, perubahan nama Desa Semoi III menjadi Desa Suko Mulyo bersama 7 desa lainnya resmi ditetapkan secara administratif.',
-        ],
-        [
-            'periode' => '2002',
-            'judul' => 'Pembentukan Kabupaten Penajam Paser Utara (UU Nomor 7 Tahun 2002)',
-            'deskripsi' => 'Melalui perjuangan masyarakat yang terhimpun dalam Tim Sukses Wilayah Utara Menuju Kabupaten, terbentuklah Pemerintah Kabupaten Penajam Paser Utara secara yuridis formal berdasarkan Undang-Undang Nomor 7 Tahun 2002. Empat kecamatan—yakni Kecamatan Penajam, Waru, Babulu, dan Sepaku—resmi menjadi satu dalam wilayah Kabupaten Penajam Paser Utara sebagai Kabupaten ke-13 di Provinsi Kalimantan Timur.',
-        ],
-        [
-            'periode' => '2024 (1 Februari & 4 Oktober 2024)',
-            'judul' => 'Penetapan 4 Oktober sebagai Hari Jadi Desa Suko Mulyo',
-            'deskripsi' => 'Pada 1 Februari 2024 diadakan Musyawarah Desa yang dipimpin Kepala Desa Bapak H. Mustain B., S.Pd.I mengenai penentuan Hari Jadi Desa. Disepakati tanggal 4 Oktober sebagai Hari Jadi Desa Suko Mulyo berdasarkan pertama kalinya warga transmigrasi menginjakkan kaki di Desa Suko Mulyo (dulunya Semoi 3), sehingga peringatan pertama pada tahun 2024 menandai usia Desa Suko Mulyo yang ke-42 tahun.',
-        ],
-    ];
-
-    /* Daftar Perubahan Nama 8 Desa di Kecamatan Sepaku berdasarkan SK Gubernur Kaltim No. 10 Tahun 1999 */
-    $perubahanNamaDesa = [
-        ['lama' => 'Desa Sepaku I', 'baru' => 'Desa Bukit Raya'],
-        ['lama' => 'Desa Sepaku II', 'baru' => 'Desa Suka Raja'],
-        ['lama' => 'Desa Sepaku III', 'baru' => 'Desa Tengin Baru'],
-        ['lama' => 'Desa Sepaku IV', 'baru' => 'Desa Bumi Harapan'],
-        ['lama' => 'Desa Semoi I', 'baru' => 'Desa Argo Mulyo'],
-        ['lama' => 'Desa Semoi II', 'baru' => 'Desa Semoi Dua'],
-        ['lama' => 'Desa Semoi III', 'baru' => 'Desa Suko Mulyo'],
-        ['lama' => 'Desa Semoi IV', 'baru' => 'Desa Wono Sari'],
-    ];
-
     /* B. Data Visi & Misi Resmi Pemerintah Desa Suko Mulyo */
     $visiUtama = 'SUKO MULYO MANTAP';
     $visiPenjelasan = 'Mandiri, Amanah, Nyaman, Transparan, Agamis, dan Profesional';
@@ -225,150 +164,37 @@
     </nav>
 
     {{-- ================================================================
-         2. SEJARAH DESA
+         2. SEJARAH SINGKAT DESA
          ================================================================ --}}
     <section id="sejarah" class="section-padding" aria-labelledby="sejarah-title">
         <div class="container">
-            <div class="row g-4 g-lg-5 align-items-start">
-                {{-- Kolom Kiri: Pengantar & Timeline Sejarah Resmi --}}
+            <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-7 desa-reveal">
-                    <span class="editorial-eyebrow">Sejarah &amp; Asal-Usul Desa</span>
+                    <span class="editorial-eyebrow">Sejarah Singkat</span>
                     <h2 id="sejarah-title" class="editorial-title mb-3">Sejarah Desa Suko Mulyo</h2>
-                    <p class="editorial-lead mb-4">
-                        Berdasarkan buku dokumen resmi <strong>&ldquo;Sejarah Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara&rdquo;</strong> (ditetapkan pada 4 Oktober 2024), pembentukan Desa Suko Mulyo berakar dari program penempatan transmigrasi di wilayah Sepaku dan Kampung Semoi hingga tumbuh menjadi desa definitif yang maju dan mandiri.
+                    <p class="editorial-lead mb-3">
+                        Desa Suko Mulyo merupakan desa yang berada di Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur. Desa ini memiliki sejarah yang berkaitan dengan perkembangan kawasan transmigrasi di wilayah Sepaku dan Semoi.
                     </p>
-
-                    <div class="desa-info-card mb-4">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                            <span class="desa-info-card-kicker mb-0">Makna Nama &amp; Hari Jadi Desa</span>
-                            <span class="desa-news-badge">Hari Jadi: 4 Oktober 1982</span>
-                        </div>
-                        <h3 class="h5 text-navy mb-2">Dari Desa Semoi 3 Menjadi Desa Suko Mulyo</h3>
-                        <p class="desa-info-card-text mb-2">
-                            Kedatangan warga transmigran pertama asal <strong>Kabupaten Ponorogo, Jawa Timur</strong> di <strong>Desa Semoi 3</strong> pada tanggal <strong>4 Oktober 1982</strong> menjadi tonggak awal berdirinya pemukiman masyarakat. Melalui musyawarah warga tahun 1998 yang digagas oleh Kepala Desa Pertama, <strong>Bapak Untung Wityo Carito</strong>, nama Desa Semoi 3 diubah menjadi <strong>Desa Suko Mulyo</strong>.
-                        </p>
-                        <p class="desa-info-card-text mb-0">
-                            Nama <strong>&ldquo;Suko Mulyo&rdquo;</strong> berasal dari Bahasa Jawa, yaitu <em>&ldquo;Suko&rdquo;</em> yang berarti <strong>&ldquo;Suka&rdquo;</strong> dan <em>&ldquo;Mulyo&rdquo;</em> yang berarti <strong>&ldquo;Mulya&rdquo;</strong>, yang mencerminkan cita-cita kehidupan masyarakat yang sejahtera dan makmur.
-                        </p>
-                    </div>
-
-                    {{-- Timeline Kronologi Sejarah Desa (1968 - 2024) --}}
-                    <div class="desa-history-timeline" role="list" aria-label="Kronologi Sejarah Desa Suko Mulyo">
-                        @foreach ($tahapanSejarah as $tahap)
-                            <article class="desa-history-item" role="listitem">
-                                <span class="desa-history-year">{{ $tahap['periode'] }}</span>
-                                <h3 class="h6 fw-bold text-navy mb-2">{{ $tahap['judul'] }}</h3>
-                                <p class="small text-muted-gov mb-0">{{ $tahap['deskripsi'] }}</p>
-                            </article>
-                        @endforeach
-                    </div>
+                    <p class="editorial-lead mb-0">
+                        Desa Suko Mulyo sebelumnya dikenal dengan nama Desa Semoi III dan kemudian mengalami perubahan nama berdasarkan SK Gubernur Kalimantan Timur Nomor 10 Tahun 1999 tanggal 5 Maret 1999.
+                    </p>
                 </div>
 
-                {{-- Kolom Kanan: Visual Kantor Desa, Tabel Identitas, & Arsip SK Gubernur 1999 --}}
                 <div class="col-lg-5 desa-reveal">
-                    <div class="desa-profile-visual mb-4">
-                        @if ($profilImage)
-                            <img src="{{ $profilImage }}" alt="Foto Kantor Pemerintah Desa Suko Mulyo" class="img-fluid w-100" style="aspect-ratio: 4/3; object-fit: cover;">
-                        @else
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" class="w-100 d-block" role="img" aria-label="Placeholder Visual Kantor Kepala Desa Suko Mulyo">
-                                <rect width="600" height="400" fill="#EAF4FC"/>
-                                <path d="M0 310 Q160 275 320 305 T600 290 L600 400 L0 400 Z" fill="#D5E6F5"/>
-                                <polygon points="300,115 160,195 440,195" fill="#193B65"/>
-                                <rect x="185" y="195" width="230" height="125" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-                                <rect x="175" y="320" width="250" height="10" fill="#193B65"/>
-                                <rect x="210" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="255" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="333" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="378" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="282" y="245" width="36" height="75" fill="#193B65"/>
-                                <line x1="130" y1="130" x2="130" y2="330" stroke="#193B65" stroke-width="3"/>
-                                <rect x="131" y="130" width="32" height="10" fill="#D93829"/>
-                                <rect x="131" y="140" width="32" height="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-                            </svg>
-                        @endif
-                        <div class="desa-profile-badge-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            @if ($profilImage)
-                                <span class="small fw-semibold text-navy">Dokumentasi Kantor Desa Suko Mulyo</span>
-                            @else
-                                <span class="small fw-semibold text-navy">Kantor Kepala Desa Suko Mulyo</span>
-                                <span class="desa-stat-status">Placeholder Visual</span>
-                            @endif
+                    <dl class="desa-history-facts mb-0">
+                        <div class="desa-history-fact">
+                            <dt>Nama Sebelumnya</dt>
+                            <dd>Desa Semoi III</dd>
                         </div>
-                    </div>
-
-                    {{-- Tabel Identitas Administrasi & Sejarah --}}
-                    <div class="desa-table-card mb-4">
-                        <table class="table mb-0">
-                            <thead>
-                                <tr>
-                                    <th colspan="2">Identitas &amp; Tonggak Sejarah Desa</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-muted-gov" style="width: 44%;">Nama Resmi Desa</td>
-                                    <td class="fw-semibold text-navy">Desa Suko Mulyo</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Nama Sebelumnya</td>
-                                    <td class="fw-semibold">Desa Semoi 3 (Semoi III)</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Hari Jadi Desa</td>
-                                    <td class="fw-semibold text-navy">4 Oktober 1982</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Penetapan Hari Jadi</td>
-                                    <td class="fw-medium">Musyawarah Desa, 1 Februari 2024</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Kepala Desa Pertama</td>
-                                    <td class="fw-semibold">Untung Wityo Carito</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Kepala Desa Saat Ini</td>
-                                    <td class="fw-semibold text-navy">Mustain B., S.Pd.I</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Dasar Perubahan Nama</td>
-                                    <td class="fw-medium">SK Gubernur Kaltim No. 10 Tahun 1999 (5 Maret 1999)</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Kecamatan</td>
-                                    <td class="fw-semibold">Sepaku (PP No. 38 Tahun 1996)</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Kabupaten</td>
-                                    <td class="fw-semibold">Penajam Paser Utara (UU No. 7 Tahun 2002)</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-muted-gov">Provinsi</td>
-                                    <td class="fw-semibold">Kalimantan Timur</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    {{-- Tabel Arsip SK Gubernur Nomor 10 Tahun 1999 --}}
-                    <div class="desa-table-card">
-                        <table class="table mb-0">
-                            <thead>
-                                <tr>
-                                    <th colspan="2">Lampiran SK Gubernur Kaltim No. 10 Tahun 1999 (5 Maret 1999)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($perubahanNamaDesa as $item)
-                                    <tr @if ($item['baru'] === 'Desa Suko Mulyo') class="table-light" @endif>
-                                        <td class="text-muted-gov">{{ $loop->iteration }}. {{ $item['lama'] }}</td>
-                                        <td class="{{ $item['baru'] === 'Desa Suko Mulyo' ? 'fw-bold text-navy' : 'fw-medium' }}">
-                                            &rarr; {{ $item['baru'] }}
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                        <div class="desa-history-fact">
+                            <dt>Perubahan Nama</dt>
+                            <dd>SK Gubernur Kalimantan Timur No. 10 Tahun 1999, 5 Maret 1999</dd>
+                        </div>
+                        <div class="desa-history-fact">
+                            <dt>Hari Jadi Desa</dt>
+                            <dd class="is-highlight">4 Oktober 1982</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
         </div>
@@ -548,7 +374,7 @@
 
                 <div class="row g-3">
                     @foreach ($unsurSekretariat as $unit)
-                        <div class="col-md-4">
+                        <div class="col-md-6 col-lg-4">
                             <article class="desa-sotk-unit">
                                 <div>
                                     <div class="d-flex align-items-center gap-3 mb-2">
@@ -598,7 +424,7 @@
 
                 <div class="row g-3">
                     @foreach ($unsurPelaksanaTeknis as $unit)
-                        <div class="col-md-4">
+                        <div class="col-md-6 col-lg-4">
                             <article class="desa-sotk-unit">
                                 <div>
                                     <div class="d-flex align-items-center gap-3 mb-2">
@@ -657,7 +483,7 @@
 
                 <div class="row g-3">
                     @foreach ($unsurKewilayahan as $kadus)
-                        <div class="col-md-4">
+                        <div class="col-md-6 col-lg-4">
                             <article class="desa-official-card">
                                 <span class="desa-official-avatar" style="width: 50px; height: 50px;" aria-hidden="true">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
