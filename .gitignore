@@ -1,4 +1,7 @@
 *.log
+*.bak
+*.sqlite.bak
+database/*.bak
 .DS_Store
 .env
 .env.backup

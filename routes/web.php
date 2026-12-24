@@ -1,11 +1,40 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BeritaController as AdminBeritaController;
+use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
+use App\Http\Controllers\Admin\HeroController as AdminHeroController;
+use App\Http\Controllers\Admin\KaryaWargaController as AdminKaryaWargaController;
+use App\Http\Controllers\Admin\LaporController as AdminLaporController;
+use App\Http\Controllers\Admin\PasswordController as AdminPasswordController;
+use App\Http\Controllers\Admin\SuratController as AdminSuratController;
+use App\Http\Controllers\Admin\UmkmController as AdminUmkmController;
+use App\Http\Controllers\Admin\WisataController as AdminWisataController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\GaleriController;
+use App\Http\Controllers\LayananController;
+use App\Http\Controllers\PotensiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('pages.home');
+    $utama = \App\Models\Berita::published()->where('is_utama', true)->first()
+        ?? \App\Models\Berita::published()->first();
+
+    return view('pages.home', [
+        'beritaUtama' => $utama,
+        'beritaLainnya' => \App\Models\Berita::published()
+            ->when($utama, fn ($q) => $q->where('id', '!=', $utama->id))
+            ->take(3)
+            ->get(),
+        'potensi' => [
+            'wisata' => \App\Models\Wisata::published()->latest('id')->first(),
+            'umkm' => \App\Models\Umkm::published()->latest('id')->first(),
+            'karya' => \App\Models\KaryaWarga::published()->latest('id')->first(),
+        ],
+        'heroSlides' => \App\Models\HeroSlide::published()->get(),
+    ]);
 })->name('home');
 
 Route::get('/profil', function () {
@@ -18,3 +47,71 @@ Route::get('/berita/{slug}', [BeritaController::class, 'show'])
     ->name('berita.show');
 
 Route::get('/galeri', [GaleriController::class, 'index'])->name('galeri.index');
+
+Route::get('/layanan/e-surat', [LayananController::class, 'esurat'])->name('esurat.index');
+Route::post('/layanan/e-surat', [LayananController::class, 'submitEsurat'])
+    ->middleware('throttle:esurat')
+    ->name('esurat.store');
+
+Route::get('/layanan/e-lapor', [LayananController::class, 'elapor'])->name('elapor.index');
+Route::post('/layanan/e-lapor', [LayananController::class, 'submitElapor'])
+    ->middleware('throttle:elapor')
+    ->name('elapor.store');
+Route::get('/layanan/e-lapor/lacak', [LayananController::class, 'trackingElapor'])
+    ->middleware('throttle:tracking')
+    ->name('elapor.tracking');
+
+Route::get('/potensi/wisata', [PotensiController::class, 'wisata'])->name('wisata.index');
+Route::get('/potensi/umkm', [PotensiController::class, 'umkm'])->name('umkm.index');
+Route::get('/potensi/karya-warga', [PotensiController::class, 'karya'])->name('karya.index');
+Route::view('/kebijakan-privasi', 'pages.privasi.index')->name('privasi.index');
+
+/* Panel Administrasi Resmi (Dilindungi Auth + AdminMiddleware + Rate Limiter) */
+Route::get('/admin/login', [AdminController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AdminController::class, 'login'])
+    ->middleware('throttle:admin-login')
+    ->name('admin.login.attempt');
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
+    Route::get('/surat', [AdminSuratController::class, 'index'])->name('surat.index');
+    Route::get('/surat/{surat}', [AdminSuratController::class, 'show'])->name('surat.show');
+    Route::patch('/surat/{surat}', [AdminSuratController::class, 'update'])->name('surat.update');
+
+    Route::get('/lapor', [AdminLaporController::class, 'index'])->name('lapor.index');
+    Route::get('/lapor/{pengaduan}', [AdminLaporController::class, 'show'])->name('lapor.show');
+    Route::patch('/lapor/{pengaduan}', [AdminLaporController::class, 'update'])->name('lapor.update');
+    Route::patch('/pengaduan/{pengaduan}', [AdminLaporController::class, 'update'])->name('pengaduan.update');
+
+    Route::get('/password', [AdminPasswordController::class, 'edit'])->name('password.edit');
+    Route::put('/password', [AdminPasswordController::class, 'update'])->name('password.update');
+    Route::get('/audit-log', [AuditLogController::class, 'index'])->name('audit.index');
+
+    Route::resource('admins', AdminUserController::class)
+        ->parameters(['admins' => 'adminUser'])
+        ->except(['show']);
+    Route::get('/admins/{adminUser}/reset-password', [AdminUserController::class, 'resetPasswordForm'])
+        ->name('admins.reset-password');
+    Route::patch('/admins/{adminUser}/reset-password', [AdminUserController::class, 'resetPassword'])
+        ->name('admins.reset-password.update');
+    Route::resource('berita', AdminBeritaController::class)
+        ->parameters(['berita' => 'berita'])
+        ->except(['show']);
+    Route::resource('hero', AdminHeroController::class)
+        ->parameters(['hero' => 'hero'])
+        ->except(['show']);
+    Route::resource('galeri', AdminGaleriController::class)
+        ->parameters(['galeri' => 'galeri'])
+        ->except(['show']);
+    Route::resource('wisata', AdminWisataController::class)
+        ->parameters(['wisata' => 'wisata'])
+        ->except(['show']);
+    Route::resource('umkm', AdminUmkmController::class)
+        ->parameters(['umkm' => 'umkm'])
+        ->except(['show']);
+    Route::resource('karya-warga', AdminKaryaWargaController::class)
+        ->names('karya')
+        ->parameters(['karya-warga' => 'karya'])
+        ->except(['show']);
+});

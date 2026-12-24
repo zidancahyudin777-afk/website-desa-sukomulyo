@@ -1,0 +1,107 @@
+@extends('layouts.app')
+
+@section('title', 'Lacak Tiket E-Lapor')
+@section('meta_description', 'Lacak status penanganan laporan atau aspirasi warga Desa Suko Mulyo menggunakan nomor tiket E-Lapor.')
+
+@section('content')
+
+    <x-page-header
+        title="Lacak Status Tiket E-Lapor"
+        lead="Masukkan nomor tiket pengaduan untuk memantau perkembangan verifikasi dan tindak lanjut dari Pemerintah Desa Suko Mulyo."
+        :breadcrumbs="[['label' => 'E-Lapor', 'url' => route('elapor.index')], ['label' => 'Lacak Tiket']]"
+    />
+
+    <nav class="desa-subnav" aria-label="Navigasi pelacakan E-Lapor">
+        <div class="container py-2">
+            <div class="konten-filter-bar">
+                <a href="{{ route('elapor.index') }}" class="konten-filter-chip">&larr; Buat Laporan Baru</a>
+                <a href="#pencarian-tiket" class="konten-filter-chip is-active">Lacak Tiket</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="pencarian-tiket" class="home-section" aria-labelledby="lacak-title">
+        <div class="container">
+            <div class="tracking-wrap">
+                <div class="layanan-form-panel mb-4 reveal">
+                    <span class="home-eyebrow">Pencarian Tiket</span>
+                    <h2 id="lacak-title" class="h4 font-editorial text-navy mb-3">Masukkan Nomor Tiket Laporan</h2>
+
+                    <form action="{{ route('elapor.tracking') }}" method="GET" class="row g-3 align-items-end">
+                        <div class="col-sm-8">
+                            <label for="tiket" class="form-label fw-semibold small text-navy">Nomor Tiket Pengaduan</label>
+                            <input type="text" id="tiket" name="tiket" value="{{ $kodeInput }}" class="form-control" placeholder="LPR-20261224-ABCD1234" required>
+                        </div>
+                        <div class="col-sm-4">
+                            <button type="submit" class="btn btn-gov-primary w-100">Lacak Tiket</button>
+                        </div>
+                    </form>
+                </div>
+
+                @if ($hasil)
+                    @php
+                        $statusBadge = match (strtolower($hasil['status'])) {
+                            'selesai' => 'badge-status--success',
+                            'sedang diproses' => 'badge-status--info',
+                            'ditolak' => 'badge-status--danger',
+                            default => 'badge-status--warning',
+                        };
+                    @endphp
+                    <div class="layanan-form-panel reveal">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 hairline-bottom">
+                            <div>
+                                <span class="tracking-dl-label">Nomor Tiket</span>
+                                <h3 class="h5 font-editorial text-navy mb-0">{{ $hasil['tiket'] }}</h3>
+                            </div>
+                            <span class="badge-status {{ $statusBadge }}">{{ $hasil['status'] }}</span>
+                        </div>
+
+                        <div class="tracking-result-grid">
+                            <div>
+                                <span class="tracking-dl-label">Judul Laporan</span>
+                                <p class="tracking-dl-value fw-semibold text-navy">{{ $hasil['judul'] }}</p>
+                            </div>
+                            <div>
+                                <span class="tracking-dl-label">Kategori</span>
+                                <p class="tracking-dl-value">{{ $hasil['kategori'] }}</p>
+                            </div>
+                            <div>
+                                <span class="tracking-dl-label">Lokasi</span>
+                                <p class="tracking-dl-value">{{ $hasil['lokasi'] }}</p>
+                            </div>
+                            <div>
+                                <span class="tracking-dl-label">Pelapor</span>
+                                <p class="tracking-dl-value">{{ $hasil['pelapor'] }}</p>
+                            </div>
+                            <div>
+                                <span class="tracking-dl-label">Tanggal Masuk</span>
+                                <p class="tracking-dl-value">{{ $hasil['tanggal'] }}</p>
+                            </div>
+                            <div class="pt-2" style="grid-column: 1 / -1;">
+                                <span class="tracking-dl-label">Tanggapan / Catatan Petugas</span>
+                                <p class="tracking-dl-value text-muted-gov">{{ $hasil['catatan'] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @elseif ($tidakDitemukan)
+                    <div class="layanan-notice-strip reveal" role="status">
+                        <svg class="layanan-notice-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                        <div>
+                            <h3 class="h6 fw-bold text-navy mb-1">Nomor Tiket &ldquo;{{ $kodeInput }}&rdquo; Tidak Terdaftar</h3>
+                            <p class="small text-muted-gov mb-2">
+                                Nomor tiket tidak terdaftar. Periksa kembali kode Anda atau hubungi kantor desa.
+                            </p>
+                            <a href="{{ route('elapor.index') }}" class="home-text-link">
+                                <span>Buat Laporan Baru</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </section>
+
+@endsection

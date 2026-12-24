@@ -144,6 +144,9 @@
     {{-- ================================================================
          1. PAGE HERO & BREADCRUMB
          ================================================================ --}}
+    {{-- ================================================================
+         1. PAGE HERO & BREADCRUMB
+         ================================================================ --}}
     <x-page-header
         title="Profil Pemerintah Desa Suko Mulyo"
         lead="Informasi resmi mengenai sejarah desa (4 Oktober 1982 – sekarang), visi dan misi &ldquo;SUKO MULYO MANTAP&rdquo;, Struktur Organisasi dan Tata Kerja (SOTK) Pemerintah Desa, serta data wilayah di Kecamatan Sepaku, Kabupaten Penajam Paser Utara."
@@ -166,21 +169,21 @@
     {{-- ================================================================
          2. SEJARAH SINGKAT DESA
          ================================================================ --}}
-    <section id="sejarah" class="section-padding" aria-labelledby="sejarah-title">
+    <section id="sejarah" class="home-section" aria-labelledby="sejarah-title">
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
-                <div class="col-lg-7 desa-reveal">
-                    <span class="editorial-eyebrow">Sejarah Singkat</span>
-                    <h2 id="sejarah-title" class="editorial-title mb-3">Sejarah Desa Suko Mulyo</h2>
-                    <p class="editorial-lead mb-3">
+                <div class="col-lg-7 reveal">
+                    <span class="home-eyebrow">Sejarah Singkat</span>
+                    <h2 id="sejarah-title" class="home-section-title mb-3">Sejarah Desa Suko Mulyo</h2>
+                    <p class="editorial-lead mb-3" style="max-width: 65ch;">
                         Desa Suko Mulyo merupakan desa yang berada di Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur. Desa ini memiliki sejarah yang berkaitan dengan perkembangan kawasan transmigrasi di wilayah Sepaku dan Semoi.
                     </p>
-                    <p class="editorial-lead mb-0">
+                    <p class="editorial-lead mb-0" style="max-width: 65ch;">
                         Desa Suko Mulyo sebelumnya dikenal dengan nama Desa Semoi III dan kemudian mengalami perubahan nama berdasarkan SK Gubernur Kalimantan Timur Nomor 10 Tahun 1999 tanggal 5 Maret 1999.
                     </p>
                 </div>
 
-                <div class="col-lg-5 desa-reveal">
+                <div class="col-lg-5 reveal">
                     <dl class="desa-history-facts mb-0">
                         <div class="desa-history-fact">
                             <dt>Nama Sebelumnya</dt>
@@ -203,299 +206,176 @@
     {{-- ================================================================
          3. VISI DAN MISI
          ================================================================ --}}
-    <section id="visi-misi" class="section-padding bg-surface hairline-top hairline-bottom" aria-labelledby="visimisi-title">
+    <section id="visi-misi" class="home-section home-section--soft" aria-labelledby="visimisi-title">
         <div class="container">
-            <div class="row g-4 align-items-end mb-5">
-                <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Arah Pembangunan Desa</span>
-                    <h2 id="visimisi-title" class="editorial-title mb-0">Visi dan Misi Pemerintah Desa Suko Mulyo</h2>
-                </div>
-                <div class="col-lg-5">
-                    <p class="text-muted-gov mb-0">
-                        Landasan penyelenggaraan pemerintahan, pembangunan perekonomian kerakyatan, pemberdayaan SDM, serta pembinaan kemasyarakatan Desa Suko Mulyo.
-                    </p>
-                </div>
-            </div>
+            <x-section-header
+                eyebrow="Arah Pembangunan"
+                title="Visi dan Misi Pemerintah Desa"
+                id="visimisi-title"
+                desc="Landasan penyelenggaraan pemerintahan, perekonomian kerakyatan, pemberdayaan SDM, dan kemasyarakatan." />
 
-            <div class="row g-4 align-items-stretch">
-                {{-- Kartu Visi: "SUKO MULYO MANTAP" --}}
-                <div class="col-lg-5 desa-reveal">
-                    <article class="desa-service-card">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <span class="desa-service-icon-box" aria-hidden="true">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
-                                    <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/>
-                                </svg>
-                            </span>
-                            <div>
-                                <span class="desa-info-card-kicker mb-0">Visi Pemerintah Desa</span>
-                                <h3 class="h4 mb-0">Visi Desa Suko Mulyo</h3>
-                            </div>
-                        </div>
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="col-lg-5 reveal">
+                    <div class="profil-visi-panel mb-4">
+                        <span class="home-eyebrow text-gold">Visi Pemerintah Desa</span>
+                        <blockquote class="profil-visi-quote">&ldquo;{{ $visiUtama }}&rdquo;</blockquote>
+                        <p class="profil-visi-sub">{{ $visiPenjelasan }}</p>
+                    </div>
 
-                        <div class="p-3 p-md-4 rounded-2 bg-surface border mb-4 text-center">
-                            <span class="small fw-bold text-uppercase text-primary d-block mb-1" style="letter-spacing: 0.08em;">Rumusan Visi</span>
-                            <blockquote class="font-editorial h3 text-navy fw-bold mb-2">
-                                &ldquo;{{ $visiUtama }}&rdquo;
-                            </blockquote>
-                            <p class="small fw-semibold text-muted-gov mb-0">
-                                ({{ $visiPenjelasan }})
-                            </p>
-                        </div>
-
-                        <span class="desa-info-card-kicker mb-2">Nilai Dasar &ldquo;MANTAP&rdquo;</span>
-                        <div class="desa-visi-mantap-grid mb-3">
-                            @foreach ($akronimMantap as $item)
-                                <div class="desa-visi-pill">
-                                    <span class="desa-visi-letter" aria-hidden="true">{{ $item['huruf'] }}</span>
-                                    <div>
-                                        <strong class="d-block small text-navy lh-sm">{{ $item['kata'] }}</strong>
-                                        <span class="text-muted-gov" style="font-size: 0.74rem;">{{ $item['makna'] }}</span>
-                                    </div>
+                    <div class="profil-mantap-grid">
+                        @foreach ($akronimMantap as $item)
+                            <div class="profil-mantap-item">
+                                <span class="profil-mantap-letter" aria-hidden="true">{{ $item['huruf'] }}</span>
+                                <div>
+                                    <strong class="d-block small text-navy">{{ $item['kata'] }}</strong>
+                                    <span class="text-muted-gov d-block" style="font-size: 0.82rem; line-height: 1.4;">{{ $item['makna'] }}</span>
                                 </div>
-                            @endforeach
-                        </div>
-
-                        <p class="small text-muted-gov mb-0 mt-auto">
-                            Sumber: Dokumen Resmi Visi dan Misi Pemerintah Desa Suko Mulyo.
-                        </p>
-                    </article>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
-                {{-- Daftar 4 Butir Misi --}}
-                <div class="col-lg-7 desa-reveal">
-                    <article class="desa-service-card">
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                            <div>
-                                <span class="desa-info-card-kicker mb-0">Misi Pemerintah Desa</span>
-                                <h3 class="h4 mb-0">4 Butir Misi Desa Suko Mulyo</h3>
-                            </div>
-                            <span class="desa-news-badge">4 Misi Utama</span>
-                        </div>
-
-                        <p class="small text-muted-gov mb-3">
-                            Untuk mewujudkan visi <strong>&ldquo;SUKO MULYO MANTAP&rdquo;</strong>, Pemerintah Desa Suko Mulyo menetapkan empat misi strategis sebagai berikut:
-                        </p>
-
-                        <ol class="home-service-steps mb-0">
-                            @foreach ($misiDesa as $misi)
-                                <li>
-                                    <strong>Misi {{ $loop->iteration }}</strong>
-                                    <span class="text-dark" style="font-size: 0.92rem; line-height: 1.65;">{{ $misi }}</span>
-                                </li>
-                            @endforeach
-                        </ol>
-                    </article>
+                <div class="col-lg-7 reveal">
+                    <h3 class="h5 font-editorial text-navy mb-3">4 Butir Misi Strategis</h3>
+                    <ol class="profil-misi-list">
+                        @foreach ($misiDesa as $misi)
+                            <li>
+                                <strong class="profil-misi-title">Misi {{ sprintf('%02d', $loop->iteration) }}</strong>
+                                <p class="profil-misi-text">{{ $misi }}</p>
+                            </li>
+                        @endforeach
+                    </ol>
                 </div>
             </div>
         </div>
     </section>
 
     {{-- ================================================================
-         4. STRUKTUR PEMERINTAHAN DESA (BAGAN SOTK)
+         4. STRUKTUR PEMERINTAHAN DESA (SOTK HIERARKIS)
          ================================================================ --}}
-    <section id="struktur-pemerintahan" class="section-padding" aria-labelledby="struktur-title">
+    @php
+        $inisial = function (?string $nama): string {
+            if (! $nama) return '—';
+            $parts = preg_split('/\s+/u', trim($nama)) ?: [];
+            return mb_strtoupper(mb_substr($parts[0] ?? '', 0, 1) . mb_substr($parts[1] ?? '', 0, 1));
+        };
+    @endphp
+    <section id="struktur-pemerintahan" class="home-section" aria-labelledby="struktur-title">
         <div class="container">
-            <div class="row g-4 align-items-end mb-5">
-                <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Organisasi &amp; Tata Kerja (SOTK)</span>
-                    <h2 id="struktur-title" class="editorial-title mb-0">Struktur Pemerintahan Desa Suko Mulyo</h2>
-                </div>
-                <div class="col-lg-5">
-                    <p class="text-muted-gov mb-0">
-                        Bagan Struktur Organisasi dan Tata Kerja Pemerintah Desa Suko Mulyo berdasarkan data resmi perangkat desa yang telah diverifikasi.
-                    </p>
-                </div>
+            <x-section-header
+                eyebrow="Organisasi & Tata Kerja"
+                title="Struktur Pemerintahan Desa Suko Mulyo"
+                id="struktur-title"
+                desc="Susunan pimpinan, sekretariat, pelaksana teknis, dan pelaksana kewilayahan Desa Suko Mulyo." />
+
+            {{-- Pimpinan Puncak: 3 Panel Horizontal --}}
+            <div class="profil-lead-grid reveal">
+                <article class="profil-lead-item is-gold">
+                    <span class="profil-avatar" aria-hidden="true">{{ $inisial($pimpinanDesa['kepala_desa']['nama']) }}</span>
+                    <div>
+                        <span class="desa-official-role">{{ $pimpinanDesa['kepala_desa']['jabatan'] }}</span>
+                        <h3 class="desa-official-name">{{ $pimpinanDesa['kepala_desa']['nama'] }}</h3>
+                        <p class="desa-official-meta">{{ $pimpinanDesa['kepala_desa']['keterangan'] }}</p>
+                    </div>
+                </article>
+
+                <article class="profil-lead-item">
+                    <span class="profil-avatar" aria-hidden="true">{{ $inisial($pimpinanDesa['sekretaris_desa']['nama']) }}</span>
+                    <div>
+                        <span class="desa-official-role">{{ $pimpinanDesa['sekretaris_desa']['jabatan'] }}</span>
+                        <h3 class="desa-official-name">{{ $pimpinanDesa['sekretaris_desa']['nama'] }}</h3>
+                        <p class="desa-official-meta">{{ $pimpinanDesa['sekretaris_desa']['keterangan'] }}</p>
+                    </div>
+                </article>
+
+                <article class="profil-lead-item">
+                    <span class="profil-avatar is-soft" aria-hidden="true">BP</span>
+                    <div>
+                        <span class="desa-official-role">Badan Permusyawaratan Desa (BPD)</span>
+                        <h3 class="desa-official-name">Lembaga Permusyawaratan Desa</h3>
+                        <p class="desa-official-meta">Mitra kerja pemerintahan &amp; pengawasan desa</p>
+                    </div>
+                </article>
             </div>
 
-            {{-- Tingkat 1: Kepala Desa & Mitra Musyawarah (BPD) --}}
-            <div class="row g-4 justify-content-center align-items-stretch mb-2">
-                <div class="col-md-6 col-lg-5 desa-reveal">
-                    <article class="desa-official-card desa-official-card--gold">
-                        <span class="desa-official-avatar" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/><path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <span class="desa-official-role">{{ $pimpinanDesa['kepala_desa']['jabatan'] }}</span>
-                            <h3 class="desa-official-name">{{ $pimpinanDesa['kepala_desa']['nama'] }}</h3>
-                            <p class="desa-official-meta">{{ $pimpinanDesa['kepala_desa']['keterangan'] }}</p>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col-md-6 col-lg-5 desa-reveal">
-                    <article class="desa-official-card">
-                        <span class="desa-official-avatar" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <span class="desa-official-role">Badan Permusyawaratan Desa (BPD)</span>
-                            <h3 class="desa-official-name">Lembaga Permusyawaratan Desa</h3>
-                            <p class="desa-official-meta">Mitra kerja pemerintahan &amp; pengawasan desa</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            <div class="desa-sotk-connector d-none d-md-block" aria-hidden="true"></div>
-
-            {{-- Tingkat 2: Sekretaris Desa --}}
-            <div class="row g-4 justify-content-center mb-4">
-                <div class="col-md-7 col-lg-5 desa-reveal">
-                    <article class="desa-official-card desa-official-card--lead">
-                        <span class="desa-official-avatar" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <span class="desa-official-role">{{ $pimpinanDesa['sekretaris_desa']['jabatan'] }}</span>
-                            <h3 class="desa-official-name">{{ $pimpinanDesa['sekretaris_desa']['nama'] }}</h3>
-                            <p class="desa-official-meta">{{ $pimpinanDesa['sekretaris_desa']['keterangan'] }}</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            {{-- Tingkat 3A: Unsur Sekretariat Desa (Kepala Urusan / Kaur & Staf Kaur) --}}
-            <div class="desa-sotk-group mb-4 desa-reveal">
-                <div class="desa-sotk-group-header flex-wrap">
+            {{-- Unsur Sekretariat Desa --}}
+            <div class="profil-sotk-panel reveal">
+                <div class="profil-sotk-panel-head">
                     <div>
                         <span class="desa-info-card-kicker mb-0">Unsur Sekretariat Desa</span>
-                        <h3 class="h5 text-navy mb-0">Kepala Urusan (Kaur) &amp; Staf Sekretariat</h3>
+                        <h3 class="h5 font-editorial text-navy mb-0">Kepala Urusan (Kaur) &amp; Staf Sekretariat</h3>
                     </div>
-                    <span class="desa-stat-status">Di Bawah Koordinasi Sekretaris Desa</span>
+                    <span class="small text-muted-gov">Koordinasi Sekretaris Desa</span>
                 </div>
-
-                <div class="row g-3">
+                <div class="profil-sotk-rows">
                     @foreach ($unsurSekretariat as $unit)
-                        <div class="col-md-6 col-lg-4">
-                            <article class="desa-sotk-unit">
-                                <div>
-                                    <div class="d-flex align-items-center gap-3 mb-2">
-                                        <span class="desa-official-avatar" style="width: 48px; height: 48px;" aria-hidden="true">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <span class="desa-official-role">{{ $unit['jabatan'] }}</span>
-                                            <h4 class="desa-official-name mb-0">{{ $unit['nama'] }}</h4>
-                                        </div>
-                                    </div>
-                                    <p class="desa-official-meta">{{ $unit['bidang'] }}</p>
-                                </div>
-
+                        <div class="profil-sotk-person">
+                            <span class="profil-avatar is-soft" aria-hidden="true">{{ $inisial($unit['nama']) }}</span>
+                            <div>
+                                <span class="desa-official-role">{{ $unit['jabatan'] }}</span>
+                                <h4 class="desa-official-name">{{ $unit['nama'] }}</h4>
+                                <p class="desa-official-meta">{{ $unit['bidang'] }}</p>
                                 @if ($unit['staf_nama'])
-                                    <div class="desa-sotk-staff">
-                                        <span class="desa-sotk-staff-avatar" aria-hidden="true">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <span class="d-block text-uppercase fw-bold text-primary" style="font-size: 0.68rem; letter-spacing: 0.04em;">
-                                                {{ $unit['staf_jabatan'] }}
-                                            </span>
-                                            <strong class="small text-navy">{{ $unit['staf_nama'] }}</strong>
-                                        </div>
+                                    <div class="profil-sotk-staff-line">
+                                        {{ $unit['staf_jabatan'] }}: <strong>{{ $unit['staf_nama'] }}</strong>
                                     </div>
                                 @endif
-                            </article>
+                            </div>
                         </div>
                     @endforeach
                 </div>
             </div>
 
-            {{-- Tingkat 3B: Unsur Pelaksana Teknis (Kepala Seksi / Kasi & Staf Kasi) --}}
-            <div class="desa-sotk-group mb-4 desa-reveal">
-                <div class="desa-sotk-group-header flex-wrap">
+            {{-- Unsur Pelaksana Teknis --}}
+            <div class="profil-sotk-panel reveal">
+                <div class="profil-sotk-panel-head">
                     <div>
                         <span class="desa-info-card-kicker mb-0">Unsur Pelaksana Teknis</span>
-                        <h3 class="h5 text-navy mb-0">Kepala Seksi (Kasi) &amp; Staf Pelaksana Teknis</h3>
+                        <h3 class="h5 font-editorial text-navy mb-0">Kepala Seksi (Kasi) &amp; Staf Pelaksana Teknis</h3>
                     </div>
-                    <span class="desa-stat-status">Pelaksana Operasional Pemerintahan &amp; Layanan</span>
+                    <span class="small text-muted-gov">Pelaksana Operasional &amp; Layanan</span>
                 </div>
-
-                <div class="row g-3">
+                <div class="profil-sotk-rows">
                     @foreach ($unsurPelaksanaTeknis as $unit)
-                        <div class="col-md-6 col-lg-4">
-                            <article class="desa-sotk-unit">
-                                <div>
-                                    <div class="d-flex align-items-center gap-3 mb-2">
-                                        <span class="desa-official-avatar" style="width: 48px; height: 48px;" aria-hidden="true">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <span class="desa-official-role">{{ $unit['jabatan'] }}</span>
-                                            @if ($unit['nama'])
-                                                <h4 class="desa-official-name mb-0">{{ $unit['nama'] }}</h4>
-                                            @else
-                                                <h4 class="desa-official-name text-muted-gov mb-0">Jabatan {{ $unit['jabatan'] }}</h4>
-                                                <span class="desa-stat-status mt-1">Nama Pejabat Belum Tercantum</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <p class="desa-official-meta">{{ $unit['bidang'] }}</p>
-                                </div>
-
+                        <div class="profil-sotk-person">
+                            <span class="profil-avatar is-soft" aria-hidden="true">{{ $inisial($unit['nama']) }}</span>
+                            <div>
+                                <span class="desa-official-role">{{ $unit['jabatan'] }}</span>
+                                <h4 class="desa-official-name {{ $unit['nama'] ? '' : 'text-muted-gov' }}">
+                                    {{ $unit['nama'] ?? 'Jabatan ' . $unit['jabatan'] . ' (Belum tercantum)' }}
+                                </h4>
+                                <p class="desa-official-meta">{{ $unit['bidang'] }}</p>
                                 @if ($unit['staf_nama'])
-                                    <div class="desa-sotk-staff">
-                                        <span class="desa-sotk-staff-avatar" aria-hidden="true">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <span class="d-block text-uppercase fw-bold text-primary" style="font-size: 0.68rem; letter-spacing: 0.04em;">
-                                                {{ $unit['staf_jabatan'] }}
-                                            </span>
-                                            <strong class="small text-navy">{{ $unit['staf_nama'] }}</strong>
-                                        </div>
+                                    <div class="profil-sotk-staff-line">
+                                        {{ $unit['staf_jabatan'] }}: <strong>{{ $unit['staf_nama'] }}</strong>
                                     </div>
                                 @else
-                                    <div class="desa-sotk-staff">
-                                        <span class="small text-muted-gov">Pelayanan langsung oleh Kepala Seksi Pelayanan</span>
-                                    </div>
+                                    <div class="profil-sotk-staff-line">Pelayanan langsung oleh Kepala Seksi Pelayanan</div>
                                 @endif
-                            </article>
+                            </div>
                         </div>
                     @endforeach
                 </div>
             </div>
 
-            {{-- Tingkat 4: Unsur Pelaksana Kewilayahan (Kepala Dusun I, II, III) --}}
-            <div class="desa-sotk-group desa-reveal">
-                <div class="desa-sotk-group-header flex-wrap">
+            {{-- Unsur Pelaksana Kewilayahan --}}
+            <div class="profil-sotk-panel mb-0 reveal">
+                <div class="profil-sotk-panel-head">
                     <div>
                         <span class="desa-info-card-kicker mb-0">Unsur Pelaksana Kewilayahan</span>
-                        <h3 class="h5 text-navy mb-0">Kepala Dusun (Dusun I, Dusun II, dan Dusun III)</h3>
+                        <h3 class="h5 font-editorial text-navy mb-0">Kepala Dusun (Dusun I, Dusun II, dan Dusun III)</h3>
                     </div>
-                    <span class="desa-stat-status">Koordinasi Wilayah &amp; Kemasyarakatan Dusun</span>
+                    <span class="small text-muted-gov">Koordinasi Wilayah Dusun</span>
                 </div>
-
-                <div class="row g-3">
+                <div class="profil-sotk-rows">
                     @foreach ($unsurKewilayahan as $kadus)
-                        <div class="col-md-6 col-lg-4">
-                            <article class="desa-official-card">
-                                <span class="desa-official-avatar" style="width: 50px; height: 50px;" aria-hidden="true">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-                                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-                                    </svg>
-                                </span>
-                                <div>
-                                    <span class="desa-official-role">{{ $kadus['jabatan'] }}</span>
-                                    <h4 class="desa-official-name">{{ $kadus['nama'] }}</h4>
-                                    <p class="desa-official-meta">{{ $kadus['wilayah'] }}</p>
-                                </div>
-                            </article>
+                        <div class="profil-sotk-person">
+                            <span class="profil-avatar is-soft" aria-hidden="true">{{ $inisial($kadus['nama']) }}</span>
+                            <div>
+                                <span class="desa-official-role">{{ $kadus['jabatan'] }}</span>
+                                <h4 class="desa-official-name">{{ $kadus['nama'] }}</h4>
+                                <p class="desa-official-meta">{{ $kadus['wilayah'] }}</p>
+                            </div>
                         </div>
                     @endforeach
                 </div>
@@ -504,42 +384,34 @@
     </section>
 
     {{-- ================================================================
-         5. DEMOGRAFI & GEOGRAFIS (DATA WILAYAH DAN KEPENDUDUKAN)
+         5. DEMOGRAFI & GEOGRAFIS (STRIP METRIK + 2 TABEL RAPI)
          ================================================================ --}}
-    <section id="data-wilayah" class="section-padding bg-surface hairline-top hairline-bottom" aria-labelledby="wilayah-title">
+    <section id="data-wilayah" class="home-section home-section--soft" aria-labelledby="wilayah-title">
         <div class="container">
-            <div class="row g-4 align-items-end mb-5">
-                <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Demografi &amp; Geografis</span>
-                    <h2 id="wilayah-title" class="editorial-title mb-0">Data Wilayah dan Kependudukan</h2>
-                </div>
-                <div class="col-lg-5">
-                    <p class="text-muted-gov mb-0">
-                        Informasi kondisi geografis, batas administratif, serta komposisi demografi masyarakat Desa Suko Mulyo, Kecamatan Sepaku.
-                    </p>
-                </div>
-            </div>
+            <x-section-header
+                eyebrow="Demografi & Geografis"
+                title="Data Wilayah dan Kependudukan"
+                id="wilayah-title"
+                desc="Ringkasan kondisi geografis, batas administratif, dan kependudukan Desa Suko Mulyo." />
 
-            {{-- Layout Ringkasan Informasi Geografis & Demografi --}}
-            <div class="row g-4 mb-4">
+            {{-- Strip 4 Metrik Ringkas --}}
+            <div class="profil-kpi-strip reveal">
                 @foreach ($ringkasanWilayah as $info)
-                    <div class="col-sm-6 col-lg-3 desa-reveal">
-                        <article class="desa-info-card">
-                            <span class="desa-info-card-kicker">{{ $info['kategori'] }}</span>
-                            <h3 class="h6 fw-bold text-navy mb-2">{{ $info['judul'] }}</h3>
-                            <div class="mb-2">
-                                <span class="desa-stat-status">{{ $info['nilai'] }}</span>
-                            </div>
-                            <p class="small text-muted-gov mb-0">{{ $info['keterangan'] }}</p>
-                        </article>
+                    <div class="profil-kpi-cell">
+                        <div class="profil-kpi-value">
+                            {{ str_starts_with($info['nilai'], 'Menunggu') ? '—' : $info['nilai'] }}
+                        </div>
+                        <div class="profil-kpi-label">{{ $info['judul'] }}</div>
+                        @if (str_starts_with($info['nilai'], 'Menunggu'))
+                            <span class="small text-muted-gov d-block mt-1">Menunggu verifikasi data</span>
+                        @endif
                     </div>
                 @endforeach
             </div>
 
-            {{-- Tabel Batas Wilayah, Luas Wilayah & Tabel Kependudukan --}}
+            {{-- Tabel Geografis & Demografi --}}
             <div class="row g-4">
-                {{-- Tabel Geografis & Batas Wilayah --}}
-                <div class="col-lg-6 desa-reveal">
+                <div class="col-lg-6 reveal">
                     <div class="desa-table-card h-100">
                         <table class="table mb-0">
                             <thead>
@@ -577,8 +449,7 @@
                     </div>
                 </div>
 
-                {{-- Tabel Demografi & Kependudukan --}}
-                <div class="col-lg-6 desa-reveal">
+                <div class="col-lg-6 reveal">
                     <div class="desa-table-card h-100">
                         <table class="table mb-0">
                             <thead>
@@ -620,34 +491,29 @@
     </section>
 
     {{-- ================================================================
-         6. PETA WILAYAH DESA
+         6. PETA WILAYAH DESA (7/12 Peta + 5/12 Panel Info)
          ================================================================ --}}
-    <section id="peta-wilayah" class="section-padding" aria-labelledby="peta-title">
+    <section id="peta-wilayah" class="home-section" aria-labelledby="peta-title">
         <div class="container">
-            <div class="row g-4 align-items-end mb-5">
-                <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Lokasi &amp; Kewilayahan</span>
-                    <h2 id="peta-title" class="editorial-title mb-0">Peta Wilayah &amp; Orientasi Lokasi</h2>
-                </div>
-                <div class="col-lg-5">
-                    <p class="text-muted-gov mb-0">
-                        Menampilkan lokasi umum wilayah Kecamatan Sepaku, Kabupaten Penajam Paser Utara. Titik koordinat spesifik Kantor Desa Suko Mulyo menunggu verifikasi resmi.
-                    </p>
-                </div>
-            </div>
+            <x-section-header
+                eyebrow="Lokasi & Kewilayahan"
+                title="Peta Wilayah & Orientasi Lokasi"
+                id="peta-title"
+                desc="Lokasi umum Kecamatan Sepaku, Kabupaten Penajam Paser Utara." />
 
             <div class="row g-4 align-items-stretch">
-                <div class="col-lg-8 desa-reveal">
+                <div class="col-lg-7 reveal">
                     <div class="desa-map-frame h-100 d-flex flex-column">
                         <iframe
                             class="desa-map-embed flex-grow-1"
+                            style="height: 340px;"
                             title="Peta Umum Wilayah Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur"
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"
                             src="https://www.google.com/maps?q=Kecamatan+Sepaku+Kabupaten+Penajam+Paser+Utara+Kalimantan+Timur&output=embed">
                         </iframe>
                         <div class="desa-profile-badge-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <span class="small">Lokasi umum Kecamatan Sepaku (Titik koordinat Kantor Desa menunggu verifikasi)</span>
+                            <span class="small">Lokasi umum Kecamatan Sepaku</span>
                             <a href="https://www.google.com/maps/search/?api=1&query=Kecamatan+Sepaku+Penajam+Paser+Utara+Kalimantan+Timur" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-primary text-decoration-none">
                                 Buka di Google Maps &rarr;
                             </a>
@@ -655,16 +521,16 @@
                     </div>
                 </div>
 
-                <div class="col-lg-4 desa-reveal">
+                <div class="col-lg-5 reveal">
                     <div class="home-office h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <span class="desa-info-card-kicker">Keterangan Peta &amp; Lokasi</span>
+                            <span class="desa-info-card-kicker">Keterangan Lokasi</span>
                             <h3 class="h5 text-navy mb-3">Kantor Pemerintah Desa Suko Mulyo</h3>
                             <dl class="mb-4">
                                 <dt>Wilayah Administratif</dt>
                                 <dd>Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur</dd>
                                 <dt>Status Titik Koordinat</dt>
-                                <dd>Menunggu verifikasi titik koordinat resmi Kantor Pemerintah Desa Suko Mulyo</dd>
+                                <dd>Menunggu verifikasi titik koordinat resmi Kantor Desa</dd>
                                 <dt>Alamat Lengkap Kantor</dt>
                                 <dd class="mb-0">Menunggu data alamat resmi</dd>
                             </dl>
@@ -672,7 +538,7 @@
 
                         <div class="pt-3 hairline-top">
                             <a href="{{ route('home') }}#layanan-publik" class="btn btn-gov-primary w-100">
-                                Akses Layanan Daring Desa
+                                Akses Layanan Desa
                             </a>
                         </div>
                     </div>

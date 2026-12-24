@@ -2,21 +2,26 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Beranda') — Portal Resmi Pemerintah Desa Sukomulyo</title>
+    <title>@yield('title', 'Beranda') — Desa Sukomulyo</title>
     <meta name="description" content="@yield('meta_description', 'Portal Web Terpadu Pemerintah Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur. Informasi publik, layanan E-Surat, dan E-Lapor.')">
     <meta name="keywords" content="@yield('meta_keywords', 'Desa Sukomulyo, Kecamatan Sepaku, Penajam Paser Utara, Kalimantan Timur, Pemerintah Desa, E-Surat, E-Lapor')">
     <meta name="author" content="Pemerintah Desa Sukomulyo">
 
     {{-- Open Graph Dasar --}}
     <meta property="og:locale" content="id_ID">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title', 'Beranda') — Pemerintah Desa Sukomulyo">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:url" content="{{ request()->url() }}">
+    <meta property="og:title" content="@yield('title', 'Beranda') — Desa Sukomulyo">
     <meta property="og:description" content="@yield('meta_description', 'Portal Web Terpadu Pemerintah Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')">
+    <meta property="og:image" content="@yield('og_image', asset('images/logo/logo-ppu.png'))">
 
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 
     {{-- Font Resmi: Lora (Editorial Serif) & Plus Jakarta Sans (UI/Body) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

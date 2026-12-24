@@ -1,6 +1,10 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "./ornaments.css";
 @import "./bistro-components.css";
+@import "./home-redesign.css";
+@import "./profil-redesign.css";
+@import "./konten-redesign.css";
+@import "./layanan-admin-redesign.css";
 
 /* ==========================================================================
    PORTAL WEB TERPADU DESA SUKOMULYO
@@ -21,6 +25,16 @@
     --color-border: #E2E8F0;
     --color-muted: #52657A;
     --color-navy-deep: #122B4A;
+
+    /* Status Colors (DESIGN.md) */
+    --color-success: #166534;
+    --color-success-bg: #DCFCE7;
+    --color-warning: #8A6116;
+    --color-warning-bg: #FEF9EC;
+    --color-danger: #991B1B;
+    --color-danger-bg: #FEE2E2;
+    --color-info: #1E40AF;
+    --color-info-bg: #EAF4FC;
 
     /* Tipografi */
     --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
@@ -70,6 +84,12 @@ body {
 
 .site-main {
     flex: 1 0 auto;
+    overflow-wrap: break-word;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 h1, h2, h3,
@@ -181,6 +201,35 @@ a {
     background-color: var(--color-navy) !important;
 }
 
+.badge-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.badge-status--success {
+    color: var(--color-success);
+    background: var(--color-success-bg);
+}
+
+.badge-status--warning {
+    color: var(--color-warning);
+    background: var(--color-warning-bg);
+}
+
+.badge-status--danger {
+    color: var(--color-danger);
+    background: var(--color-danger-bg);
+}
+
+.badge-status--info {
+    color: var(--color-info);
+    background: var(--color-info-bg);
+}
+
 /* ==========================================================================
    Tombol Resmi
    ========================================================================== */
@@ -251,46 +300,75 @@ a {
 }
 
 .navbar-logo {
-    width: 42px;
-    height: 42px;
+    width: auto;
+    height: 46px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.gov-crest-img {
+    width: auto;
+    height: 50px;
     object-fit: contain;
     flex-shrink: 0;
 }
 
 .site-navbar .nav-link {
     position: relative;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--color-dark);
-    padding: 0.45rem 0.25rem;
-    margin-inline: 0.65rem;
+    padding: 0.5rem 0.25rem;
+    margin-inline: 0.45rem;
+    white-space: nowrap;
     background-color: transparent;
-    transition: color var(--transition-base);
+    border-bottom: 0;
+    transition: color 190ms ease-out;
 }
 
-.site-navbar .nav-link::after {
+@media (min-width: 1200px) {
+    .site-navbar .nav-link {
+        font-size: 0.9rem;
+        margin-inline: 0.6rem;
+    }
+}
+
+.site-navbar .nav-link::after,
+.site-navbar .nav-link.dropdown-toggle::after {
     content: "";
+    display: block;
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2px;
-    background-color: var(--color-gold);
+    width: 100%;
+    height: 3px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--color-navy);
+    vertical-align: baseline;
     transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform var(--transition-base);
+    transform-origin: center;
+    transition: transform 180ms ease-out, background-color 180ms ease-out;
 }
 
 .site-navbar .nav-link:hover,
-.site-navbar .nav-link:focus,
+.site-navbar .nav-link:focus-visible,
 .site-navbar .nav-link.show {
     color: var(--color-navy);
     background-color: transparent;
 }
 
 .site-navbar .nav-link:hover::after,
-.site-navbar .nav-link:focus::after,
-.site-navbar .nav-link.active::after {
+.site-navbar .nav-link:focus-visible::after,
+.site-navbar .nav-link.show::after,
+.site-navbar .nav-link.active::after,
+.site-navbar .nav-link.dropdown-toggle:hover::after,
+.site-navbar .nav-link.dropdown-toggle:focus-visible::after,
+.site-navbar .nav-link.dropdown-toggle.show::after,
+.site-navbar .nav-link.dropdown-toggle.active::after {
     transform: scaleX(1);
 }
 
@@ -298,9 +376,31 @@ a {
     color: var(--color-navy);
 }
 
+.site-navbar .nav-link.gov-navbar-cta {
+    background-color: var(--color-navy);
+    color: var(--color-white) !important;
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 1.15rem !important;
+}
+
+.site-navbar .nav-link.gov-navbar-cta::after {
+    display: none;
+    content: none;
+}
+
+.site-navbar .nav-link.gov-navbar-cta:hover,
+.site-navbar .nav-link.gov-navbar-cta:focus {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white) !important;
+}
+
 .site-navbar-toggler {
     border: 1px solid var(--color-border);
-    padding: 0.35rem 0.6rem;
+    padding: 0.45rem 0.65rem;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: var(--radius-sm);
 }
 
@@ -444,7 +544,7 @@ a {
    ========================================================================== */
 
 main [id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 120px;
 }
 
 .editorial-link {
@@ -579,10 +679,20 @@ main [id] {
     .site-navbar .nav-link {
         margin-inline: 0;
         padding: 0.6rem 0;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
         border-bottom: 1px solid var(--color-surface);
     }
 
-    .site-navbar .nav-link::after {
+    .site-navbar .nav-link.gov-navbar-cta {
+        justify-content: center;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .site-navbar .nav-link::after,
+    .site-navbar .nav-link.dropdown-toggle::after {
         display: none;
     }
 
@@ -607,11 +717,59 @@ main [id] {
 }
 
 @media (max-width: 575.98px) {
+    .container,
+    .container-fluid {
+        padding-inline: 16px;
+    }
+
     .section-padding {
         padding-block: 2.75rem;
     }
 
+    .gov-topbar {
+        font-size: 0.72rem;
+    }
+
+    .gov-topbar .topbar-region {
+        display: none;
+    }
+
+    .navbar-logo {
+        height: 38px;
+    }
+
+    .gov-crest-img {
+        height: 42px;
+    }
+
+    .navbar-brand {
+        gap: 0.6rem !important;
+        min-width: 0;
+        max-width: calc(100% - 56px);
+    }
+
+    .gov-brand-kicker {
+        font-size: 0.6rem;
+    }
+
+    .gov-brand-title {
+        font-size: 0.96rem;
+    }
+
+    .gov-brand-sub {
+        font-size: 0.68rem;
+    }
+
     .site-topbar {
         font-size: 0.74rem;
+    }
+
+    .btn,
+    .desa-filter-btn,
+    .desa-page-link {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 }

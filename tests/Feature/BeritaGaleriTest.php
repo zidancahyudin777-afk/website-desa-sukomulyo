@@ -3,10 +3,20 @@
 namespace Tests\Feature;
 
 use App\Support\KontenPublik;
+use Database\Seeders\BeritaSeeder;
+use Database\Seeders\GaleriSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class BeritaGaleriTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed([BeritaSeeder::class, GaleriSeeder::class]);
+    }
     public function test_halaman_berita_dan_galeri_ok(): void
     {
         $this->get('/berita')->assertOk()->assertSee('Berita');

@@ -12,6 +12,12 @@
         'berita' => \Illuminate\Support\Facades\Route::has('berita.index') ? route('berita.index') : url('/#berita-terbaru'),
         'galeri' => \Illuminate\Support\Facades\Route::has('galeri.index') ? route('galeri.index') : url('/#berita-terbaru'),
     ];
+
+    $footerLogo = file_exists(public_path('images/logo/logo-desa.png'))
+        ? asset('images/logo/logo-desa.png')
+        : (file_exists(public_path('images/logo/logo-ppu.png'))
+            ? asset('images/logo/logo-ppu.png')
+            : asset('images/logo/logo-ppu.svg'));
 @endphp
 
 <footer class="site-footer mt-auto">
@@ -20,12 +26,7 @@
             {{-- Kolom Kiri: Identitas Pemerintah Desa --}}
             <div class="col-lg-5">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <span class="gov-crest" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 48 48" fill="none">
-                            <path d="M24 3L6 10V23C6 34.4 13.7 43.8 24 46C34.3 43.8 42 34.4 42 23V10L24 3Z" fill="#122B4A" stroke="#C6A45A" stroke-width="1.75"/>
-                            <path d="M24 14L26.2 19.2L31.8 19.9L27.6 23.7L28.7 29.2L24 26.4L19.3 29.2L20.4 23.7L16.2 19.9L21.8 19.2L24 14Z" fill="#C6A45A"/>
-                        </svg>
-                    </span>
+                    <img src="{{ $footerLogo }}" alt="Lambang Kabupaten Penajam Paser Utara" width="43" height="50" class="gov-crest-img" loading="lazy">
                     <div>
                         <p class="footer-heading mb-1">Kabupaten Penajam Paser Utara</p>
                         <h2 class="footer-brand-title mb-0">Pemerintah Desa Sukomulyo</h2>
@@ -63,6 +64,7 @@
                                 <li><a href="{{ $routes['elapor_tracking'] }}">Lacak Tiket Laporan</a></li>
                                 <li><a href="{{ $routes['umkm'] }}">Katalog UMKM</a></li>
                                 <li><a href="{{ $routes['karya'] }}">Karya &amp; Inovasi Warga</a></li>
+                                <li><a href="{{ \Illuminate\Support\Facades\Route::has('privasi.index') ? route('privasi.index') : url('/kebijakan-privasi') }}">Kebijakan Privasi</a></li>
                             </ul>
                         </div>
 

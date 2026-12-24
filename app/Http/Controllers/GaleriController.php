@@ -2,23 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Galeri;
+use App\Support\KategoriKonten;
 use App\Support\KontenPublik;
 
 class GaleriController extends Controller
 {
     public function index()
     {
-        $galeri = KontenPublik::galeri();
+        $galeri = Galeri::where('is_published', true)->orderBy('urutan')->get();
 
         return view('pages.galeri.index', [
             'galeri' => $galeri,
-            'kategoriGaleri' => [
-                ['slug' => 'all', 'label' => 'Semua'],
-                ['slug' => 'pemerintahan', 'label' => 'Pemerintahan Desa'],
-                ['slug' => 'kegiatan-masyarakat', 'label' => 'Kegiatan Masyarakat'],
-                ['slug' => 'pembangunan', 'label' => 'Pembangunan Desa'],
-                ['slug' => 'sosial-dan-budaya', 'label' => 'Sosial dan Budaya'],
-            ],
+            'kategoriGaleri' => KategoriKonten::filterPublik('galeri'),
             'adaFotoAsli' => KontenPublik::fotoAsli(),
         ]);
     }

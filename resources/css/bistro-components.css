@@ -383,6 +383,9 @@
 
 .desa-news-thumb {
     position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
     background-color: var(--color-light-blue);
     border-bottom: 1px solid var(--card-border);

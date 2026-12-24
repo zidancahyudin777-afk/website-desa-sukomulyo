@@ -13,28 +13,19 @@
         'kontak' => url('/#kontak-pelayanan'),
     ];
 
-    $logoPath = 'images/logo/logo-desa.png';
-    $hasLogo = file_exists(public_path($logoPath));
+    $logoAsset = file_exists(public_path('images/logo/logo-desa.png'))
+        ? asset('images/logo/logo-desa.png')
+        : (file_exists(public_path('images/logo/logo-ppu.png'))
+            ? asset('images/logo/logo-ppu.png')
+            : asset('images/logo/logo-ppu.svg'));
 @endphp
 
 <header class="sticky-top">
     <nav class="navbar navbar-expand-lg site-navbar gov-navbar js-site-navbar" aria-label="Navigasi Utama">
         <div class="container">
-            {{-- Identitas & Lambang Pemerintah Desa --}}
+            {{-- Identitas & Lambang Kabupaten Penajam Paser Utara --}}
             <a class="navbar-brand d-flex align-items-center gap-3 py-0" href="{{ $routes['home'] }}">
-                @if ($hasLogo)
-                    <img src="{{ asset($logoPath) }}" alt="Logo Pemerintah Desa Sukomulyo" class="navbar-logo">
-                @else
-                    {{-- Lambang Perisai Pemerintahan Desa Kalimantan Timur --}}
-                    <span class="gov-crest" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 48 48" fill="none">
-                            <path d="M24 3L6 10V23C6 34.4 13.7 43.8 24 46C34.3 43.8 42 34.4 42 23V10L24 3Z" fill="#193B65" stroke="#C6A45A" stroke-width="2"/>
-                            <path d="M24 7L10 12.5V22.8C10 31.8 15.9 39.4 24 41.4C32.1 39.4 38 31.8 38 22.8V12.5L24 7Z" stroke="#EAF4FC" stroke-opacity="0.35" stroke-width="1"/>
-                            <path d="M24 12L31 24L24 36L17 24L24 12Z" fill="#C6A45A" fill-opacity="0.2" stroke="#C6A45A" stroke-width="1.5"/>
-                            <path d="M24 16L26.2 20.6L31.2 21.3L27.6 24.8L28.5 29.8L24 27.4L19.5 29.8L20.4 24.8L16.8 21.3L21.8 20.6L24 16Z" fill="#C6A45A"/>
-                        </svg>
-                    </span>
-                @endif
+                <img src="{{ $logoAsset }}" alt="Lambang Kabupaten Penajam Paser Utara" width="40" height="46" class="navbar-logo">
                 <span class="d-flex flex-column">
                     <span class="gov-brand-kicker">Kabupaten Penajam Paser Utara</span>
                     <span class="gov-brand-title">Pemerintah Desa Sukomulyo</span>

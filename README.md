@@ -1,58 +1,164 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Resmi Pemerintah Desa Sukomulyo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal web terpadu Pemerintah **Desa Sukomulyo**, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur. Aplikasi ini berfungsi sebagai sarana keterbukaan informasi publik, pelayanan administrasi warga secara daring, promosi potensi desa, serta kanal pengaduan masyarakat.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Tentang Program & Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Halaman Publik (Warga)
+- **Beranda**: Hero banner full-viewport dinamis (gambar slider yang dikelola admin), berita terbaru, layanan cepat, statistik desa, dan sorotan potensi desa.
+- **Profil Desa** (`/profil`): Sejarah desa, visi dan misi, nilai dasar, struktur organisasi dan tata kerja (SOTK), data wilayah & kependudukan, serta peta wilayah.
+- **Layanan Publik**:
+  - **E-Surat** (`/layanan/e-surat`): Pengajuan surat keterangan/administrasi daring yang tersimpan permanen di database dengan enkripsi data pribadi (NIK dan No. HP) serta bukti kode registrasi.
+  - **E-Lapor** (`/layanan/e-lapor`): Kanal pengaduan dan aspirasi warga dengan nomor tiket otomatis.
+  - **Lacak Tiket E-Lapor** (`/layanan/e-lapor/lacak`): Pemantauan status dan tanggapan petugas berdasarkan nomor tiket.
+  - **Kebijakan Privasi & Persetujuan** (`/kebijakan-privasi`): Informasi pemrosesan data sesuai UU PDP No. 27 Tahun 2022 beserta checkbox persetujuan wajib pada formulir E-Surat dan E-Lapor.
+- **Berita & Informasi** (`/berita`, `/berita/{slug}`): Artikel berita desa, berita utama, kategori, pencarian, dan pengumuman resmi pemerintah desa.
+- **Galeri Kegiatan** (`/galeri`): Dokumentasi foto kegiatan desa dengan filter kategori dan lightbox pratinjau.
+- **Potensi Desa**:
+  - **Destinasi Wisata** (`/potensi/wisata`)
+  - **Katalog UMKM** (`/potensi/umkm`)
+  - **Karya & Inovasi Warga** (`/potensi/karya-warga`)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Panel Admin (`/admin`)
+- Autentikasi berbasis session dengan `AdminMiddleware` dan rate limiting login.
+- **Dashboard**: Ringkasan statistik permohonan E-Surat, laporan E-Lapor, total konten publik, serta antrean terbaru.
+- **Manajemen E-Surat & E-Lapor**: Filter, pencarian, halaman detail (menampilkan NIK/HP/kontak terdekripsi khusus admin), pembaruan status, dan catatan/tanggapan petugas.
+- **Manajemen Konten**: CRUD lengkap untuk **Hero Beranda**, **Berita & Pengumuman**, **Galeri**, **Destinasi Wisata**, **Katalog UMKM**, dan **Karya & Inovasi Warga** beserta unggah gambar dan status terbit.
+- **Manajemen Admin**: Tambah, edit, dan reset password akun admin (dilindungi agar tidak dapat menghapus diri sendiri maupun admin terakhir).
+- **Ganti Password**: Pembaruan kata sandi akun admin yang sedang masuk.
+- **Audit Log**: Catatan aktivitas admin saat melihat atau memperbarui data sensitif warga.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 2. Teknologi yang Digunakan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend**: Laravel 13 (PHP 8.3+)
+- **Frontend**: Blade Templates, Bootstrap 5, Vite
+- **Database**: SQLite (`database/database.sqlite`)
+- **Ikon & Font**: Inline SVG, Google Fonts (`Lora` & `Plus Jakarta Sans`)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## 3. Struktur Singkat & Konfigurasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- `.env`: Konfigurasi aplikasi (`APP_ENV`, `APP_DEBUG`, `APP_URL`, `DB_CONNECTION`, dll.).
+- `database/database.sqlite`: Berkas basis data SQLite utama.
+- `storage/app/public/`: Penyimpanan unggahan gambar (`hero/`, `berita/`, `galeri/`, `wisata/`, `umkm/`, `karya-warga/`), ditautkan ke `public/storage` melalui `php artisan storage:link`.
+- `public/images/logo/`: Logo resmi Kabupaten Penajam Paser Utara (`logo-ppu.png`) dan ikon favicon di `public/`.
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
-```
+## 4. Cara Menjalankan di Lokal (Development)
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Prasyarat
+- PHP 8.3+ (dengan ekstensi `pdo_sqlite`, `sqlite3`, `gd`, `mbstring`, `openssl`)
+- Composer
+- Node.js & NPM
+- Laragon / XAMPP / PHP built-in server
 
-## Contributing
+### Langkah Instalasi
+1. Pasang dependensi PHP:
+   ```bash
+   composer install
+   ```
+2. Salin konfigurasi lingkungan (jika `.env` belum ada):
+   ```bash
+   copy .env.example .env
+   ```
+3. Buat kunci enkripsi aplikasi:
+   ```bash
+   php artisan key:generate
+   ```
+4. Pastikan pada `.env` diatur `DB_CONNECTION=sqlite` dan file `database/database.sqlite` tersedia.
+5. Jalankan migrasi dan seeder awal:
+   ```bash
+   php artisan migrate --seed
+   ```
+   > **Catatan Seeder:** Seeder akun admin dirancang aman dan tidak menimpa kata sandi akun admin yang sudah ada apabila `db:seed` dijalankan ulang.
+6. Buat tautan storage publik:
+   ```bash
+   php artisan storage:link
+   ```
+7. Pasang dependensi frontend dan build aset:
+   ```bash
+   npm install
+   npm run build
+   ```
+   *(Gunakan `npm run dev` hanya saat pengembangan aktif; setelah selesai, jalankan `npm run build` dan pastikan `public/hot` tidak tertinggal).*
+8. Jalankan server lokal:
+   ```bash
+   php artisan serve
+   ```
+   Buka `http://127.0.0.1:8000` di browser.
+9. **Troubleshooting tampilan/CSS tidak termuat**: Jika halaman tampak polos atau mencari server Vite, hapus file `public/hot` lalu jalankan ulang `npm run build`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 5. Panduan Penggunaan untuk Warga (Publik)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Mengajukan E-Surat**: Buka menu **Layanan Publik → Pelayanan Surat (E-Surat)** (`/layanan/e-surat`), lengkapi data diri dan keperluan surat, centang persetujuan **Kebijakan Privasi**, lalu kirim dan simpan **kode registrasi** yang muncul.
+- **Membuat E-Lapor**: Buka **Layanan Publik → Pengaduan Warga (E-Lapor)** (`/layanan/e-lapor`), pilih kategori, tulis uraian laporan, centang persetujuan **Kebijakan Privasi**, kirim, dan simpan **nomor tiket**.
+- **Melacak Tiket E-Lapor**: Buka halaman **Lacak Tiket** (`/layanan/e-lapor/lacak`), masukkan nomor tiket untuk melihat status dan tanggapan resmi petugas desa.
+- **Informasi & Potensi Desa**: Jelajahi menu **Profil Desa**, **Berita & Informasi**, **Galeri**, dan **Potensi Desa** (Wisata, UMKM, Karya Warga).
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 6. Panduan Penggunaan untuk Admin
 
-## License
+1. **Masuk ke Panel Admin**: Buka `/admin/login` dan masuk dengan akun administrator resmi.
+2. **Dashboard** (`/admin`): Pantau jumlah permohonan E-Surat, laporan E-Lapor, total konten terbit, dan daftar antrean terbaru.
+3. **E-Surat** (`/admin/surat`): Filter berdasarkan status, cari nama/nomor registrasi, buka detail untuk melihat NIK & No. HP terdekripsi, lalu perbarui status dan catatan petugas.
+4. **E-Lapor** (`/admin/lapor`): Filter status, buka detail laporan, lalu perbarui status dan isi tanggapan resmi untuk warga.
+5. **Kelola Konten**:
+   - **Hero Beranda** (`/admin/hero`): Unggah dan atur urutan foto latar depan beranda beserta judul/subjudul opsional.
+   - **Berita & Pengumuman** (`/admin/berita`), **Galeri** (`/admin/galeri`), **Destinasi Wisata** (`/admin/wisata`), **Katalog UMKM** (`/admin/umkm`), **Karya & Inovasi Warga** (`/admin/karya-warga`): Tambah, ubah, hapus, unggah foto, dan atur visibilitas terbit.
+6. **Manajemen Admin** (`/admin/admins`): Tambah admin baru, ubah nama/email, atau reset kata sandi admin lain (sistem mencegah penghapusan diri sendiri atau admin terakhir).
+7. **Ganti Password** (`/admin/password`): Ubah kata sandi akun Anda secara berkala.
+8. **Audit Log** (`/admin/audit-log`): Tinjau riwayat akses dan perubahan data sensitif oleh admin.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> **Penting:** Segera ganti kata sandi default admin setelah instalasi awal sebelum aplikasi digunakan secara publik.
+
+---
+
+## 7. Keamanan, Privasi & Retensi Data (UU PDP)
+
+- **Enkripsi Data Pribadi**: Kolom sensitif (`nik_encrypted`, `no_hp_encrypted` pada E-Surat; `kontak_encrypted` pada E-Lapor) disimpan menggunakan `encrypted` cast Laravel, sementara `nik_hash` menggunakan HMAC-SHA256.
+- **Persetujuan Warga (Consent)**: Formulir E-Surat dan E-Lapor mewajibkan persetujuan eksplisit terhadap [Kebijakan Privasi](/kebijakan-privasi) dengan pencatatan waktu `persetujuan_pada`.
+- **Audit Log**: Setiap kali admin membuka detail atau mengubah status E-Surat/E-Lapor, sistem mencatat aktor, waktu, dan kode referensi ke tabel `audit_logs` tanpa menyimpan NIK/No. HP plaintext.
+- **Retensi & Anonimisasi Data**:
+  - Simulasi (dry-run) data yang memenuhi batas retensi 365 hari:
+    ```bash
+    php artisan pdp:bersihkan --hari=365 --dry-run
+    ```
+  - Menjalankan anonimisasi data sensitif yang sudah selesai/ditolak melewati batas retensi:
+    ```bash
+    php artisan pdp:bersihkan --hari=365
+    ```
+  - Perintah ini juga terjadwal berjalan otomatis setiap hari pukul `02:00` pada `routes/console.php`.
+- **Backup Database**: Salin `database/database.sqlite` ke penyimpanan aman di luar folder proyek secara berkala.
+
+---
+
+## 8. Checklist Deploy ke Produksi / Hosting
+
+- [ ] Ubah `.env` produksi: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-desa.go.id`, `SESSION_SECURE_COOKIE=true`.
+- [ ] Arahkan *document root* web server ke folder `public/`.
+- [ ] Aktifkan HTTPS/SSL pada domain.
+- [ ] Pastikan tidak ada file backup `.bak` di dalam server web.
+- [ ] Atur izin folder `storage/` dan `bootstrap/cache/` agar dapat ditulis oleh web server (di Linux).
+- [ ] Jalankan perintah deployment:
+  ```bash
+  php artisan migrate --force
+  php artisan storage:link
+  npm run build
+  php artisan optimize
+  ```
+- [ ] Ganti kata sandi default admin dan uji seluruh halaman publik serta panel admin di perangkat seluler dan desktop.
+
+---
+
+## 9. Hak Cipta
+
+&copy; {{ Pemerintah Desa Sukomulyo }} — Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur.

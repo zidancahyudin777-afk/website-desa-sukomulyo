@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Redesign Halaman Konten Publik (Tahap 2 Batch 2)
+   Berita (index & show), Galeri, Wisata, UMKM, Karya Warga.
+   Tanpa grid 3-kolom untuk berita/potensi; tanpa badge ganda; hover halus.
+   ========================================================================== */
+
+/* ---------- Filter Chips Ramping ---------- */
+.konten-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.konten-filter-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.konten-filter-chip:hover,
+.konten-filter-chip:focus-visible {
+    background-color: var(--color-surface);
+    border-color: #CBD5E1;
+    color: var(--color-navy);
+    transform: translateY(-1px);
+}
+
+.konten-filter-chip[aria-pressed="true"],
+.konten-filter-chip.is-active {
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
+}
+
+/* ---------- Berita Index: Daftar List Horizontal ---------- */
+.berita-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-border);
+}
+
+.berita-list-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem 0.75rem;
+    margin-inline: -0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: background-color 200ms ease-out, transform 200ms ease-out;
+}
+
+.berita-list-item:hover {
+    background-color: var(--color-surface);
+    transform: translateY(-2px);
+}
+
+.berita-list-thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: var(--color-light-blue);
+}
+
+.berita-list-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 260ms ease-out;
+}
+
+.berita-list-item:hover .berita-list-thumb img {
+    transform: scale(1.03);
+}
+
+.berita-list-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0.4rem 0 0.45rem;
+}
+
+.berita-list-title a {
+    color: var(--color-navy);
+    text-decoration: none;
+    transition: color 150ms ease-out;
+}
+
+.berita-list-title a:hover,
+.berita-list-title a:focus-visible {
+    color: var(--color-primary);
+}
+
+.berita-list-excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 65ch;
+    margin-bottom: 0.65rem;
+}
+
+/* ---------- Pengumuman Compact 2 Kolom (Tanpa Kotak Berat) ---------- */
+.pengumuman-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2.5rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem;
+}
+
+.pengumuman-item {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+/* ---------- Galeri CTA Ringkas ---------- */
+.galeri-cta-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 1.75rem 2rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+/* ---------- Berita Show: Prose 65ch ---------- */
+.berita-article-prose {
+    max-width: 65ch;
+}
+
+.berita-article-prose p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-dark);
+    margin-bottom: 1.25rem;
+}
+
+.berita-article-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: var(--color-light-blue);
+    margin-bottom: 1.75rem;
+}
+
+.berita-article-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ---------- Galeri: Hover Overlay Halus ---------- */
+.galeri-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.galeri-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.galeri-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+    margin: 0;
+}
+
+/* ---------- Potensi (Wisata / UMKM / Karya): Horizontal List 2 Kolom ---------- */
+.potensi-hcard {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 100%;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+
+.potensi-hcard:hover {
+    transform: translateY(-2px);
+    border-color: #CBD5E1;
+    box-shadow: var(--card-shadow-hover);
+}
+
+.potensi-hcard-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-light-blue);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.potensi-hcard-trigger img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 260ms ease-out;
+}
+
+.potensi-hcard:hover .potensi-hcard-trigger img {
+    transform: scale(1.03);
+}
+
+.potensi-hcard-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding: 1.35rem 1.5rem;
+}
+
+.potensi-hcard-title {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-navy);
+    margin: 0.5rem 0 0.4rem;
+}
+
+.potensi-hcard-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+    margin-bottom: 0.85rem;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 767.98px) {
+    .berita-list-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .pengumuman-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .konten-filter-chip {
+        min-height: 44px;
+    }
+
+    .galeri-cta-band {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .konten-filter-chip,
+    .berita-list-item,
+    .berita-list-thumb img,
+    .galeri-card,
+    .potensi-hcard,
+    .potensi-hcard-trigger img {
+        transition-duration: 0.01ms !important;
+    }
+
+    .konten-filter-chip:hover,
+    .berita-list-item:hover,
+    .galeri-card:hover,
+    .potensi-hcard:hover {
+        transform: none;
+    }
+
+    .berita-list-item:hover .berita-list-thumb img,
+    .potensi-hcard:hover .potensi-hcard-trigger img {
+        transform: none;
+    }
+}

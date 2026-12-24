@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none" role="img" aria-label="Lambang Kabupaten Penajam Paser Utara">
+  <defs>
+    <linearGradient id="ppu-shield-bg" x1="100" y1="16" x2="100" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E7E45"/>
+      <stop offset="100%" stop-color="#13572F"/>
+    </linearGradient>
+    <linearGradient id="ppu-gold" x1="40" y1="20" x2="160" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D06B"/>
+      <stop offset="50%" stop-color="#D4A638"/>
+      <stop offset="100%" stop-color="#B88924"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Gold & Rope Shield Frame -->
+  <path d="M100 10 L176 30 V106 C176 154 143 190 100 206 C57 190 24 154 24 106 V30 L100 10 Z" fill="url(#ppu-gold)" stroke="#143052" stroke-width="2.5"/>
+  <path d="M100 16 L170 34.5 V105 C170 149.5 139.5 183 100 198.5 C60.5 183 30 149.5 30 105 V34.5 L100 16 Z" fill="url(#ppu-shield-bg)" stroke="#F8E7A2" stroke-width="1.5"/>
+
+  <!-- Rope Inner Border (Dashed) -->
+  <path d="M100 21 L165 38.5 V104.5 C165 145.5 136.5 177.5 100 192.5 C63.5 177.5 35 145.5 35 104.5 V38.5 L100 21 Z" stroke="#E8C766" stroke-width="1.5" stroke-dasharray="3 2.5" stroke-opacity="0.85"/>
+
+  <!-- Top Header Banner: PENAJAM PASER UTARA -->
+  <path d="M37 37 L100 23 L163 37 L159 53 L100 40 L41 53 Z" fill="#143052" stroke="#E8C766" stroke-width="1.2"/>
+  <text x="100" y="38.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7">PENAJAM PASER UTARA</text>
+
+  <!-- 5-Pointed Gold Star -->
+  <polygon points="100,45 103.8,53.5 113,54.4 106,60.6 108,69.6 100,64.8 92,69.6 94,60.6 87,54.4 96.2,53.5" fill="url(#ppu-gold)" stroke="#143052" stroke-width="0.9"/>
+
+  <!-- Crossed Mandau & Spear (Tombak) behind Inner Tameng -->
+  <g stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round">
+    <line x1="66" y1="68" x2="134" y2="146"/>
+    <line x1="134" y1="68" x2="66" y2="146"/>
+  </g>
+  <polygon points="62,63 72,67 66,73" fill="#F8FAFC" stroke="#143052" stroke-width="0.8"/>
+  <polygon points="138,63 134,73 128,67" fill="#F8FAFC" stroke="#143052" stroke-width="0.8"/>
+
+  <!-- Red 8-Tooth Gear (Roda Bergerigi) -->
+  <circle cx="100" cy="108" r="24" fill="#C92A2A" stroke="#F8E7A2" stroke-width="1.4"/>
+  <circle cx="100" cy="108" r="18.5" fill="#143052" stroke="#F8E7A2" stroke-width="1"/>
+
+  <!-- Flame (Nyala Api) behind Sail -->
+  <path d="M100 78 C105 84 107 90 103 95 C106 93 108 96 105 101 L95 101 C92 96 94 93 97 95 C93 90 95 84 100 78 Z" fill="#F59F00" stroke="#FFF3BF" stroke-width="0.7"/>
+
+  <!-- Sailing Ship & Waves -->
+  <path d="M84 114 L100 91 L114 114 Z" fill="#FFFFFF" stroke="#143052" stroke-width="0.9"/>
+  <line x1="100" y1="88" x2="100" y2="117" stroke="#E8C766" stroke-width="1.5"/>
+  <path d="M82 117 H118 L113 124 H87 Z" fill="#193B65" stroke="#FFFFFF" stroke-width="0.9"/>
+  <path d="M82 126 Q91 123 100 126 T118 126" stroke="#74C0FC" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M85 130 Q92.5 127.5 100 130 T115 130" stroke="#D0EBFF" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+  <!-- Rice (Padi - Left) -->
+  <g fill="#F2D06B" stroke="#8A6116" stroke-width="0.5">
+    <path d="M52 154 C46 130 47 95 57 70" fill="none" stroke="#E8C766" stroke-width="2"/>
+    <ellipse cx="52" cy="76" rx="3.2" ry="6" transform="rotate(-25 52 76)"/>
+    <ellipse cx="48" cy="88" rx="3.2" ry="6" transform="rotate(-20 48 88)"/>
+    <ellipse cx="46" cy="101" rx="3.2" ry="6" transform="rotate(-15 46 101)"/>
+    <ellipse cx="46" cy="114" rx="3.2" ry="6" transform="rotate(-10 46 114)"/>
+    <ellipse cx="48" cy="127" rx="3.2" ry="6" transform="rotate(-5 48 127)"/>
+    <ellipse cx="51" cy="140" rx="3.2" ry="6"/>
+  </g>
+
+  <!-- Cotton (Kapas - Right) -->
+  <g>
+    <path d="M148 154 C154 130 153 95 143 70" fill="none" stroke="#E8C766" stroke-width="2"/>
+    <circle cx="145" cy="76" r="4.5" fill="#FFFFFF" stroke="#13572F" stroke-width="0.9"/>
+    <circle cx="150" cy="91" r="4.8" fill="#FFFFFF" stroke="#13572F" stroke-width="0.9"/>
+    <circle cx="152" cy="107" r="4.8" fill="#FFFFFF" stroke="#13572F" stroke-width="0.9"/>
+    <circle cx="151" cy="123" r="4.8" fill="#FFFFFF" stroke="#13572F" stroke-width="0.9"/>
+    <circle cx="148" cy="139" r="4.5" fill="#FFFFFF" stroke="#13572F" stroke-width="0.9"/>
+  </g>
+
+  <!-- Bottom Motto Ribbon: BENUO TAKA -->
+  <path d="M52 153 L100 163 L148 153 L144 172 L100 182 L56 172 Z" fill="#FFFFFF" stroke="#143052" stroke-width="1.5"/>
+  <text x="100" y="170.5" text-anchor="middle" fill="#143052" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.1">BENUO TAKA</text>
+</svg>

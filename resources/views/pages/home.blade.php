@@ -20,8 +20,9 @@
 
     /* Data dinamis (siap disuplai dari Controller/CMS pada tahap backend) */
     $beritaUtama = $beritaUtama ?? null;
-    $beritaLainnya = $beritaLainnya ?? [];
+    $beritaLainnya = collect($beritaLainnya ?? []);
     $pengumuman = $pengumuman ?? [];
+    $potensi = $potensi ?? [];
 
     $statistikDesa = $statistikDesa ?? [
         [
@@ -63,115 +64,105 @@
     ];
 @endphp
 
+@section('header')
+    <div class="site-header--hero-overlay js-hero-header">
+        @includeIf('components.topbar')
+        @includeIf('components.navbar')
+    </div>
+@endsection
+
 @section('content')
+    @php
+        $heroSlides = collect($heroSlides ?? []);
+        $defaultHeroJudul = 'Portal Resmi Desa Sukomulyo';
+        $defaultHeroSubjudul = 'Pemerintahan, Pelayanan Publik, Potensi Desa, dan Informasi Warga';
+        $firstSlide = $heroSlides->first();
+        $initialHeroJudul = $firstSlide && $firstSlide->judul ? $firstSlide->judul : $defaultHeroJudul;
+        $initialHeroSubjudul = $firstSlide && $firstSlide->subjudul ? $firstSlide->subjudul : $defaultHeroSubjudul;
+    @endphp
 
     {{-- ================================================================
-         1. HERO BANNER PEMERINTAHAN DESA SUKOMULYO
+         1. HERO BANNER FULL-BLEED PEMERINTAHAN DESA SUKOMULYO
          ================================================================ --}}
-    <section class="desa-hero-banner {{ $heroImage ? 'has-bg-photo' : '' }}" @if ($heroImage) style="background-image: url('{{ $heroImage }}');" @endif aria-labelledby="hero-title">
-        {{-- Satu aksen watermark budaya Kalimantan Timur yang halus di sudut kanan --}}
-        <svg class="desa-hero-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-            <path d="M100 10 L190 100 L100 190 L10 100 Z" stroke="#FFFFFF" stroke-width="2"/>
-            <path d="M100 40 L160 100 L100 160 L40 100 Z" stroke="#C6A45A" stroke-width="2"/>
-            <path d="M100 70 L130 100 L100 130 L70 100 Z" stroke="#FFFFFF" stroke-width="1.5"/>
-        </svg>
+    <section
+        class="home-hero-portal js-hero-slider {{ ($heroSlides->isNotEmpty() || $heroImage) ? 'has-bg-photo' : '' }}"
+        @if ($heroSlides->isEmpty() && $heroImage) style="background-image: url('{{ $heroImage }}');" @endif
+        aria-labelledby="hero-title">
 
-        <div class="container">
-            <div class="row g-4 g-lg-5 align-items-center">
-                <div class="col-lg-7">
-                    <div class="desa-hero-badge">
-                        <span>Pemerintah Kabupaten Penajam Paser Utara</span>
-                    </div>
+        @if ($heroSlides->isNotEmpty())
+            <div class="home-hero-slides">
+                @foreach ($heroSlides as $slide)
+                    <img
+                        src="{{ $slide->gambar }}"
+                        alt="{{ $slide->teks_alt ?: ($slide->judul ?: 'Suasana Desa Sukomulyo') }}"
+                        class="home-hero-slide {{ $loop->first ? 'is-active' : '' }}"
+                        data-judul="{{ $slide->judul ?: $defaultHeroJudul }}"
+                        data-subjudul="{{ $slide->subjudul ?: $defaultHeroSubjudul }}"
+                        loading="{{ $loop->first ? 'eager' : 'lazy' }}">
+                @endforeach
+            </div>
+        @elseif (! $heroImage)
+            {{-- Pola geometris halus fallback ketika foto hero belum tersedia --}}
+            <svg class="home-hero-portal-pattern" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle cx="960" cy="140" r="240" stroke="#C6A45A" stroke-opacity="0.14" stroke-width="1.2"/>
+                <circle cx="960" cy="140" r="170" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+                <circle cx="220" cy="480" r="210" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+                <path d="M0 440 Q300 370 600 430 T1200 390" stroke="#C6A45A" stroke-opacity="0.16" stroke-width="1.5"/>
+                <path d="M0 490 Q320 420 640 475 T1200 445" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+            </svg>
+        @endif
 
-                    <h1 id="hero-title" class="desa-hero-heading">
-                        Portal Resmi Pemerintah Desa Sukomulyo
-                    </h1>
+        <div class="container position-relative home-hero-portal-inner">
+            <div class="home-hero-portal-content">
+                <h1 id="hero-title" class="home-hero-portal-title js-hero-title">
+                    {{ $initialHeroJudul }}
+                </h1>
 
-                    <p class="desa-hero-desc">
-                        Selamat datang di pusat layanan informasi publik dan administrasi masyarakat Desa Sukomulyo, Kecamatan Sepaku, Provinsi Kalimantan Timur. Akses informasi pemerintahan, pengajuan surat keterangan, dan kanal aspirasi warga secara mudah dan transparan.
-                    </p>
+                <p id="hero-subtitle" class="home-hero-portal-subtitle js-hero-subtitle">
+                    {{ $initialHeroSubjudul }}
+                </p>
 
-                    <div class="d-flex flex-wrap gap-3">
-                        <a href="{{ $link('profil.index', '#profil-desa') }}" class="btn btn-hero-gold">
-                            Profil Desa
-                        </a>
-                        <a href="#layanan-publik" class="btn btn-hero-light">
-                            Layanan Publik
-                        </a>
-                    </div>
-                </div>
-
-                {{-- Panel Kanan: Akses Cepat Layanan & Informasi --}}
-                <div class="col-lg-5">
-                    <div class="desa-hero-showcase">
-                        <div class="pb-3 mb-2 border-bottom border-light border-opacity-10">
-                            <span class="small text-white opacity-75 d-block">Akses Cepat Masyarakat</span>
-                            <h2 class="h5 text-white mb-0 mt-1">Menu Layanan &amp; Informasi Utama</h2>
-                        </div>
-
-                        <div class="desa-hero-quick-grid">
-                            <a href="{{ $link('esurat.index', '#layanan-esurat') }}" class="desa-hero-quick-card">
-                                <span class="desa-hero-quick-icon" aria-hidden="true">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                        <path d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m5.5 1.5v2a1 1 0 0 0 1 1h2z"/>
-                                    </svg>
-                                </span>
-                                <div>
-                                    <span class="d-block fw-semibold small">E-Surat</span>
-                                    <span class="d-block text-white opacity-75" style="font-size: 0.72rem;">Permohonan Surat</span>
-                                </div>
-                            </a>
-
-                            <a href="{{ $link('elapor.index', '#layanan-elapor') }}" class="desa-hero-quick-card">
-                                <span class="desa-hero-quick-icon" aria-hidden="true">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                        <path d="M2 1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h9.586a2 2 0 0 1 1.414.586l2 2V2a1 1 0 0 0-1-1zm12-1a2 2 0 0 1 2 2v12.793a.5.5 0 0 1-.854.353l-2.853-2.853a1 1 0 0 0-.707-.293H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/>
-                                    </svg>
-                                </span>
-                                <div>
-                                    <span class="d-block fw-semibold small">E-Lapor</span>
-                                    <span class="d-block text-white opacity-75" style="font-size: 0.72rem;">Pengaduan Warga</span>
-                                </div>
-                            </a>
-
-                            <a href="#statistik-desa" class="desa-hero-quick-card">
-                                <span class="desa-hero-quick-icon" aria-hidden="true">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                        <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/>
-                                    </svg>
-                                </span>
-                                <div>
-                                    <span class="d-block fw-semibold small">Data Desa</span>
-                                    <span class="d-block text-white opacity-75" style="font-size: 0.72rem;">Statistik Wilayah</span>
-                                </div>
-                            </a>
-
-                            <a href="#potensi-desa" class="desa-hero-quick-card">
-                                <span class="desa-hero-quick-icon" aria-hidden="true">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                        <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
-                                    </svg>
-                                </span>
-                                <div>
-                                    <span class="d-block fw-semibold small">Potensi Desa</span>
-                                    <span class="d-block text-white opacity-75" style="font-size: 0.72rem;">Wisata &amp; UMKM</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
+                <div class="home-hero-portal-actions">
+                    <a href="{{ $link('esurat.index', '#layanan-esurat') }}" class="btn btn-hero-gold">
+                        Ajukan E-Surat
+                    </a>
+                    <a href="#layanan-publik" class="btn btn-hero-light">
+                        Layanan Publik
+                    </a>
                 </div>
             </div>
         </div>
+
+        @if ($heroSlides->count() > 1)
+            <div class="home-hero-dots" role="tablist" aria-label="Pilih gambar latar hero">
+                @foreach ($heroSlides as $slide)
+                    <button
+                        type="button"
+                        class="home-hero-dot {{ $loop->first ? 'is-active' : '' }}"
+                        data-slide-to="{{ $loop->index }}"
+                        aria-label="Tampilkan gambar hero ke-{{ $loop->iteration }}"
+                        aria-current="{{ $loop->first ? 'true' : 'false' }}">
+                        <span class="home-hero-dot-visual" aria-hidden="true"></span>
+                    </button>
+                @endforeach
+            </div>
+        @endif
     </section>
+
+    @include('pages.home._berita')
+
+    @include('pages.home._layanan')
+
+    @include('pages.home._statistik')
 
     {{-- ================================================================
          2. PROFIL DESA (Layout 2 Kolom)
          ================================================================ --}}
-    <section id="profil-desa" class="section-padding" aria-labelledby="profil-title">
+    <section id="profil-desa" class="home-section home-section--soft" aria-labelledby="profil-title">
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
                 {{-- Kolom Kiri: Visual Representatif Desa Sukomulyo --}}
-                <div class="col-lg-5 desa-reveal">
+                <div class="col-lg-5 order-lg-2 desa-reveal">
                     <div class="desa-profile-visual">
                         @if ($profilImage)
                             <img src="{{ $profilImage }}" alt="Pemerintah Desa Sukomulyo" class="img-fluid w-100" style="aspect-ratio: 4/3; object-fit: cover;">
@@ -203,7 +194,7 @@
                 </div>
 
                 {{-- Kolom Kanan: Deskripsi & Cakupan Profil --}}
-                <div class="col-lg-7 desa-reveal">
+                <div class="col-lg-7 order-lg-1 desa-reveal">
                     <span class="editorial-eyebrow">Profil Wilayah</span>
                     <h2 id="profil-title" class="editorial-title mb-3">
                         Mengenal Pemerintahan dan Wilayah Desa Sukomulyo
@@ -280,418 +271,8 @@
         </div>
     </section>
 
-    {{-- ================================================================
-         3. STATISTIK DESA (Background Biru Sangat Muda, Kartu Bersih)
-         ================================================================ --}}
-    <section id="statistik-desa" class="section-padding bg-surface hairline-top hairline-bottom" aria-labelledby="statistik-title">
-        <div class="container">
-            <div class="row g-4 align-items-end mb-5">
-                <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Data Administrasi Desa</span>
-                    <h2 id="statistik-title" class="editorial-title mb-0">Statistik Kependudukan &amp; Wilayah</h2>
-                </div>
-                <div class="col-lg-5">
-                    <p class="text-muted-gov mb-0">
-                        Indikator utama kependudukan dan satuan wilayah administrasi Pemerintah Desa Sukomulyo.
-                    </p>
-                </div>
-            </div>
 
-            <div class="row g-4">
-                @foreach ($statistikDesa as $stat)
-                    <div class="col-sm-6 col-lg-3 desa-reveal">
-                        <article class="desa-stat-card">
-                            <div class="d-flex justify-content-between align-items-start">
-                                <span class="desa-stat-icon" aria-hidden="true">
-                                    @if ($stat['icon'] === 'users')
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                                            <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
-                                        </svg>
-                                    @elseif ($stat['icon'] === 'family')
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                                            <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/>
-                                        </svg>
-                                    @elseif ($stat['icon'] === 'map')
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                                            <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
-                                        </svg>
-                                    @else
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                                            <path d="M14.763.075A.5.5 0 0 1 15 .5v15a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V14h-1v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V10a.5.5 0 0 1 .342-.474L6 7.64V4.5a.5.5 0 0 1 .276-.447l8-4a.5.5 0 0 1 .487.022"/>
-                                        </svg>
-                                    @endif
-                                </span>
-                                <span class="desa-stat-status">
-                                    {{ $stat['nilai'] !== null ? 'Terverifikasi' : 'Menunggu Data' }}
-                                </span>
-                            </div>
-
-                            <div class="desa-stat-value">
-                                {{ $stat['nilai'] !== null ? $stat['nilai'] : '—' }}
-                                <span class="fs-6 fw-normal text-muted-gov">{{ $stat['satuan'] }}</span>
-                            </div>
-
-                            <h3 class="desa-stat-label">{{ $stat['label'] }}</h3>
-                            <p class="small text-muted-gov mb-0">{{ $stat['keterangan'] }}</p>
-                        </article>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
-         4. LAYANAN PUBLIK (Background Putih)
-         ================================================================ --}}
-    <section id="layanan-publik" class="section-padding" aria-labelledby="pelayanan-title">
-        <div class="container">
-            <div class="row g-4 align-items-end mb-5">
-                <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Pelayanan Masyarakat</span>
-                    <h2 id="pelayanan-title" class="editorial-title mb-0">Layanan Administrasi &amp; Pengaduan</h2>
-                </div>
-                <div class="col-lg-5">
-                    <p class="text-muted-gov mb-0">
-                        Pengajuan surat keterangan administrasi desa serta penyampaian aspirasi warga secara daring.
-                    </p>
-                </div>
-            </div>
-
-            {{-- 2 Kartu Layanan Utama --}}
-            <div class="row g-4 mb-4">
-                {{-- Kartu E-Surat --}}
-                <div id="layanan-esurat" class="col-lg-6 desa-reveal">
-                    <article class="desa-service-card">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <span class="desa-service-icon-box" aria-hidden="true">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5M5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z"/>
-                                    <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1"/>
-                                </svg>
-                            </span>
-                            <div>
-                                <span class="small fw-semibold text-primary">Administrasi Kependudukan</span>
-                                <h3 class="h4 mb-0">E-Surat Desa Sukomulyo</h3>
-                            </div>
-                        </div>
-
-                        <p class="text-muted-gov mb-3">
-                            Permohonan surat keterangan pengantar dari Pemerintah Desa secara daring dengan dukungan unggah dokumen KTP dan Kartu Keluarga (KK).
-                        </p>
-
-                        <ul class="home-service-list mb-4">
-                            @foreach ($jenisSurat as $surat)
-                                <li>{{ $surat }}</li>
-                            @endforeach
-                        </ul>
-
-                        <div class="mt-auto pt-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                            <a href="{{ $link('esurat.index', '#layanan-esurat') }}" class="btn btn-gov-primary">
-                                Buka Layanan E-Surat
-                            </a>
-                            <span class="small text-muted-gov">Siapkan berkas KTP &amp; KK</span>
-                        </div>
-                    </article>
-                </div>
-
-                {{-- Kartu E-Lapor --}}
-                <div id="layanan-elapor" class="col-lg-6 desa-reveal">
-                    <article class="desa-service-card">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <span class="desa-service-icon-box" aria-hidden="true">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
-                                </svg>
-                            </span>
-                            <div>
-                                <span class="small fw-semibold text-primary">Aspirasi &amp; Pengaduan</span>
-                                <h3 class="h4 mb-0">E-Lapor Masyarakat</h3>
-                            </div>
-                        </div>
-
-                        <p class="text-muted-gov mb-3">
-                            Sarana penyampaian laporan lingkungan, keluhan pelayanan, maupun saran pembangunan kepada Pemerintah Desa Sukomulyo.
-                        </p>
-
-                        <ol class="home-service-steps mb-4">
-                            <li>
-                                <strong>Isi Formulir Laporan</strong>
-                                <span>Pilih kategori laporan, lokasi kejadian, dan uraian singkat.</span>
-                            </li>
-                            <li>
-                                <strong>Terima Nomor Tiket</strong>
-                                <span>Simpan kode tiket sebagai bukti pelaporan resmi.</span>
-                            </li>
-                            <li>
-                                <strong>Pantau Tindak Lanjut</strong>
-                                <span>Lacak perkembangan penanganan laporan oleh perangkat desa.</span>
-                            </li>
-                        </ol>
-
-                        <div class="mt-auto pt-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                            <a href="{{ $link('elapor.index', '#layanan-elapor') }}" class="btn btn-gov-outline">
-                                Buat Laporan Baru
-                            </a>
-                            <x-editorial-link :href="$link('elapor.tracking')" label="Lacak Nomor Tiket" pending="Segera tersedia" />
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            {{-- Baris Akses Layanan Lainnya --}}
-            <div class="row g-3">
-                <div class="col-md-4 desa-reveal">
-                    <div class="desa-service-mini-card">
-                        <span class="desa-profile-point-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h4 class="h6 fw-bold mb-1">Cek Status Pengajuan</h4>
-                            <p class="small text-muted-gov mb-0">Pantau proses verifikasi permohonan surat dan tiket laporan warga.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4 desa-reveal">
-                    <div class="desa-service-mini-card">
-                        <span class="desa-profile-point-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h4 class="h6 fw-bold mb-1">Panduan Persyaratan</h4>
-                            <p class="small text-muted-gov mb-0">Informasi kelengkapan dokumen pengantar administrasi kependudukan.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4 desa-reveal">
-                    <div class="desa-service-mini-card">
-                        <span class="desa-profile-point-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h4 class="h6 fw-bold mb-1">Layanan Tatap Muka</h4>
-                            <p class="small text-muted-gov mb-0">Pelayanan langsung di Kantor Pemerintah Desa Sukomulyo pada jam kerja.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
-         5. BERITA DAN PENGUMUMAN (Background Biru Sangat Muda)
-         ================================================================ --}}
-    <section id="berita-terbaru" class="section-padding bg-surface hairline-top hairline-bottom" aria-labelledby="berita-title">
-        <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
-                <div>
-                    <span class="editorial-eyebrow">Publikasi Resmi</span>
-                    <h2 id="berita-title" class="editorial-title mb-0">Berita Kegiatan &amp; Pengumuman</h2>
-                </div>
-                <x-editorial-link :href="$link('berita.index')" label="Lihat Semua Publikasi" pending="Segera tersedia" />
-            </div>
-
-            <div class="row g-4">
-                {{-- Kartu Berita Utama --}}
-                <div class="col-lg-7 desa-reveal">
-                    <article class="desa-news-main-card">
-                        <div class="desa-news-thumb">
-                            @if ($beritaUtama && data_get($beritaUtama, 'gambar'))
-                                <img src="{{ data_get($beritaUtama, 'gambar') }}" alt="{{ data_get($beritaUtama, 'judul') }}">
-                            @else
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" class="w-100 h-100 d-block" role="img" aria-label="Publikasi Resmi Pemerintah Desa Sukomulyo">
-                                    <rect width="800" height="450" fill="#193B65"/>
-                                    <rect x="64" y="96" width="56" height="3" fill="#C6A45A"/>
-                                    <text x="64" y="155" fill="#FFFFFF" font-family="Georgia, serif" font-size="30" font-weight="bold">Publikasi &amp; Dokumentasi Resmi</text>
-                                    <text x="64" y="198" fill="#EAF4FC" font-family="Georgia, serif" font-size="26">Pemerintah Desa Sukomulyo</text>
-                                    <text x="64" y="250" fill="#BFD2E6" font-family="sans-serif" font-size="16">Kecamatan Sepaku, Kabupaten Penajam Paser Utara</text>
-                                </svg>
-                            @endif
-                        </div>
-
-                        <div class="p-4">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="desa-news-badge">{{ $beritaUtama ? data_get($beritaUtama, 'kategori', 'Berita Utama') : 'Informasi Resmi' }}</span>
-                                <span class="small text-muted-gov">{{ $beritaUtama ? data_get($beritaUtama, 'tanggal') : 'Pemerintah Desa Sukomulyo' }}</span>
-                            </div>
-
-                            <h3 class="h4 mb-2">
-                                @if ($beritaUtama)
-                                    <a href="{{ data_get($beritaUtama, 'url') }}" class="text-navy text-decoration-none">{{ data_get($beritaUtama, 'judul') }}</a>
-                                @else
-                                    Kanal Berita Kegiatan &amp; Informasi Pemerintahan Desa
-                                @endif
-                            </h3>
-
-                            <p class="text-muted-gov mb-0">
-                                {{ $beritaUtama ? data_get($beritaUtama, 'ringkasan') : 'Liputan kegiatan musyawarah desa, program kemasyarakatan, serta pelaksanaan pembangunan di Desa Sukomulyo akan diperbarui secara berkala oleh Pemerintah Desa.' }}
-                            </p>
-                        </div>
-                    </article>
-                </div>
-
-                {{-- Kolom Kanan: Daftar Kartu Berita & Pengumuman --}}
-                <div class="col-lg-5 desa-reveal">
-                    <div class="d-flex flex-column gap-3 h-100 justify-content-between">
-                        <div class="desa-news-side-card">
-                            <div class="desa-news-date-box" aria-hidden="true">
-                                <span class="fw-bold text-navy small">INFO</span>
-                            </div>
-                            <div>
-                                <span class="small fw-semibold text-primary">Pengumuman Resmi</span>
-                                <h4 class="h6 fw-bold mb-1 mt-1">Pemberitahuan Layanan Administrasi Desa</h4>
-                                <p class="small text-muted-gov mb-0">
-                                    Jadwal kegiatan desa, undangan warga, dan edaran resmi pemerintah desa akan ditampilkan pada bagian ini.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="desa-news-side-card">
-                            <div class="desa-news-date-box" aria-hidden="true">
-                                <span class="fw-bold text-navy small">KEG</span>
-                            </div>
-                            <div>
-                                <span class="small fw-semibold text-primary">Kegiatan Masyarakat</span>
-                                <h4 class="h6 fw-bold mb-1 mt-1">Dokumentasi Program &amp; Kemasyarakatan</h4>
-                                <p class="small text-muted-gov mb-0">
-                                    Agenda gotong royong, kegiatan PKK, dan pembinaan masyarakat Desa Sukomulyo.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="desa-news-side-card">
-                            <div class="desa-news-date-box" aria-hidden="true">
-                                <span class="fw-bold text-navy small">PEM</span>
-                            </div>
-                            <div>
-                                <span class="small fw-semibold text-primary">Pembangunan Desa</span>
-                                <h4 class="h6 fw-bold mb-1 mt-1">Informasi Pelaksanaan Pembangunan</h4>
-                                <p class="small text-muted-gov mb-0">
-                                    Perkembangan kegiatan pembangunan infrastruktur dan lingkungan di wilayah Desa Sukomulyo.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
-         6. POTENSI DESA (Background Putih, 3 Kartu Visual Bersih)
-         ================================================================ --}}
-    <section id="potensi-desa" class="section-padding" aria-labelledby="potensi-title">
-        <div class="container">
-            <div class="row g-4 align-items-end mb-5">
-                <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Potensi Wilayah</span>
-                    <h2 id="potensi-title" class="editorial-title mb-0">Potensi Wisata, UMKM, dan Karya Warga</h2>
-                </div>
-                <div class="col-lg-5">
-                    <p class="text-muted-gov mb-0">
-                        Pengenalan destinasi wisata lokal, produk usaha masyarakat, serta kreasi dan budaya warga Desa Sukomulyo.
-                    </p>
-                </div>
-            </div>
-
-            <div class="row g-4">
-                {{-- 1. Kartu Destinasi Wisata --}}
-                <div class="col-lg-4 desa-reveal">
-                    <article class="desa-potential-card">
-                        <div class="desa-potential-thumb">
-                            @if ($wisataImage)
-                                <img src="{{ $wisataImage }}" alt="Destinasi Wisata Desa Sukomulyo">
-                            @else
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" class="w-100 h-100 d-block" role="img" aria-label="Ilustrasi Destinasi Wisata Desa">
-                                    <rect width="480" height="300" fill="#EAF4FC"/>
-                                    <path d="M0 215 Q130 155 260 200 T480 180 L480 300 L0 300 Z" fill="#C9E0F2"/>
-                                    <path d="M0 250 Q170 210 320 245 T480 230 L480 300 L0 300 Z" fill="#193B65"/>
-                                    <text x="32" y="64" fill="#244F7D" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="1.5">POTENSI DESA</text>
-                                    <text x="32" y="96" fill="#193B65" font-family="Georgia, serif" font-size="22" font-weight="bold">Destinasi Wisata</text>
-                                </svg>
-                            @endif
-                        </div>
-                        <div class="desa-potential-body">
-                            <span class="desa-info-card-kicker">Wisata &amp; Lingkungan</span>
-                            <h3 class="h5 text-navy mb-2">Destinasi Wisata Desa</h3>
-                            <p class="small text-muted-gov mb-4">
-                                Informasi daya tarik wisata alam dan lingkungan di Desa Sukomulyo beserta petunjuk lokasi dan fasilitas.
-                            </p>
-                            <div class="mt-auto">
-                                <x-editorial-link :href="$link('wisata.index')" label="Jelajahi Wisata Desa" pending="Segera hadir" />
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                {{-- 2. Kartu Katalog UMKM --}}
-                <div class="col-lg-4 desa-reveal">
-                    <article class="desa-potential-card">
-                        <div class="desa-potential-thumb">
-                            @if ($umkmImage)
-                                <img src="{{ $umkmImage }}" alt="Katalog UMKM Desa Sukomulyo">
-                            @else
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" class="w-100 h-100 d-block" role="img" aria-label="Ilustrasi Katalog UMKM Desa">
-                                    <rect width="480" height="300" fill="#EAF4FC"/>
-                                    <rect x="0" y="235" width="480" height="65" fill="#193B65"/>
-                                    <rect x="32" y="135" width="120" height="100" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-                                    <rect x="172" y="155" width="120" height="80" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-                                    <text x="32" y="64" fill="#244F7D" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="1.5">EKONOMI WARGA</text>
-                                    <text x="32" y="96" fill="#193B65" font-family="Georgia, serif" font-size="22" font-weight="bold">Produk UMKM Desa</text>
-                                </svg>
-                            @endif
-                        </div>
-                        <div class="desa-potential-body">
-                            <span class="desa-info-card-kicker">Usaha Masyarakat</span>
-                            <h3 class="h5 text-navy mb-2">Katalog UMKM Digital</h3>
-                            <p class="small text-muted-gov mb-4">
-                                Direktori produk olahan pangan, pertanian, dan usaha mikro warga Desa Sukomulyo dengan kontak pemesanan.
-                            </p>
-                            <div class="mt-auto">
-                                <x-editorial-link :href="$link('umkm.index')" label="Lihat Katalog UMKM" pending="Segera hadir" />
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                {{-- 3. Kartu Karya & Inovasi Warga --}}
-                <div class="col-lg-4 desa-reveal">
-                    <article class="desa-potential-card">
-                        <div class="desa-potential-thumb">
-                            @if ($karyaImage)
-                                <img src="{{ $karyaImage }}" alt="Karya dan Inovasi Warga Desa Sukomulyo">
-                            @else
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" class="w-100 h-100 d-block" role="img" aria-label="Ilustrasi Karya dan Inovasi Warga">
-                                    <rect width="480" height="300" fill="#EAF4FC"/>
-                                    <rect x="0" y="235" width="480" height="65" fill="#193B65"/>
-                                    <circle cx="370" cy="145" r="55" fill="#D5E6F5"/>
-                                    <text x="32" y="64" fill="#244F7D" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="1.5">KREATIVITAS LOKAL</text>
-                                    <text x="32" y="96" fill="#193B65" font-family="Georgia, serif" font-size="22" font-weight="bold">Karya &amp; Budaya Warga</text>
-                                </svg>
-                            @endif
-                        </div>
-                        <div class="desa-potential-body">
-                            <span class="desa-info-card-kicker">Kreativitas &amp; Budaya</span>
-                            <h3 class="h5 text-navy mb-2">Karya &amp; Inovasi Warga</h3>
-                            <p class="small text-muted-gov mb-4">
-                                Dokumentasi kerajinan tangan, kegiatan seni budaya, serta gagasan inovatif masyarakat Desa Sukomulyo.
-                            </p>
-                            <div class="mt-auto">
-                                <x-editorial-link :href="$link('karya.index')" label="Lihat Karya Warga" pending="Segera hadir" />
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('pages.home._potensi')
 
     {{-- ================================================================
          7. PENUTUP & INFORMASI PELAYANAN KANTOR DESA

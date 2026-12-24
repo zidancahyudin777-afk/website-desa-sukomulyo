@@ -9,6 +9,7 @@ document.documentElement.classList.add('js');
 const DesaApp = {
     init() {
         this.initNavbarScroll();
+        this.initHeroSlider();
         this.initBackToTop();
         this.initTooltips();
         this.initMobileNavAutoClose();
@@ -16,6 +17,8 @@ const DesaApp = {
         this.initLightbox();
         this.initDetailModal();
         this.initReveal();
+        this.initScrollReveal();
+        this.initCounters();
     },
 
     /**
@@ -23,14 +26,95 @@ const DesaApp = {
      */
     initNavbarScroll() {
         const navbar = document.querySelector('.js-site-navbar');
-        if (!navbar) return;
+        const heroHeader = document.querySelector('.js-hero-header');
+        const heroSection = document.querySelector('.home-hero-portal');
+        if (!navbar && !heroHeader) return;
 
         const toggleScrolled = () => {
-            navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+            if (navbar) {
+                navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+            }
+
+            if (heroHeader) {
+                const threshold = heroSection
+                    ? Math.max(120, heroSection.offsetHeight - heroHeader.offsetHeight)
+                    : 120;
+                heroHeader.classList.toggle('is-scrolled', window.scrollY > threshold);
+            }
         };
 
         toggleScrolled();
         window.addEventListener('scroll', toggleScrolled, { passive: true });
+    },
+
+    /**
+     * Slider latar hero beranda dengan crossfade halus, pause on hover/focus, dan dot indicator.
+     */
+    initHeroSlider() {
+        const container = document.querySelector('.js-hero-slider');
+        if (!container) return;
+
+        const slides = Array.from(container.querySelectorAll('.home-hero-slide'));
+        if (slides.length <= 1) return;
+
+        const dots = Array.from(container.querySelectorAll('.home-hero-dot'));
+        const titleEl = container.querySelector('.js-hero-title');
+        const subtitleEl = container.querySelector('.js-hero-subtitle');
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let activeIndex = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
+        let timer = null;
+
+        const showSlide = (nextIndex) => {
+            const index = (nextIndex + slides.length) % slides.length;
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('is-active', idx === index);
+            });
+            dots.forEach((dot, idx) => {
+                const isActive = idx === index;
+                dot.classList.toggle('is-active', isActive);
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+
+            const current = slides[index];
+            if (titleEl && current.dataset.judul) {
+                titleEl.textContent = current.dataset.judul;
+            }
+            if (subtitleEl && current.dataset.subjudul) {
+                subtitleEl.textContent = current.dataset.subjudul;
+            }
+
+            activeIndex = index;
+        };
+
+        const startAutoRotate = () => {
+            if (reducedMotion || timer) return;
+            timer = window.setInterval(() => {
+                showSlide(activeIndex + 1);
+            }, 6500);
+        };
+
+        const stopAutoRotate = () => {
+            if (!timer) return;
+            window.clearInterval(timer);
+            timer = null;
+        };
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const targetIndex = Number.parseInt(dot.getAttribute('data-slide-to') || '0', 10);
+                showSlide(targetIndex);
+                stopAutoRotate();
+                startAutoRotate();
+            });
+        });
+
+        container.addEventListener('mouseenter', stopAutoRotate);
+        container.addEventListener('mouseleave', startAutoRotate);
+        container.addEventListener('focusin', stopAutoRotate);
+        container.addEventListener('focusout', startAutoRotate);
+
+        startAutoRotate();
     },
 
     /**
@@ -218,6 +302,81 @@ const DesaApp = {
         } else {
             els.forEach((el) => el.classList.add('is-visible'));
         }
+    },
+
+    /**
+     * Fade-in on scroll untuk elemen .reveal (beranda).
+     * Progressive enhancement: tanpa JS atau dengan reduced-motion elemen tetap terlihat.
+     */
+    initScrollReveal() {
+        const els = document.querySelectorAll('.reveal');
+        if (!els.length) return;
+
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) return;
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+        );
+
+        els.forEach((el) => {
+            el.classList.add('reveal-armed');
+            io.observe(el);
+        });
+    },
+
+    /**
+     * Counter animasi angka statistik (0 -> target, 1200ms, ease-out cubic).
+     * Fallback: angka final tetap tampil dari HTML bila JS/IO tidak tersedia atau reduced-motion.
+     */
+    initCounters() {
+        const els = document.querySelectorAll('[data-counter]');
+        if (!els.length) return;
+
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) return;
+
+        const format = (n) => n.toLocaleString('id-ID');
+        const duration = 1200;
+        const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+        const run = (el) => {
+            const target = parseInt(el.getAttribute('data-counter'), 10);
+            if (Number.isNaN(target)) return;
+            const start = performance.now();
+
+            const tick = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                el.textContent = format(Math.round(target * easeOutCubic(progress)));
+                if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        };
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        run(entry.target);
+                        io.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.4 }
+        );
+
+        els.forEach((el) => {
+            el.textContent = format(0);
+            io.observe(el);
+        });
     },
 
     /**

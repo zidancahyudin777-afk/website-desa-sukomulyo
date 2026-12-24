@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Redesign Profil Desa (Tahap 2 Batch 1)
+   Menggantikan kotak-kotak card kaku pada Visi/Misi, SOTK, dan Data Wilayah
+   dengan panel hierarkis institusional yang bersih dan lega.
+   ========================================================================== */
+
+/* ---------- Visi & Misi ---------- */
+.profil-visi-panel {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    border-left: 4px solid var(--color-gold);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+}
+
+.profil-visi-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    color: var(--color-white);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+.profil-visi-sub {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.profil-mantap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.profil-mantap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.profil-mantap-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-light-blue);
+    color: var(--color-navy);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profil-misi-list {
+    list-style: none;
+    counter-reset: misi;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.profil-misi-list li {
+    counter-increment: misi;
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: 0.25rem 0.75rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.profil-misi-list li::before {
+    content: counter(misi, decimal-leading-zero);
+    grid-row: span 2;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.3;
+}
+
+.profil-misi-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-navy);
+    margin: 0;
+}
+
+.profil-misi-text {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-dark);
+    margin: 0;
+}
+
+/* ---------- SOTK Hierarkis (Tanpa Kotak-Kotak Kecil) ---------- */
+.profil-lead-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.profil-lead-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-navy);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.profil-lead-item.is-gold {
+    border-top-color: var(--color-gold);
+}
+
+.profil-lead-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-subtle);
+}
+
+.profil-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profil-avatar.is-soft {
+    background-color: var(--color-light-blue);
+    color: var(--color-navy);
+}
+
+.profil-sotk-panel {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.profil-sotk-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.profil-sotk-rows {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 2.5rem;
+}
+
+.profil-sotk-person {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.profil-sotk-staff-line {
+    margin-top: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.profil-sotk-staff-line strong {
+    color: var(--color-navy);
+}
+
+/* ---------- Strip 4 Metrik Wilayah ---------- */
+.profil-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.profil-kpi-cell {
+    padding: 1.35rem 1.5rem;
+    border-right: 1px solid var(--color-border);
+}
+
+.profil-kpi-cell:last-child {
+    border-right: 0;
+}
+
+.profil-kpi-value {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+}
+
+.profil-kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 991.98px) {
+    .profil-lead-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-sotk-rows {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-mantap-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profil-kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profil-kpi-cell {
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .profil-kpi-cell:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .profil-kpi-cell:nth-last-child(-n+2) {
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .profil-mantap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-sotk-panel {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profil-lead-item {
+        transition-duration: 0.01ms !important;
+    }
+
+    .profil-lead-item:hover {
+        transform: none;
+    }
+}
