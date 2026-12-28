@@ -5,6 +5,7 @@
         'struktur' => route('struktur-organisasi'),
         'statistik' => route('statistik'),
         'esurat' => route('esurat.index'),
+        'status_permohonan' => route('layanan.status-permohonan'),
         'elapor' => route('elapor.index'),
         'elapor_tracking' => route('elapor.tracking'),
         'wisata' => route('wisata.index'),
@@ -63,6 +64,7 @@
                             <h3 class="footer-heading">Layanan Publik</h3>
                             <ul class="list-unstyled footer-links mb-0">
                                 <li><a href="{{ $routes['esurat'] }}">Pelayanan E-Surat</a></li>
+                                <li><a href="{{ $routes['status_permohonan'] }}">Cek Status Permohonan</a></li>
                                 <li><a href="{{ $routes['elapor'] }}">Pengaduan E-Lapor</a></li>
                                 <li><a href="{{ $routes['elapor_tracking'] }}">Lacak Tiket Laporan</a></li>
                                 <li><a href="{{ $routes['umkm'] }}">Katalog UMKM</a></li>

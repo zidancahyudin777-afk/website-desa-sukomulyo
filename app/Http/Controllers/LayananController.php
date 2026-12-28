@@ -118,6 +118,45 @@ class LayananController extends Controller
             ]);
     }
 
+    public function statusPermohonan(Request $request)
+    {
+        $kodeInput = strtoupper(preg_replace('/[^A-Z0-9\-]/', '', trim((string) $request->query('kode', ''))) ?? '');
+
+        $hasil = null;
+        $tidakDitemukan = false;
+
+        if ($kodeInput !== '') {
+            $record = PermohonanSurat::where('kode_referensi', $kodeInput)->first();
+
+            if ($record) {
+                $statusLabels = [
+                    'menunggu' => 'Menunggu Verifikasi',
+                    'diproses' => 'Sedang Diproses',
+                    'selesai' => 'Selesai',
+                    'ditolak' => 'Ditolak',
+                ];
+
+                $hasil = [
+                    'kode' => $record->kode_referensi,
+                    'jenis_surat' => self::JENIS_SURAT[$record->jenis_surat]['nama'] ?? $record->jenis_surat,
+                    'nama_lengkap' => $record->nama_lengkap,
+                    'dusun' => $record->dusun,
+                    'status' => $statusLabels[$record->status] ?? ucfirst($record->status),
+                    'tanggal' => $record->created_at ? $record->created_at->format('d/m/Y H:i') . ' WITA' : '-',
+                    'catatan' => $record->catatan_petugas ?: 'Permohonan telah tercatat di sistem dan menunggu verifikasi berkas oleh perangkat desa.',
+                ];
+            } else {
+                $tidakDitemukan = true;
+            }
+        }
+
+        return view('pages.e-surat.tracking', [
+            'kodeInput' => $kodeInput,
+            'hasil' => $hasil,
+            'tidakDitemukan' => $tidakDitemukan,
+        ]);
+    }
+
     public function elapor()
     {
         return view('pages.e-lapor.index', [

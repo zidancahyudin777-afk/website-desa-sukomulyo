@@ -21,7 +21,7 @@ class UmkmController extends Controller
         $kategoriList = KategoriKonten::labels('umkm');
         $kategoriAktif = trim((string) $request->query('kategori', ''));
 
-        $query = Umkm::query()->latest('id');
+        $query = Umkm::query()->latest('created_at')->orderByDesc('id');
 
         if ($kategoriAktif !== '' && in_array($kategoriAktif, $kategoriList, true)) {
             $query->where('kategori', $kategoriAktif);
@@ -81,7 +81,7 @@ class UmkmController extends Controller
 
         return redirect()
             ->route('admin.umkm.index')
-            ->with('admin_status', 'Data UMKM berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('umkm', 'ditambahkan'));
     }
 
     public function edit(Umkm $umkm)
@@ -129,7 +129,7 @@ class UmkmController extends Controller
 
         return redirect()
             ->route('admin.umkm.index')
-            ->with('admin_status', 'Data UMKM berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('umkm', 'diperbarui'));
     }
 
     public function destroy(Umkm $umkm)
@@ -140,7 +140,7 @@ class UmkmController extends Controller
 
         return redirect()
             ->route('admin.umkm.index')
-            ->with('admin_status', 'Data UMKM berhasil dihapus.');
+            ->with('admin_status', KategoriKonten::pesanSukses('umkm', 'dihapus'));
     }
 
     private function validasi(Request $request): array

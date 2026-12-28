@@ -20,7 +20,7 @@ class GaleriController extends Controller
         $kategoriList = KategoriKonten::labels('galeri');
         $kategoriAktif = trim((string) $request->query('kategori', ''));
 
-        $query = Galeri::query()->orderBy('urutan')->orderByDesc('id');
+        $query = Galeri::query()->latest('created_at')->orderByDesc('id');
 
         if ($kategoriAktif !== '' && in_array($kategoriAktif, $kategoriList, true)) {
             $query->where('kategori', $kategoriAktif);
@@ -78,7 +78,7 @@ class GaleriController extends Controller
 
         return redirect()
             ->route('admin.galeri.index')
-            ->with('admin_status', 'Dokumentasi galeri berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('galeri', 'ditambahkan'));
     }
 
     public function edit(Galeri $galeri)
@@ -124,7 +124,7 @@ class GaleriController extends Controller
 
         return redirect()
             ->route('admin.galeri.index')
-            ->with('admin_status', 'Dokumentasi galeri berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('galeri', 'diperbarui'));
     }
 
     public function destroy(Galeri $galeri)
@@ -135,7 +135,7 @@ class GaleriController extends Controller
 
         return redirect()
             ->route('admin.galeri.index')
-            ->with('admin_status', 'Dokumentasi galeri berhasil dihapus.');
+            ->with('admin_status', KategoriKonten::pesanSukses('galeri', 'dihapus'));
     }
 
     private function validasi(Request $request): array

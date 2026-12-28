@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlide;
+use App\Support\KategoriKonten;
 use App\Traits\UploadGambar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +19,8 @@ class HeroController extends Controller
     {
         $slides = HeroSlide::query()
             ->orderBy('urutan')
-            ->orderBy('id')
+            ->latest('created_at')
+            ->orderByDesc('id')
             ->paginate(15);
 
         return view('admin.hero.index', [
@@ -64,7 +66,7 @@ class HeroController extends Controller
 
         return redirect()
             ->route('admin.hero.index')
-            ->with('admin_status', 'Gambar hero berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('hero', 'ditambahkan'));
     }
 
     public function edit(HeroSlide $hero)
@@ -108,7 +110,7 @@ class HeroController extends Controller
 
         return redirect()
             ->route('admin.hero.index')
-            ->with('admin_status', 'Gambar hero berhasil diperbarui.');
+            ->with('admin_status', KategoriKonten::pesanSukses('hero', 'diperbarui'));
     }
 
     public function destroy(HeroSlide $hero)
@@ -119,7 +121,7 @@ class HeroController extends Controller
 
         return redirect()
             ->route('admin.hero.index')
-            ->with('admin_status', 'Gambar hero berhasil dihapus.');
+            ->with('admin_status', KategoriKonten::pesanSukses('hero', 'dihapus'));
     }
 
     private function validasi(Request $request, bool $isCreate): array

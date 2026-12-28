@@ -29,9 +29,9 @@ Route::get('/', function () {
             ->take(3)
             ->get(),
         'potensi' => [
-            'wisata' => \App\Models\Wisata::published()->latest('id')->first(),
-            'umkm' => \App\Models\Umkm::published()->latest('id')->first(),
-            'karya' => \App\Models\KaryaWarga::published()->latest('id')->first(),
+            'wisata' => \App\Models\Wisata::published()->latest('created_at')->orderByDesc('id')->first(),
+            'umkm' => \App\Models\Umkm::published()->latest('created_at')->orderByDesc('id')->first(),
+            'karya' => \App\Models\KaryaWarga::published()->latest('created_at')->orderByDesc('id')->first(),
         ],
         'heroSlides' => \App\Models\HeroSlide::published()->get(),
     ]);
@@ -55,6 +55,9 @@ Route::get('/layanan/e-surat', [LayananController::class, 'esurat'])->name('esur
 Route::post('/layanan/e-surat', [LayananController::class, 'submitEsurat'])
     ->middleware('throttle:esurat')
     ->name('esurat.store');
+Route::get('/layanan/status-permohonan', [LayananController::class, 'statusPermohonan'])
+    ->middleware('throttle:tracking')
+    ->name('layanan.status-permohonan');
 
 Route::get('/layanan/e-lapor', [LayananController::class, 'elapor'])->name('elapor.index');
 Route::post('/layanan/e-lapor', [LayananController::class, 'submitElapor'])

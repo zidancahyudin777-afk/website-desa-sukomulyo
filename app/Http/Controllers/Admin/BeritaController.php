@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Berita;
+use App\Support\KategoriKonten;
 use App\Traits\UploadGambar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,7 +30,7 @@ class BeritaController extends Controller
         $kategoriAktif = trim((string) $request->query('kategori', ''));
 
         $query = Berita::query()
-            ->orderByDesc('published_at')
+            ->latest('created_at')
             ->orderByDesc('id');
 
         if ($kategoriAktif !== '' && in_array($kategoriAktif, self::KATEGORI_LIST, true)) {
@@ -95,7 +96,7 @@ class BeritaController extends Controller
 
         return redirect()
             ->route('admin.berita.index')
-            ->with('admin_status', 'Berita berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('berita', 'ditambahkan'));
     }
 
     public function edit(Berita $berita)
@@ -148,7 +149,7 @@ class BeritaController extends Controller
 
         return redirect()
             ->route('admin.berita.index')
-            ->with('admin_status', 'Berita berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('berita', 'diperbarui'));
     }
 
     public function destroy(Berita $berita)
@@ -159,7 +160,7 @@ class BeritaController extends Controller
 
         return redirect()
             ->route('admin.berita.index')
-            ->with('admin_status', 'Berita berhasil dihapus.');
+            ->with('admin_status', KategoriKonten::pesanSukses('berita', 'dihapus'));
     }
 
     private function validasi(Request $request): array

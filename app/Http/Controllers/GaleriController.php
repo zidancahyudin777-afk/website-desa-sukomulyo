@@ -10,7 +10,7 @@ class GaleriController extends Controller
 {
     public function index()
     {
-        $galeri = Galeri::where('is_published', true)->orderBy('urutan')->get();
+        $galeri = Galeri::where('is_published', true)->latest('created_at')->orderByDesc('id')->get();
 
         return view('pages.galeri.index', [
             'galeri' => $galeri,

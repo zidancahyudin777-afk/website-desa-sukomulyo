@@ -5,6 +5,7 @@
         'statistik' => route('statistik'),
         'struktur' => route('struktur-organisasi'),
         'esurat' => route('esurat.index'),
+        'status_permohonan' => route('layanan.status-permohonan'),
         'elapor' => route('elapor.index'),
         'wisata' => route('wisata.index'),
         'umkm' => route('umkm.index'),
@@ -56,11 +57,12 @@
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ request()->routeIs('esurat.*', 'elapor.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs('esurat.*', 'layanan.status-permohonan', 'elapor.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Layanan Publik
                         </a>
                         <ul class="dropdown-menu site-dropdown-menu">
                             <li><a class="dropdown-item" href="{{ $routes['esurat'] }}">Pelayanan Surat (E-Surat)</a></li>
+                            <li><a class="dropdown-item" href="{{ $routes['status_permohonan'] }}">Cek Status Permohonan</a></li>
                             <li><a class="dropdown-item" href="{{ $routes['elapor'] }}">Pengaduan Warga (E-Lapor)</a></li>
                         </ul>
                     </li>

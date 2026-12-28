@@ -21,7 +21,7 @@ class KaryaWargaController extends Controller
         $kategoriList = KategoriKonten::labels('karya-warga');
         $kategoriAktif = trim((string) $request->query('kategori', ''));
 
-        $query = KaryaWarga::query()->latest('id');
+        $query = KaryaWarga::query()->latest('created_at')->orderByDesc('id');
 
         if ($kategoriAktif !== '' && in_array($kategoriAktif, $kategoriList, true)) {
             $query->where('kategori', $kategoriAktif);
@@ -80,7 +80,7 @@ class KaryaWargaController extends Controller
 
         return redirect()
             ->route('admin.karya.index')
-            ->with('admin_status', 'Karya warga berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('karya-warga', 'ditambahkan'));
     }
 
     public function edit(KaryaWarga $karya)
@@ -127,7 +127,7 @@ class KaryaWargaController extends Controller
 
         return redirect()
             ->route('admin.karya.index')
-            ->with('admin_status', 'Karya warga berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('karya-warga', 'diperbarui'));
     }
 
     public function destroy(KaryaWarga $karya)
@@ -138,7 +138,7 @@ class KaryaWargaController extends Controller
 
         return redirect()
             ->route('admin.karya.index')
-            ->with('admin_status', 'Karya warga berhasil dihapus.');
+            ->with('admin_status', KategoriKonten::pesanSukses('karya-warga', 'dihapus'));
     }
 
     private function validasi(Request $request): array

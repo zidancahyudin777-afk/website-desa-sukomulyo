@@ -11,7 +11,7 @@ class PotensiController extends Controller
 {
     public function wisata()
     {
-        $items = Wisata::where('is_published', true)->get();
+        $items = Wisata::where('is_published', true)->latest('created_at')->orderByDesc('id')->get();
 
         return view('pages.wisata.index', [
             'items' => $items,
@@ -22,7 +22,7 @@ class PotensiController extends Controller
 
     public function umkm()
     {
-        $items = Umkm::where('is_published', true)->get();
+        $items = Umkm::where('is_published', true)->latest('created_at')->orderByDesc('id')->get();
 
         return view('pages.umkm.index', [
             'items' => $items,
@@ -33,7 +33,7 @@ class PotensiController extends Controller
 
     public function karya()
     {
-        $items = KaryaWarga::where('is_published', true)->get();
+        $items = KaryaWarga::where('is_published', true)->latest('created_at')->orderByDesc('id')->get();
 
         return view('pages.karya-warga.index', [
             'items' => $items,

@@ -52,7 +52,7 @@ class AdminBeritaTest extends TestCase
                 'is_utama' => '1',
             ])
             ->assertRedirect(route('admin.berita.index'))
-            ->assertSessionHas('admin_status', 'Berita berhasil disimpan.');
+            ->assertSessionHas('admin_status', 'Data Berita berhasil ditambahkan.');
 
         $berita = Berita::where('slug', 'musyawarah-perencanaan-desa')->first();
         $this->assertNotNull($berita);
@@ -78,7 +78,7 @@ class AdminBeritaTest extends TestCase
                 'is_published' => '1',
             ])
             ->assertRedirect(route('admin.berita.index'))
-            ->assertSessionHas('admin_status', 'Berita berhasil disimpan.');
+            ->assertSessionHas('admin_status', 'Data Berita berhasil diperbarui.');
 
         $berita->refresh();
         $this->assertSame('Musyawarah Perencanaan Desa Diperbarui', $berita->judul);
@@ -88,7 +88,7 @@ class AdminBeritaTest extends TestCase
         $this->actingAs($admin)
             ->delete('/admin/berita/' . $berita->id)
             ->assertRedirect(route('admin.berita.index'))
-            ->assertSessionHas('admin_status', 'Berita berhasil dihapus.');
+            ->assertSessionHas('admin_status', 'Data Berita berhasil dihapus.');
 
         $this->assertDatabaseMissing('berita', ['id' => $berita->id]);
         Storage::disk('public')->assertMissing($storedPath);

@@ -21,7 +21,7 @@ class WisataController extends Controller
         $kategoriList = KategoriKonten::labels('wisata');
         $kategoriAktif = trim((string) $request->query('kategori', ''));
 
-        $query = Wisata::query()->latest('id');
+        $query = Wisata::query()->latest('created_at')->orderByDesc('id');
 
         if ($kategoriAktif !== '' && in_array($kategoriAktif, $kategoriList, true)) {
             $query->where('kategori', $kategoriAktif);
@@ -81,7 +81,7 @@ class WisataController extends Controller
 
         return redirect()
             ->route('admin.wisata.index')
-            ->with('admin_status', 'Destinasi wisata berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('wisata', 'ditambahkan'));
     }
 
     public function edit(Wisata $wisata)
@@ -129,7 +129,7 @@ class WisataController extends Controller
 
         return redirect()
             ->route('admin.wisata.index')
-            ->with('admin_status', 'Destinasi wisata berhasil disimpan.');
+            ->with('admin_status', KategoriKonten::pesanSukses('wisata', 'diperbarui'));
     }
 
     public function destroy(Wisata $wisata)
@@ -140,7 +140,7 @@ class WisataController extends Controller
 
         return redirect()
             ->route('admin.wisata.index')
-            ->with('admin_status', 'Destinasi wisata berhasil dihapus.');
+            ->with('admin_status', KategoriKonten::pesanSukses('wisata', 'dihapus'));
     }
 
     private function validasi(Request $request): array

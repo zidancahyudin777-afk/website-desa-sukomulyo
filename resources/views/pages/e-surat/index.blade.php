@@ -15,6 +15,7 @@
         <div class="container py-2">
             <div class="konten-filter-bar">
                 <a href="#form-esurat" class="konten-filter-chip is-active">Ajukan Surat</a>
+                <a href="{{ route('layanan.status-permohonan') }}" class="konten-filter-chip">Cek Status Permohonan</a>
                 <a href="#daftar-persyaratan" class="konten-filter-chip">Jenis &amp; Persyaratan</a>
                 <a href="{{ route('elapor.index') }}" class="konten-filter-chip">Layanan E-Lapor &rarr;</a>
             </div>
@@ -43,9 +44,13 @@
                     <p class="small mb-1">
                         Jenis Surat: <strong>{{ $sukses['jenis_surat'] }}</strong> &bull; Pemohon: <strong>{{ $sukses['nama_lengkap'] }}</strong> ({{ $sukses['dusun'] }})
                     </p>
-                    <p class="small text-muted-gov mb-0">
+                    <p class="small text-muted-gov mb-2">
                         Waktu pengajuan: {{ $sukses['waktu'] }}. Simpan kode referensi di atas dan lanjutkan verifikasi berkas fisik di Kantor Desa Sukomulyo.
                     </p>
+                    <a href="{{ route('layanan.status-permohonan', ['kode' => $sukses['kode']]) }}" class="home-text-link">
+                        <span>Cek Status Permohonan</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
                 </div>
             @endif
 

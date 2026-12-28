@@ -33,6 +33,31 @@ class KategoriKonten
         ['slug' => 'kerajinan', 'label' => 'Kriya & Kerajinan', 'filter_label' => 'Kriya & Kerajinan'],
     ];
 
+    public const LABEL_MODUL = [
+        'berita' => 'Berita',
+        'galeri' => 'Dokumentasi Galeri',
+        'wisata' => 'Destinasi Wisata',
+        'umkm' => 'UMKM',
+        'karya-warga' => 'Karya Warga',
+        'hero' => 'Gambar Hero',
+    ];
+
+    /**
+     * Label manusiawi dari slug modul konten untuk pesan sukses/notifikasi.
+     */
+    public static function labelModul(string $slug): string
+    {
+        return self::LABEL_MODUL[$slug] ?? ucwords(str_replace(['-', '_'], ' ', $slug));
+    }
+
+    /**
+     * Pesan sukses terstandar untuk aksi tambah/perbarui/hapus modul konten.
+     */
+    public static function pesanSukses(string $slug, string $aksi): string
+    {
+        return 'Data ' . self::labelModul($slug) . ' berhasil ' . $aksi . '.';
+    }
+
     /**
      * Daftar label kategori untuk dropdown Admin.
      *

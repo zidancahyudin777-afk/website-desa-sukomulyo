@@ -32,7 +32,7 @@ class HeroSlide extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('is_published', true)->orderBy('urutan')->orderBy('id');
+        return $query->where('is_published', true)->orderBy('urutan')->latest('created_at')->orderByDesc('id');
     }
 
     public function user(): BelongsTo
