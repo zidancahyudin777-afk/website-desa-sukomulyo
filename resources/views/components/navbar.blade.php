@@ -22,11 +22,11 @@
 
 <header class="sticky-top">
     <nav class="navbar navbar-expand-lg site-navbar gov-navbar js-site-navbar" aria-label="Navigasi Utama">
-        <div class="container">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 gap-lg-3">
             {{-- Identitas & Lambang Kabupaten Penajam Paser Utara --}}
-            <a class="navbar-brand d-flex align-items-center gap-3 py-0" href="{{ $routes['home'] }}">
+            <a class="navbar-brand d-flex align-items-center gap-2 gap-sm-3 py-0 me-0 gov-brand-link" href="{{ $routes['home'] }}">
                 <img src="{{ $logoAsset }}" alt="Lambang Kabupaten Penajam Paser Utara" width="40" height="46" class="navbar-logo">
-                <span class="d-flex flex-column">
+                <span class="d-flex flex-column gov-brand-text">
                     <span class="gov-brand-kicker">Kabupaten Penajam Paser Utara</span>
                     <span class="gov-brand-title">Pemerintah Desa Sukomulyo</span>
                     <span class="gov-brand-sub">Kecamatan Sepaku &bull; Kalimantan Timur</span>
@@ -34,13 +34,13 @@
             </a>
 
             {{-- Tombol Menu Mobile --}}
-            <button class="navbar-toggler site-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarCollapse" aria-controls="mainNavbarCollapse" aria-expanded="false" aria-label="Buka menu navigasi">
+            <button class="navbar-toggler site-navbar-toggler ms-auto ms-lg-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarCollapse" aria-controls="mainNavbarCollapse" aria-expanded="false" aria-label="Buka menu navigasi">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             {{-- Menu Navigasi --}}
             <div class="collapse navbar-collapse js-navbar-collapse" id="mainNavbarCollapse">
-                <ul class="navbar-nav ms-auto align-items-lg-center pt-3 pt-lg-0">
+                <ul class="navbar-nav ms-auto align-items-lg-center justify-content-lg-end flex-lg-wrap pt-3 pt-lg-0">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="{{ $routes['home'] }}">Beranda</a>
                     </li>

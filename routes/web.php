@@ -66,6 +66,39 @@ Route::get('/potensi/umkm', [PotensiController::class, 'umkm'])->name('umkm.inde
 Route::get('/potensi/karya-warga', [PotensiController::class, 'karya'])->name('karya.index');
 Route::view('/kebijakan-privasi', 'pages.privasi.index')->name('privasi.index');
 
+/* Fallback serve file storage (untuk shared hosting tanpa symlink storage:link) */
+Route::get('/storage/{path}', function (string $path) {
+    $normalized = str_replace('\\', '/', $path);
+    if ($normalized === '' || str_contains($normalized, '..') || str_starts_with($normalized, '/')) {
+        abort(404);
+    }
+
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    if (! $disk->exists($normalized)) {
+        abort(404);
+    }
+
+    return response()->file($disk->path($normalized), [
+        'Cache-Control' => 'public, max-age=2592000',
+    ]);
+})->where('path', '.*')->name('storage.serve');
+
+/* Endpoint cron opsional untuk layanan eksternal (mis. cron-job.org) */
+Route::get('/cron/pdp-bersihkan', function (\Illuminate\Http\Request $request) {
+    $expected = (string) config('app.cron_token');
+    $provided = (string) $request->query('token', '');
+
+    if ($expected === '' || ! hash_equals($expected, $provided)) {
+        abort(403);
+    }
+
+    \Illuminate\Support\Facades\Artisan::call('pdp:bersihkan', ['--hari' => 365]);
+
+    return response("OK: Pembersihan data retensi PDP selesai.\n", 200, [
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ]);
+})->name('cron.pdp');
+
 /* Panel Administrasi Resmi (Dilindungi Auth + AdminMiddleware + Rate Limiter) */
 Route::get('/admin/login', [AdminController::class, 'showLogin'])->name('admin.login');
 Route::post('/admin/login', [AdminController::class, 'login'])

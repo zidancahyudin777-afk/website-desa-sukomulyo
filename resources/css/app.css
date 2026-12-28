@@ -313,20 +313,52 @@ a {
     flex-shrink: 0;
 }
 
+.site-navbar .gov-brand-link {
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.site-navbar .gov-brand-text {
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.site-navbar .gov-brand-title {
+    line-height: 1.2;
+}
+
 .site-navbar .nav-link {
     position: relative;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--color-dark);
-    padding: 0.5rem 0.25rem;
-    margin-inline: 0.45rem;
+    padding: 0.45rem 0.2rem;
+    margin-inline: 0.3rem;
     white-space: nowrap;
     background-color: transparent;
     border-bottom: 0;
     transition: color 190ms ease-out;
 }
 
+@media (min-width: 992px) {
+    .site-navbar .navbar-collapse {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .site-navbar .navbar-nav {
+        row-gap: 0.25rem;
+    }
+}
+
 @media (min-width: 1200px) {
+    .site-navbar .nav-link {
+        font-size: 0.88rem;
+        margin-inline: 0.45rem;
+    }
+}
+
+@media (min-width: 1400px) {
     .site-navbar .nav-link {
         font-size: 0.9rem;
         margin-inline: 0.6rem;
