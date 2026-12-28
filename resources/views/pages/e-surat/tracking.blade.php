@@ -51,7 +51,12 @@
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 hairline-bottom">
                             <div>
                                 <span class="tracking-dl-label">Kode Referensi</span>
-                                <h3 class="h5 font-editorial text-navy mb-0">{{ $hasil['kode'] }}</h3>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <h3 class="h5 font-editorial text-navy mb-0">{{ $hasil['kode'] }}</h3>
+                                    <x-copy-code-button
+                                        :code="$hasil['kode']"
+                                        aria-label="Salin kode referensi {{ $hasil['kode'] }}" />
+                                </div>
                             </div>
                             <span class="badge-status {{ $statusBadge }}">{{ $hasil['status'] }}</span>
                         </div>

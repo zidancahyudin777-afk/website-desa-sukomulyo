@@ -35,22 +35,44 @@
             </div>
 
             @if (session('esurat_success'))
-                @php($sukses = session('esurat_success'))
+                @php
+                    $sukses = session('esurat_success');
+                    $urlLacakSurat = route('layanan.status-permohonan', ['kode' => $sukses['kode']]);
+                    $waUrlSurat = ! empty($adminWhatsapp)
+                        ? 'https://wa.me/' . $adminWhatsapp . '?text=' . urlencode(
+                            "Halo Admin Desa Sukomulyo, saya telah mengajukan permohonan E-Surat.\n" .
+                            "Kode Referensi: {$sukses['kode']}\n" .
+                            "Jenis Surat: {$sukses['jenis_surat']}\n" .
+                            "Lacak status: {$urlLacakSurat}"
+                        )
+                        : null;
+                @endphp
                 <div class="alert alert-success border rounded-2 p-4 mb-4" role="status">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                         <strong class="text-navy">Permohonan Surat Berhasil Dicatat</strong>
-                        <span class="badge-status badge-status--info">Kode Referensi: {{ $sukses['kode'] }}</span>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="badge-status badge-status--info">Kode Referensi: {{ $sukses['kode'] }}</span>
+                            <x-copy-code-button
+                                :code="$sukses['kode']"
+                                aria-label="Salin kode referensi {{ $sukses['kode'] }}" />
+                        </div>
                     </div>
                     <p class="small mb-1">
                         Jenis Surat: <strong>{{ $sukses['jenis_surat'] }}</strong> &bull; Pemohon: <strong>{{ $sukses['nama_lengkap'] }}</strong> ({{ $sukses['dusun'] }})
                     </p>
-                    <p class="small text-muted-gov mb-2">
+                    <p class="small text-muted-gov mb-3">
                         Waktu pengajuan: {{ $sukses['waktu'] }}. Simpan kode referensi di atas dan lanjutkan verifikasi berkas fisik di Kantor Desa Sukomulyo.
                     </p>
-                    <a href="{{ route('layanan.status-permohonan', ['kode' => $sukses['kode']]) }}" class="home-text-link">
-                        <span>Cek Status Permohonan</span>
-                        <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="{{ $urlLacakSurat }}" class="btn btn-gov-primary btn-sm">
+                            Cek Status Permohonan &rarr;
+                        </a>
+                        @if ($waUrlSurat)
+                            <a href="{{ $waUrlSurat }}" target="_blank" rel="noopener" class="btn btn-success btn-sm">
+                                Konfirmasi via WhatsApp
+                            </a>
+                        @endif
+                    </div>
                 </div>
             @endif
 

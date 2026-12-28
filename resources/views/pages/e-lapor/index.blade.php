@@ -35,18 +35,41 @@
             </div>
 
             @if (session('elapor_success'))
-                @php($tiket = session('elapor_success'))
+                @php
+                    $tiket = session('elapor_success');
+                    $urlLacakTiket = route('elapor.tracking', ['tiket' => $tiket['tiket']]);
+                    $waUrlLapor = ! empty($adminWhatsapp)
+                        ? 'https://wa.me/' . $adminWhatsapp . '?text=' . urlencode(
+                            "Halo Admin Desa Sukomulyo, saya telah mengirim laporan E-Lapor.\n" .
+                            "Nomor Tiket: {$tiket['tiket']}\n" .
+                            "Kategori: {$tiket['kategori']}\n" .
+                            "Lacak status: {$urlLacakTiket}"
+                        )
+                        : null;
+                @endphp
                 <div class="alert alert-success border rounded-2 p-4 mb-4" role="status">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                         <strong class="text-navy">Laporan Berhasil Diterima</strong>
-                        <span class="badge-status badge-status--info">Nomor Tiket: {{ $tiket['tiket'] }}</span>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="badge-status badge-status--info">Nomor Tiket: {{ $tiket['tiket'] }}</span>
+                            <x-copy-code-button
+                                :code="$tiket['tiket']"
+                                aria-label="Salin nomor tiket {{ $tiket['tiket'] }}" />
+                        </div>
                     </div>
-                    <p class="small mb-2">
+                    <p class="small mb-3">
                         Judul: <strong>{{ $tiket['judul'] }}</strong> ({{ $tiket['kategori'] }})
                     </p>
-                    <a href="{{ route('elapor.tracking', ['tiket' => $tiket['tiket']]) }}" class="btn btn-gov-primary btn-sm">
-                        Lacak Status Tiket Ini &rarr;
-                    </a>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="{{ $urlLacakTiket }}" class="btn btn-gov-primary btn-sm">
+                            Lacak Status Tiket Ini &rarr;
+                        </a>
+                        @if ($waUrlLapor)
+                            <a href="{{ $waUrlLapor }}" target="_blank" rel="noopener" class="btn btn-success btn-sm">
+                                Konfirmasi via WhatsApp
+                            </a>
+                        @endif
+                    </div>
                 </div>
             @endif
 

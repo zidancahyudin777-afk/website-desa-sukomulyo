@@ -124,6 +124,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/surat', [AdminSuratController::class, 'index'])->name('surat.index');
     Route::get('/surat/{surat}', [AdminSuratController::class, 'show'])->name('surat.show');
     Route::patch('/surat/{surat}', [AdminSuratController::class, 'update'])->name('surat.update');
+    Route::patch('/surat/{surat}/cetak-data', [AdminSuratController::class, 'simpanCetakData'])->name('surat.cetak-data.update');
+    Route::get('/surat/{surat}/cetak', [AdminSuratController::class, 'cetak'])->name('surat.cetak');
 
     Route::get('/lapor', [AdminLaporController::class, 'index'])->name('lapor.index');
     Route::get('/lapor/{pengaduan}', [AdminLaporController::class, 'show'])->name('lapor.show');

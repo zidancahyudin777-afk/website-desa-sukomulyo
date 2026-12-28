@@ -9,7 +9,10 @@
                 <span class="home-eyebrow">Detail Permohonan E-Surat</span>
                 <h1 class="editorial-title mb-0">{{ $surat->kode_referensi }}</h1>
             </div>
-            <a href="{{ route('admin.surat.index') }}" class="btn btn-gov-outline">Kembali ke Daftar</a>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('admin.surat.cetak', $surat) }}" target="_blank" rel="noopener" class="btn btn-gov-primary">Cetak Surat Resmi</a>
+                <a href="{{ route('admin.surat.index') }}" class="btn btn-gov-outline">Kembali ke Daftar</a>
+            </div>
         </div>
 
         @if (session('admin_status'))
@@ -146,6 +149,87 @@
                         </div>
 
                         <button type="submit" class="btn btn-gov-primary w-100">Simpan Perubahan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-12">
+                <div class="layanan-form-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 hairline-bottom">
+                        <div>
+                            <span class="home-eyebrow">Template Cetak Resmi</span>
+                            <h2 class="h5 font-editorial text-navy mb-0">Edit Data Cetak — {{ $cetakMeta['judul_surat'] ?? 'SURAT KETERANGAN' }}</h2>
+                        </div>
+                        <a href="{{ route('admin.surat.cetak', $surat) }}" target="_blank" rel="noopener" class="btn btn-gov-outline btn-sm">
+                            Pratinjau &amp; Cetak &rarr;
+                        </a>
+                    </div>
+
+                    @error('cetak')
+                        <div class="alert alert-danger small mb-3" role="alert">{{ $message }}</div>
+                    @enderror
+
+                    <form action="{{ route('admin.surat.cetak-data.update', $surat) }}" method="POST">
+                        @csrf
+                        @method('PATCH')
+
+                        <div class="row g-3">
+                            @foreach ($cetakFields as $field)
+                                @php
+                                    $key = $field['key'];
+                                    $tipe = $field['tipe'] ?? 'text';
+                                    $val = old('cetak.' . $key, $cetakValues[$key] ?? '');
+                                @endphp
+                                <div class="{{ $tipe === 'textarea' ? 'col-12' : 'col-md-6' }}">
+                                    <label for="cetak_{{ $key }}" class="form-label fw-semibold small text-navy">
+                                        {{ $field['label'] }}
+                                        @if (! empty($field['wajib']))
+                                            <span class="text-danger">*</span>
+                                        @endif
+                                    </label>
+
+                                    @if ($tipe === 'textarea')
+                                        <textarea
+                                            id="cetak_{{ $key }}"
+                                            name="cetak[{{ $key }}]"
+                                            rows="3"
+                                            maxlength="{{ $field['max_length'] ?? 1000 }}"
+                                            class="form-control @error('cetak.' . $key) is-invalid @enderror"
+                                            placeholder="{{ $field['placeholder'] ?? '' }}"
+                                            @required(! empty($field['wajib']))>{{ $val }}</textarea>
+                                    @elseif ($tipe === 'date')
+                                        <input
+                                            type="date"
+                                            id="cetak_{{ $key }}"
+                                            name="cetak[{{ $key }}]"
+                                            value="{{ $val }}"
+                                            class="form-control @error('cetak.' . $key) is-invalid @enderror"
+                                            @required(! empty($field['wajib']))>
+                                    @else
+                                        <input
+                                            type="text"
+                                            id="cetak_{{ $key }}"
+                                            name="cetak[{{ $key }}]"
+                                            value="{{ $val }}"
+                                            maxlength="{{ $field['max_length'] ?? 255 }}"
+                                            class="form-control @error('cetak.' . $key) is-invalid @enderror"
+                                            placeholder="{{ $field['placeholder'] ?? '' }}"
+                                            @required(! empty($field['wajib']))>
+                                    @endif
+
+                                    @error('cetak.' . $key)
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            @endforeach
+
+                            <div class="col-12 pt-2 d-flex flex-wrap gap-2">
+                                <button type="submit" class="btn btn-gov-primary">Simpan Data Cetak</button>
+                                <a href="{{ route('admin.surat.cetak', $surat) }}" target="_blank" rel="noopener" class="btn btn-gov-outline">Buka Halaman Cetak</a>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div>

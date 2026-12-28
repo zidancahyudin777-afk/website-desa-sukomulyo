@@ -19,6 +19,7 @@ const DesaApp = {
         this.initReveal();
         this.initScrollReveal();
         this.initCounters();
+        this.initCopyButtons();
     },
 
     /**
@@ -45,6 +46,52 @@ const DesaApp = {
 
         toggleScrolled();
         window.addEventListener('scroll', toggleScrolled, { passive: true });
+    },
+
+    /**
+     * Tombol salin kode referensi / nomor tiket dengan fallback execCommand.
+     */
+    initCopyButtons() {
+        const buttons = document.querySelectorAll('.js-copy-code');
+        if (!buttons.length) return;
+
+        const copyFallback = (text) => {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        };
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const text = btn.getAttribute('data-copy-text') || '';
+                const defaultLabel = btn.getAttribute('data-copy-default') || 'Salin';
+                if (!text) return;
+
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        copyFallback(text);
+                    }
+                } catch {
+                    copyFallback(text);
+                }
+
+                btn.textContent = 'Tersalin';
+                window.setTimeout(() => {
+                    btn.textContent = defaultLabel;
+                }, 2000);
+            });
+        });
     },
 
     /**

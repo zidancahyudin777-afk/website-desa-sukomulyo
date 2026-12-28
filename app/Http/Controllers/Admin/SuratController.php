@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\LayananController;
 use App\Models\PermohonanSurat;
 use App\Support\AuditLogger;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class SuratController extends Controller
 {
@@ -64,11 +66,127 @@ class SuratController extends Controller
     {
         AuditLogger::catat('lihat_surat', $surat, "Melihat detail permohonan {$surat->kode_referensi}");
 
+        [$cetakMeta, $cetakFields, $cetakValues] = $this->resolveCetakData($surat);
+
         return view('admin.surat.show', [
             'surat' => $surat,
             'statusList' => self::STATUS_LIST,
             'jenisSurat' => config('surat.jenis', LayananController::JENIS_SURAT),
+            'cetakMeta' => $cetakMeta,
+            'cetakFields' => $cetakFields,
+            'cetakValues' => $cetakValues,
         ]);
+    }
+
+    public function simpanCetakData(Request $request, PermohonanSurat $surat)
+    {
+        [, $cetakFields] = $this->resolveCetakData($surat);
+        $allowedKeys = array_column($cetakFields, 'key');
+
+        $rawInput = $request->input('cetak', []);
+        if (! is_array($rawInput)) {
+            throw ValidationException::withMessages([
+                'cetak' => 'Format data cetak tidak valid.',
+            ]);
+        }
+
+        $unknownKeys = array_diff(array_keys($rawInput), $allowedKeys);
+        if ($unknownKeys !== []) {
+            throw ValidationException::withMessages([
+                'cetak' => 'Terdapat field cetak yang tidak dikenal: ' . implode(', ', $unknownKeys) . '.',
+            ]);
+        }
+
+        $rules = [];
+        $messages = [];
+        foreach ($cetakFields as $field) {
+            $key = $field['key'];
+            $max = (int) ($field['max_length'] ?? 255);
+            $fieldRules = [! empty($field['wajib']) ? 'required' : 'nullable'];
+
+            if (($field['tipe'] ?? 'text') === 'date') {
+                $fieldRules[] = 'date';
+                $messages["cetak.{$key}.date"] = "{$field['label']} harus berupa tanggal yang valid.";
+            } else {
+                $fieldRules[] = 'string';
+                $fieldRules[] = 'max:' . $max;
+                $messages["cetak.{$key}.max"] = "{$field['label']} maksimal {$max} karakter.";
+            }
+
+            $rules["cetak.{$key}"] = $fieldRules;
+            $messages["cetak.{$key}.required"] = "{$field['label']} wajib diisi.";
+        }
+
+        $validated = $request->validate($rules, $messages);
+
+        $saved = [];
+        foreach ($cetakFields as $field) {
+            $key = $field['key'];
+            $val = $validated['cetak'][$key] ?? null;
+            $saved[$key] = is_string($val) ? trim($val) : $val;
+        }
+
+        $surat->update(['cetak_data' => $saved]);
+
+        AuditLogger::catat('update_cetak_surat', $surat, "Memperbarui data cetak surat {$surat->kode_referensi}");
+
+        return back()->with('admin_status', "Data cetak surat {$surat->kode_referensi} berhasil disimpan.");
+    }
+
+    public function cetak(PermohonanSurat $surat)
+    {
+        [$cetakMeta, $cetakFields, $cetakValues] = $this->resolveCetakData($surat);
+
+        AuditLogger::catat('cetak_surat', $surat, "Membuka halaman cetak surat {$surat->kode_referensi}");
+
+        $tanggalFormatted = '-';
+        if (! empty($cetakValues['tanggal_surat'])) {
+            try {
+                $tanggalFormatted = Carbon::parse($cetakValues['tanggal_surat'])->locale('id')->translatedFormat('d F Y');
+            } catch (\Throwable) {
+                $tanggalFormatted = (string) $cetakValues['tanggal_surat'];
+            }
+        }
+
+        return view('admin.surat.cetak', [
+            'surat' => $surat,
+            'jenisSurat' => config('surat.jenis', LayananController::JENIS_SURAT),
+            'cetakMeta' => $cetakMeta,
+            'cetakFields' => $cetakFields,
+            'cetakValues' => $cetakValues,
+            'tanggalFormatted' => $tanggalFormatted,
+        ]);
+    }
+
+    /**
+     * @return array{0: array<string, mixed>, 1: list<array<string, mixed>>, 2: array<string, string>}
+     */
+    private function resolveCetakData(PermohonanSurat $surat): array
+    {
+        $defaultMeta = config('surat.cetak_default', []);
+        $jenisMeta = config('surat.jenis.' . $surat->jenis_surat, []);
+        $meta = array_merge($defaultMeta, is_array($jenisMeta) ? $jenisMeta : []);
+        $fields = $meta['cetak_fields'] ?? $defaultMeta['cetak_fields'] ?? [];
+        $stored = is_array($surat->cetak_data) ? $surat->cetak_data : [];
+
+        $values = [];
+        foreach ($fields as $field) {
+            $key = $field['key'];
+            if (array_key_exists($key, $stored) && $stored[$key] !== null && $stored[$key] !== '') {
+                $values[$key] = (string) $stored[$key];
+                continue;
+            }
+
+            if ($key === 'keperluan') {
+                $values[$key] = (string) ($surat->keperluan ?? '');
+            } elseif ($key === 'tanggal_surat') {
+                $values[$key] = now()->format('Y-m-d');
+            } else {
+                $values[$key] = (string) ($field['default'] ?? '');
+            }
+        }
+
+        return [$meta, $fields, $values];
     }
 
     public function update(Request $request, PermohonanSurat $surat)

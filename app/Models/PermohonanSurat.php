@@ -21,6 +21,7 @@ class PermohonanSurat extends Model
         'ktp_path',
         'kk_path',
         'data_tambahan',
+        'cetak_data',
         'status',
         'catatan_petugas',
         'ip_hash',
@@ -42,6 +43,7 @@ class PermohonanSurat extends Model
             'nik_encrypted' => 'encrypted',
             'no_hp_encrypted' => 'encrypted',
             'data_tambahan' => 'array',
+            'cetak_data' => 'array',
             'persetujuan_pada' => 'datetime',
         ];
     }

@@ -86,10 +86,30 @@ class LayananController extends Controller
         return $folderBersih . '/' . $namaAcak;
     }
 
+    private function adminWhatsappNumber(): ?string
+    {
+        $raw = trim((string) config('surat.admin_whatsapp', ''));
+        if ($raw === '') {
+            return null;
+        }
+
+        $digits = preg_replace('/[^0-9]/', '', $raw) ?? '';
+        if (str_starts_with($digits, '0')) {
+            $digits = '62' . substr($digits, 1);
+        }
+
+        if (! preg_match('/^[1-9][0-9]{8,15}$/', $digits)) {
+            return null;
+        }
+
+        return $digits;
+    }
+
     public function esurat()
     {
         return view('pages.e-surat.index', [
             'jenisSuratList' => $this->jenisSuratConfig(),
+            'adminWhatsapp' => $this->adminWhatsappNumber(),
         ]);
     }
 
@@ -259,6 +279,7 @@ class LayananController extends Controller
     {
         return view('pages.e-lapor.index', [
             'kategoriLaporan' => self::KATEGORI_LAPORAN,
+            'adminWhatsapp' => $this->adminWhatsappNumber(),
         ]);
     }
 
