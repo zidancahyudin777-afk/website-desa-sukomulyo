@@ -50,6 +50,7 @@ class Berita extends Model
             ->where('is_published', true)
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
+            ->orderByDesc('published_at')
             ->latest('created_at')
             ->orderByDesc('id');
     }

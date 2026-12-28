@@ -122,4 +122,58 @@ class BlockerFixesTest extends TestCase
             ->assertRedirect(route('admin.karya.index'))
             ->assertSessionHas('admin_status', 'Data Karya Warga berhasil dihapus.');
     }
+
+    public function test_daftar_berita_publik_urut_terbaru_ke_terlama_meski_created_at_sama(): void
+    {
+        $sameCreatedAt = now()->subDays(4);
+
+        Berita::create([
+            'slug' => 'berita-14-des',
+            'judul' => 'Berita Tanggal 14 Desember',
+            'kategori' => 'Pengumuman',
+            'konten' => 'Konten 14 Des.',
+            'published_at' => now()->subDays(14),
+            'is_published' => true,
+            'created_at' => $sameCreatedAt,
+        ]);
+
+        Berita::create([
+            'slug' => 'berita-13-des',
+            'judul' => 'Berita Tanggal 13 Desember',
+            'kategori' => 'Pengumuman',
+            'konten' => 'Konten 13 Des.',
+            'published_at' => now()->subDays(15),
+            'is_published' => true,
+            'created_at' => $sameCreatedAt,
+        ]);
+
+        Berita::create([
+            'slug' => 'berita-12-des',
+            'judul' => 'Berita Tanggal 12 Desember',
+            'kategori' => 'Pengumuman',
+            'konten' => 'Konten 12 Des.',
+            'published_at' => now()->subDays(16),
+            'is_published' => true,
+            'created_at' => $sameCreatedAt,
+        ]);
+
+        Berita::create([
+            'slug' => 'berita-hari-ini',
+            'judul' => 'Berita Paling Baru Hari Ini',
+            'kategori' => 'Pemerintahan',
+            'konten' => 'Konten terbaru.',
+            'published_at' => now(),
+            'is_published' => true,
+            'created_at' => now(),
+        ]);
+
+        $this->get(route('berita.index'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Berita Paling Baru Hari Ini',
+                'Berita Tanggal 14 Desember',
+                'Berita Tanggal 13 Desember',
+                'Berita Tanggal 12 Desember',
+            ]);
+    }
 }

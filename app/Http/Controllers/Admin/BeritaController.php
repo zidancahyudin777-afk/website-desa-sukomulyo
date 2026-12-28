@@ -30,6 +30,7 @@ class BeritaController extends Controller
         $kategoriAktif = trim((string) $request->query('kategori', ''));
 
         $query = Berita::query()
+            ->orderByDesc('published_at')
             ->latest('created_at')
             ->orderByDesc('id');
 
