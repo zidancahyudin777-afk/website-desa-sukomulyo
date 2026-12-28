@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Berita & Informasi Desa')
-@section('meta_description', 'Berita kegiatan, informasi pemerintahan, pembangunan, sosial budaya, serta pengumuman resmi Pemerintah Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')
+@section('meta_description', 'Berita kegiatan, informasi pemerintahan, pembangunan, sosial budaya, serta pengumuman resmi Pemerintah Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')
 
 @section('content')
 
     <x-page-header
-        title="Berita & Informasi Pemerintah Desa Suko Mulyo"
-        lead="Pusat publikasi kegiatan pemerintahan, pelaksanaan pembangunan, aktivitas kemasyarakatan, sosial budaya, serta pengumuman resmi bagi warga Desa Suko Mulyo."
+        title="Berita & Informasi Pemerintah Desa Sukomulyo"
+        lead="Pusat publikasi kegiatan pemerintahan, pelaksanaan pembangunan, aktivitas kemasyarakatan, sosial budaya, serta pengumuman resmi bagi warga Desa Sukomulyo."
         :breadcrumbs="[['label' => 'Berita & Informasi']]"
     />
 
@@ -210,7 +210,7 @@
             <div class="galeri-cta-band reveal">
                 <div>
                     <h2 id="galeri-cta-title" class="h4 font-editorial text-navy mb-1">
-                        Galeri Dokumentasi Kegiatan Desa Suko Mulyo
+                        Galeri Dokumentasi Kegiatan Desa Sukomulyo
                     </h2>
                     <p class="text-muted-gov mb-0">
                         Telusuri dokumentasi foto kegiatan pemerintahan, gotong royong warga, dan pembangunan desa.

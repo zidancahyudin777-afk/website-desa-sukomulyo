@@ -41,6 +41,9 @@ Route::get('/profil', function () {
     return view('pages.profil.index');
 })->name('profil.index');
 
+Route::view('/statistik', 'pages.statistik')->name('statistik');
+Route::view('/struktur-organisasi', 'pages.struktur-organisasi')->name('struktur-organisasi');
+
 Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
 Route::get('/berita/{slug}', [BeritaController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -64,6 +67,12 @@ Route::get('/layanan/e-lapor/lacak', [LayananController::class, 'trackingElapor'
 Route::get('/potensi/wisata', [PotensiController::class, 'wisata'])->name('wisata.index');
 Route::get('/potensi/umkm', [PotensiController::class, 'umkm'])->name('umkm.index');
 Route::get('/potensi/karya-warga', [PotensiController::class, 'karya'])->name('karya.index');
+
+/* Pengalihan path singkat agar tidak 404 */
+Route::redirect('/wisata', '/potensi/wisata', 301);
+Route::redirect('/umkm', '/potensi/umkm', 301);
+Route::redirect('/karya', '/potensi/karya-warga', 301);
+
 Route::view('/kebijakan-privasi', 'pages.privasi.index')->name('privasi.index');
 
 /* Fallback serve file storage (untuk shared hosting tanpa symlink storage:link) */

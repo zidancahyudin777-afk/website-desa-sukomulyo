@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Kebijakan Privasi')
-@section('meta_description', 'Kebijakan Privasi dan perlindungan data pribadi warga pada Portal Resmi Pemerintah Desa Suko Mulyo sesuai UU No. 27 Tahun 2022 (UU PDP).')
+@section('meta_description', 'Kebijakan Privasi dan perlindungan data pribadi warga pada Portal Resmi Pemerintah Desa Sukomulyo sesuai UU No. 27 Tahun 2022 (UU PDP).')
 
 @section('content')
 
     <x-page-header
         title="Kebijakan Privasi"
-        lead="Penjelasan mengenai pengumpulan, penggunaan, penyimpanan, dan perlindungan data pribadi warga pada Portal Resmi Pemerintah Desa Suko Mulyo."
+        lead="Penjelasan mengenai pengumpulan, penggunaan, penyimpanan, dan perlindungan data pribadi warga pada Portal Resmi Pemerintah Desa Sukomulyo."
         :breadcrumbs="[['label' => 'Kebijakan Privasi']]"
     />
 
@@ -15,7 +15,7 @@
         <div class="container">
             <div class="berita-article-prose reveal">
                 <span class="home-eyebrow">Perlindungan Data Pribadi</span>
-                <h2 id="privasi-heading" class="home-section-title mb-4">Komitmen Pemerintah Desa Suko Mulyo</h2>
+                <h2 id="privasi-heading" class="home-section-title mb-4">Komitmen Pemerintah Desa Sukomulyo</h2>
 
                 <div class="mb-4 pb-4 hairline-bottom">
                     <h3 class="h5 font-editorial text-navy mb-2">1. Data Pribadi yang Dikumpulkan</h3>
@@ -50,14 +50,14 @@
                 <div class="mb-4 pb-4 hairline-bottom">
                     <h3 class="h5 font-editorial text-navy mb-2">5. Masa Retensi &amp; Hak Warga</h3>
                     <p class="mb-0">
-                        Data pribadi pada permohonan atau laporan yang telah selesai atau ditolak akan dianonimkan secara berkala setelah melewati masa retensi (bawaan 365 hari). Warga berhak meminta konfirmasi, perbaikan, atau penghapusan data pribadi dengan datang langsung ke Kantor Desa Suko Mulyo membawa identitas resmi.
+                        Data pribadi pada permohonan atau laporan yang telah selesai atau ditolak akan dianonimkan secara berkala setelah melewati masa retensi (bawaan 365 hari). Warga berhak meminta konfirmasi, perbaikan, atau penghapusan data pribadi dengan datang langsung ke Kantor Desa Sukomulyo membawa identitas resmi.
                     </p>
                 </div>
 
                 <div>
                     <h3 class="h5 font-editorial text-navy mb-2">6. Kontak Pengelola Data</h3>
                     <p class="mb-0">
-                        Pertanyaan atau permintaan terkait perlindungan data pribadi dapat disampaikan langsung kepada Sekretariat Pemerintah Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur.
+                        Pertanyaan atau permintaan terkait perlindungan data pribadi dapat disampaikan langsung kepada Sekretariat Pemerintah Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur.
                     </p>
                 </div>
             </div>

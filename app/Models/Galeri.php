@@ -66,7 +66,7 @@ class Galeri extends Model
             return KontenPublik::placeholder(
                 'GALERI ' . strtoupper($this->kategori ?? 'DESA'),
                 Str::limit($this->judul, 42),
-                'Dokumentasi Pemerintah Desa Suko Mulyo • Kec. Sepaku'
+                'Dokumentasi Pemerintah Desa Sukomulyo • Kec. Sepaku'
             );
         }
 

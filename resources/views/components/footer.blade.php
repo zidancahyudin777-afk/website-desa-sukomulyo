@@ -1,16 +1,18 @@
 @php
     $routes = [
-        'home' => \Illuminate\Support\Facades\Route::has('home') ? route('home') : url('/'),
-        'profil' => \Illuminate\Support\Facades\Route::has('profil.index') ? route('profil.index') : url('/#profil-desa'),
-        'statistik' => url('/#statistik-desa'),
-        'esurat' => \Illuminate\Support\Facades\Route::has('esurat.index') ? route('esurat.index') : url('/#layanan-esurat'),
-        'elapor' => \Illuminate\Support\Facades\Route::has('elapor.index') ? route('elapor.index') : url('/#layanan-elapor'),
-        'elapor_tracking' => \Illuminate\Support\Facades\Route::has('elapor.tracking') ? route('elapor.tracking') : url('/#layanan-elapor'),
-        'wisata' => \Illuminate\Support\Facades\Route::has('wisata.index') ? route('wisata.index') : url('/#potensi-desa'),
-        'umkm' => \Illuminate\Support\Facades\Route::has('umkm.index') ? route('umkm.index') : url('/#potensi-desa'),
-        'karya' => \Illuminate\Support\Facades\Route::has('karya.index') ? route('karya.index') : url('/#potensi-desa'),
-        'berita' => \Illuminate\Support\Facades\Route::has('berita.index') ? route('berita.index') : url('/#berita-terbaru'),
-        'galeri' => \Illuminate\Support\Facades\Route::has('galeri.index') ? route('galeri.index') : url('/#berita-terbaru'),
+        'home' => route('home'),
+        'profil' => route('profil.index'),
+        'struktur' => route('struktur-organisasi'),
+        'statistik' => route('statistik'),
+        'esurat' => route('esurat.index'),
+        'elapor' => route('elapor.index'),
+        'elapor_tracking' => route('elapor.tracking'),
+        'wisata' => route('wisata.index'),
+        'umkm' => route('umkm.index'),
+        'karya' => route('karya.index'),
+        'berita' => route('berita.index'),
+        'galeri' => route('galeri.index'),
+        'privasi' => route('privasi.index'),
     ];
 
     $footerLogo = file_exists(public_path('images/logo/logo-desa.png'))
@@ -49,6 +51,7 @@
                             <ul class="list-unstyled footer-links mb-0">
                                 <li><a href="{{ $routes['home'] }}">Beranda</a></li>
                                 <li><a href="{{ $routes['profil'] }}">Profil Desa</a></li>
+                                <li><a href="{{ $routes['struktur'] }}">Struktur Organisasi</a></li>
                                 <li><a href="{{ $routes['statistik'] }}">Statistik Desa</a></li>
                                 <li><a href="{{ $routes['berita'] }}">Berita &amp; Pengumuman</a></li>
                                 <li><a href="{{ $routes['galeri'] }}">Galeri Kegiatan</a></li>
@@ -64,11 +67,12 @@
                                 <li><a href="{{ $routes['elapor_tracking'] }}">Lacak Tiket Laporan</a></li>
                                 <li><a href="{{ $routes['umkm'] }}">Katalog UMKM</a></li>
                                 <li><a href="{{ $routes['karya'] }}">Karya &amp; Inovasi Warga</a></li>
-                                <li><a href="{{ \Illuminate\Support\Facades\Route::has('privasi.index') ? route('privasi.index') : url('/kebijakan-privasi') }}">Kebijakan Privasi</a></li>
+                                <li><a href="{{ $routes['privasi'] }}">Kebijakan Privasi</a></li>
                             </ul>
                         </div>
 
                         <div class="col-12 col-sm-4">
+                            {{-- TODO: Ganti placeholder alamat, kontak, dan jam pelayanan dengan data resmi kantor desa --}}
                             <h3 class="footer-heading">Kantor Desa</h3>
                             <ul class="list-unstyled footer-contact mb-0">
                                 <li>

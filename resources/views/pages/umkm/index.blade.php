@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Katalog UMKM Desa')
-@section('meta_description', 'Direktori usaha mikro, kecil, dan menengah (UMKM) masyarakat Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')
+@section('meta_description', 'Direktori usaha mikro, kecil, dan menengah (UMKM) masyarakat Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')
 
 @section('content')
 
     <x-page-header
-        title="Katalog UMKM Desa Suko Mulyo"
-        lead="Direktori produk usaha mikro masyarakat, olahan pangan, hasil pertanian, dan kerajinan warga Desa Suko Mulyo."
+        title="Katalog UMKM Desa Sukomulyo"
+        lead="Direktori produk usaha mikro masyarakat, olahan pangan, hasil pertanian, dan kerajinan warga Desa Sukomulyo."
         :breadcrumbs="[['label' => 'Potensi Desa'], ['label' => 'Katalog UMKM']]"
     />
 

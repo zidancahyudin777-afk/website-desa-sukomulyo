@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Pelayanan E-Surat')
-@section('meta_description', 'Layanan permohonan surat keterangan administrasi kependudukan secara daring di Pemerintah Desa Suko Mulyo, Kecamatan Sepaku.')
+@section('meta_description', 'Layanan permohonan surat keterangan administrasi kependudukan secara daring di Pemerintah Desa Sukomulyo, Kecamatan Sepaku.')
 
 @section('content')
 
     <x-page-header
         title="Pelayanan Surat Keterangan (E-Surat)"
-        lead="Formulir pengajuan surat pengantar dan surat keterangan administrasi secara daring untuk warga Desa Suko Mulyo, Kecamatan Sepaku."
+        lead="Formulir pengajuan surat pengantar dan surat keterangan administrasi secara daring untuk warga Desa Sukomulyo, Kecamatan Sepaku."
         :breadcrumbs="[['label' => 'Layanan Publik'], ['label' => 'E-Surat']]"
     />
 
@@ -29,7 +29,7 @@
                 </svg>
                 <div class="small text-muted-gov">
                     <strong class="text-navy">Keamanan &amp; Privasi Data:</strong>
-                    Data NIK dan nomor telepon pemohon dilindungi enkripsi pada sistem. Setelah mengirim permohonan, simpan kode referensi Anda dan bawa berkas asli (KTP &amp; KK) ke Kantor Kepala Desa Suko Mulyo.
+                    Data NIK dan nomor telepon pemohon dilindungi enkripsi pada sistem. Setelah mengirim permohonan, simpan kode referensi Anda dan bawa berkas asli (KTP &amp; KK) ke Kantor Kepala Desa Sukomulyo.
                 </div>
             </div>
 
@@ -44,7 +44,7 @@
                         Jenis Surat: <strong>{{ $sukses['jenis_surat'] }}</strong> &bull; Pemohon: <strong>{{ $sukses['nama_lengkap'] }}</strong> ({{ $sukses['dusun'] }})
                     </p>
                     <p class="small text-muted-gov mb-0">
-                        Waktu pengajuan: {{ $sukses['waktu'] }}. Simpan kode referensi di atas dan lanjutkan verifikasi berkas fisik di Kantor Desa Suko Mulyo.
+                        Waktu pengajuan: {{ $sukses['waktu'] }}. Simpan kode referensi di atas dan lanjutkan verifikasi berkas fisik di Kantor Desa Sukomulyo.
                     </p>
                 </div>
             @endif
@@ -113,7 +113,7 @@
 
                                 <div class="col-12">
                                     <label for="alamat" class="form-label fw-semibold small text-navy">Alamat Lengkap (RT / Dusun) <span class="text-danger">*</span></label>
-                                    <input type="text" id="alamat" name="alamat" value="{{ old('alamat') }}" class="form-control @error('alamat') is-invalid @enderror" placeholder="RT 01, Dusun I, Desa Suko Mulyo" required>
+                                    <input type="text" id="alamat" name="alamat" value="{{ old('alamat') }}" class="form-control @error('alamat') is-invalid @enderror" placeholder="RT 01, Dusun I, Desa Sukomulyo" required>
                                     @error('alamat')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -178,9 +178,9 @@
 
                     <div class="layanan-sidebar-block">
                         <span class="home-eyebrow">Pelayanan Tatap Muka</span>
-                        <h3 class="h5 font-editorial text-navy mb-2">Kantor Pemerintah Desa Suko Mulyo</h3>
+                        <h3 class="h5 font-editorial text-navy mb-2">Kantor Pemerintah Desa Sukomulyo</h3>
                         <p class="text-muted-gov mb-3">
-                            Layanan administrasi terpadu dilayani di Kantor Kepala Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.
+                            Layanan administrasi terpadu dilayani di Kantor Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.
                         </p>
                         <a href="{{ route('profil.index') }}#struktur-pemerintahan" class="home-text-link">
                             <span>Lihat Perangkat Pelayanan Desa</span>

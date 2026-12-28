@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Galeri Kegiatan Desa')
-@section('meta_description', 'Galeri dokumentasi kegiatan Pemerintah Desa Suko Mulyo: pemerintahan desa, kegiatan masyarakat, pembangunan, serta sosial dan budaya di Kecamatan Sepaku.')
+@section('meta_description', 'Galeri dokumentasi kegiatan Pemerintah Desa Sukomulyo: pemerintahan desa, kegiatan masyarakat, pembangunan, serta sosial dan budaya di Kecamatan Sepaku.')
 
 @section('content')
 
     <x-page-header
-        title="Galeri Kegiatan Desa Suko Mulyo"
-        lead="Dokumentasi kegiatan pemerintahan desa, kegiatan masyarakat, pembangunan, serta sosial dan budaya di Desa Suko Mulyo, Kecamatan Sepaku."
+        title="Galeri Kegiatan Desa Sukomulyo"
+        lead="Dokumentasi kegiatan pemerintahan desa, kegiatan masyarakat, pembangunan, serta sosial dan budaya di Desa Sukomulyo, Kecamatan Sepaku."
         :breadcrumbs="[['label' => 'Berita & Informasi', 'url' => route('berita.index')], ['label' => 'Galeri Kegiatan']]"
     />
 

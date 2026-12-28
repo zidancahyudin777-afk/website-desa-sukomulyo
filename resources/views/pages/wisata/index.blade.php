@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Destinasi Wisata Desa')
-@section('meta_description', 'Informasi potensi destinasi wisata alam, wisata edukasi, dan wisata budaya di Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')
+@section('meta_description', 'Informasi potensi destinasi wisata alam, wisata edukasi, dan wisata budaya di Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.')
 
 @section('content')
 
     <x-page-header
-        title="Destinasi Wisata Desa Suko Mulyo"
-        lead="Pengenalan potensi daya tarik wisata alam, edukasi lingkungan, dan ruang kegiatan budaya di Desa Suko Mulyo."
+        title="Destinasi Wisata Desa Sukomulyo"
+        lead="Pengenalan potensi daya tarik wisata alam, edukasi lingkungan, dan ruang kegiatan budaya di Desa Sukomulyo."
         :breadcrumbs="[['label' => 'Potensi Desa'], ['label' => 'Destinasi Wisata']]"
     />
 

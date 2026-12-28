@@ -66,7 +66,7 @@ class Umkm extends Model
             return KontenPublik::placeholder(
                 'KATALOG UMKM',
                 Str::limit($this->nama_usaha, 42),
-                'Produk Usaha Mikro Desa Suko Mulyo'
+                'Produk Usaha Mikro Desa Sukomulyo'
             );
         }
 

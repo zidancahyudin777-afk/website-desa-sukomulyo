@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Pengaduan Warga (E-Lapor)')
-@section('meta_description', 'Kanal pengaduan masyarakat dan penyampaian aspirasi warga kepada Pemerintah Desa Suko Mulyo, Kecamatan Sepaku.')
+@section('meta_description', 'Kanal pengaduan masyarakat dan penyampaian aspirasi warga kepada Pemerintah Desa Sukomulyo, Kecamatan Sepaku.')
 
 @section('content')
 
     <x-page-header
         title="Pengaduan & Aspirasi Warga (E-Lapor)"
-        lead="Sarana penyampaian laporan kondisi lingkungan, saran pembangunan, serta masukan pelayanan publik kepada Pemerintah Desa Suko Mulyo."
+        lead="Sarana penyampaian laporan kondisi lingkungan, saran pembangunan, serta masukan pelayanan publik kepada Pemerintah Desa Sukomulyo."
         :breadcrumbs="[['label' => 'Layanan Publik'], ['label' => 'E-Lapor']]"
     />
 

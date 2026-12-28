@@ -299,6 +299,7 @@
                 </div>
 
                 <div class="col-lg-5">
+                    {{-- TODO: Ganti placeholder alamat lengkap dan jam pelayanan dengan data resmi kantor desa --}}
                     <div class="home-office">
                         <h3 class="h5 mb-3 text-navy">Kantor Pemerintah Desa Sukomulyo</h3>
                         <dl class="mb-0">

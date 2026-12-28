@@ -66,7 +66,7 @@ class Wisata extends Model
             return KontenPublik::placeholder(
                 strtoupper($this->kategori ?? 'DESTINASI WISATA'),
                 Str::limit($this->nama, 42),
-                'Desa Suko Mulyo • Kecamatan Sepaku'
+                'Desa Sukomulyo • Kecamatan Sepaku'
             );
         }
 

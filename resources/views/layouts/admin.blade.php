@@ -21,14 +21,14 @@
             {{-- Sidebar (permanen di desktop lg+, offcanvas di mobile) --}}
             <aside id="adminSidebar" class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Navigasi Panel Admin">
                 <div class="admin-sidebar-brand justify-content-between">
-                    <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none">
-                        <img src="{{ asset('images/logo/logo-ppu.png') }}" alt="Lambang Kabupaten Penajam Paser Utara" width="30" height="35" style="width: auto; height: 36px; object-fit: contain;">
-                        <div>
-                            <span class="d-block text-uppercase fw-bold text-muted-gov" style="font-size: 0.65rem; letter-spacing: 0.06em;">Panel Admin</span>
-                            <span class="d-block font-editorial fw-bold text-navy" style="font-size: 0.98rem; line-height: 1.2;">Desa Sukomulyo</span>
+                    <a href="{{ route('admin.dashboard') }}" class="admin-sidebar-brand-link d-flex align-items-center gap-2 text-decoration-none min-w-0 flex-grow-1">
+                        <img src="{{ asset('images/logo/logo-ppu.png') }}" alt="Lambang Kabupaten Penajam Paser Utara" width="32" height="36" class="admin-sidebar-logo">
+                        <div class="min-w-0">
+                            <span class="d-block text-uppercase fw-bold text-muted-gov text-truncate" style="font-size: 0.65rem; letter-spacing: 0.06em;">Panel Admin</span>
+                            <span class="d-block font-editorial fw-bold text-navy text-truncate" style="font-size: 0.98rem; line-height: 1.2;">Desa Sukomulyo</span>
                         </div>
                     </a>
-                    <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Tutup menu"></button>
+                    <button type="button" class="btn-close d-lg-none flex-shrink-0" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Tutup menu"></button>
                 </div>
 
                 <nav class="admin-sidebar-nav" aria-label="Menu Admin">

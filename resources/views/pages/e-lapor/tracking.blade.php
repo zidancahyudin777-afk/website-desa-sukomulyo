@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Lacak Tiket E-Lapor')
-@section('meta_description', 'Lacak status penanganan laporan atau aspirasi warga Desa Suko Mulyo menggunakan nomor tiket E-Lapor.')
+@section('meta_description', 'Lacak status penanganan laporan atau aspirasi warga Desa Sukomulyo menggunakan nomor tiket E-Lapor.')
 
 @section('content')
 
     <x-page-header
         title="Lacak Status Tiket E-Lapor"
-        lead="Masukkan nomor tiket pengaduan untuk memantau perkembangan verifikasi dan tindak lanjut dari Pemerintah Desa Suko Mulyo."
+        lead="Masukkan nomor tiket pengaduan untuk memantau perkembangan verifikasi dan tindak lanjut dari Pemerintah Desa Sukomulyo."
         :breadcrumbs="[['label' => 'E-Lapor', 'url' => route('elapor.index')], ['label' => 'Lacak Tiket']]"
     />
 
@@ -89,7 +89,7 @@
                             <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                         </svg>
                         <div>
-                            <h3 class="h6 fw-bold text-navy mb-1">Nomor Tiket &ldquo;{{ $kodeInput }}&rdquo; Tidak Terdaftar</h3>
+                            <h3 class="h6 fw-bold text-navy mb-1">Nomor Tiket "{{ $kodeInput }}" Tidak Terdaftar</h3>
                             <p class="small text-muted-gov mb-2">
                                 Nomor tiket tidak terdaftar. Periksa kembali kode Anda atau hubungi kantor desa.
                             </p>

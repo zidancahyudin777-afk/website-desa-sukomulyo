@@ -81,7 +81,7 @@
                                     @endif
                                 </td>
                                 <td class="small text-muted-gov">
-                                    {{ $item->published_at?->format('d/m/Y H:i') ?? '-' }}
+                                    {{ $item->published_at ? $item->published_at->format('d/m/Y H:i') . ' WITA' : '-' }}
                                 </td>
                                 <td class="text-end">
                                     <div class="d-inline-flex flex-wrap gap-2 justify-content-end">

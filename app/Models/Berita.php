@@ -60,7 +60,7 @@ class Berita extends Model
             return KontenPublik::placeholder(
                 strtoupper($this->kategori ?? 'BERITA DESA'),
                 Str::limit($this->judul, 42),
-                'Desa Suko Mulyo • Kecamatan Sepaku'
+                'Desa Sukomulyo • Kecamatan Sepaku'
             );
         }
 
@@ -98,7 +98,7 @@ class Berita extends Model
             return 'Contoh Publikasi (DEMO)';
         }
 
-        return $this->published_at?->translatedFormat('d F Y') ?? '-';
+        return $this->published_at?->locale('id')->translatedFormat('d F Y') ?? '-';
     }
 
     public function getPenulisAttribute(?string $value): string
@@ -107,7 +107,7 @@ class Berita extends Model
             return $value;
         }
 
-        return $this->user?->name ?? 'Pemerintah Desa Suko Mulyo';
+        return $this->user?->name ?? 'Pemerintah Desa Sukomulyo';
     }
 
     public function getSumberAttribute(?string $value): string
@@ -117,8 +117,8 @@ class Berita extends Model
         }
 
         return $this->is_demo
-            ? 'Dokumentasi Pratinjau Portal Pemerintah Desa Suko Mulyo'
-            : 'Portal Resmi Pemerintah Desa Suko Mulyo';
+            ? 'Dokumentasi Pratinjau Portal Pemerintah Desa Sukomulyo'
+            : 'Portal Resmi Pemerintah Desa Sukomulyo';
     }
 
     public function getCatatanResmiAttribute(?string $value): ?string
@@ -128,7 +128,7 @@ class Berita extends Model
         }
 
         return $this->is_demo
-            ? 'Konten ini berstatus DEMO (Contoh Pratinjau Struktur Halaman). Berita resmi kegiatan Pemerintah Desa Suko Mulyo akan ditampilkan sesuai rilis dokumentasi kantor desa.'
+            ? 'Konten ini berstatus DEMO (Contoh Pratinjau Struktur Halaman). Berita resmi kegiatan Pemerintah Desa Sukomulyo akan ditampilkan sesuai rilis dokumentasi kantor desa.'
             : null;
     }
 

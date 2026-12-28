@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Karya & Inovasi Warga')
-@section('meta_description', 'Dokumentasi karya seni budaya, kerajinan tangan, dan gagasan inovatif warga Desa Suko Mulyo, Kecamatan Sepaku.')
+@section('meta_description', 'Dokumentasi karya seni budaya, kerajinan tangan, dan gagasan inovatif warga Desa Sukomulyo, Kecamatan Sepaku.')
 
 @section('content')
 
     <x-page-header
-        title="Karya & Inovasi Warga Desa Suko Mulyo"
-        lead="Etalase kreativitas masyarakat, pelestarian seni budaya, kerajinan lokal, serta inovasi warga di Desa Suko Mulyo."
+        title="Karya & Inovasi Warga Desa Sukomulyo"
+        lead="Etalase kreativitas masyarakat, pelestarian seni budaya, kerajinan lokal, serta inovasi warga di Desa Sukomulyo."
         :breadcrumbs="[['label' => 'Potensi Desa'], ['label' => 'Karya Warga']]"
     />
 

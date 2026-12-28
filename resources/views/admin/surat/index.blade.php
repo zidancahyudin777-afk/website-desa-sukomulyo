@@ -72,7 +72,7 @@
                                     <div class="small text-muted-gov">{{ $surat->dusun }}</div>
                                 </td>
                                 <td>{{ $jenisSurat[$surat->jenis_surat]['nama'] ?? $surat->jenis_surat }}</td>
-                                <td class="small text-muted-gov">{{ $surat->created_at?->format('d/m/Y H:i') ?? '-' }}</td>
+                                <td class="small text-muted-gov">{{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
                                 <td>
                                     <span class="badge-status {{ $badgeClass }}">{{ $statusList[$surat->status] ?? ucfirst($surat->status) }}</span>
                                 </td>

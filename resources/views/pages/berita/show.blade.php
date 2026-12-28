@@ -86,7 +86,7 @@
                         <span class="desa-info-card-kicker d-block">Dokumentasi Visual</span>
                         <h3 class="h5 text-navy mb-2">Galeri Kegiatan Desa</h3>
                         <p class="small text-muted-gov mb-3">
-                            Lihat dokumentasi foto kegiatan pemerintahan, pembangunan, dan kemasyarakatan Desa Suko Mulyo.
+                            Lihat dokumentasi foto kegiatan pemerintahan, pembangunan, dan kemasyarakatan Desa Sukomulyo.
                         </p>
                         <a href="{{ route('galeri.index') }}" class="btn btn-gov-outline w-100">
                             Buka Galeri Kegiatan &rarr;

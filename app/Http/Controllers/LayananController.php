@@ -21,7 +21,7 @@ class LayananController extends Controller
         ],
         'domisili' => [
             'nama' => 'Surat Keterangan Domisili',
-            'deskripsi' => 'Untuk menerangkan tempat tinggal warga di wilayah Desa Suko Mulyo, Kecamatan Sepaku.',
+            'deskripsi' => 'Untuk menerangkan tempat tinggal warga di wilayah Desa Sukomulyo, Kecamatan Sepaku.',
             'syarat' => ['Fotokopi / foto KTP pemohon', 'Fotokopi / foto Kartu Keluarga (KK)', 'Surat pengantar RT setempat'],
         ],
         'skck' => [
@@ -114,7 +114,7 @@ class LayananController extends Controller
                 'jenis_surat' => self::JENIS_SURAT[$permohonan->jenis_surat]['nama'],
                 'nama_lengkap' => $permohonan->nama_lengkap,
                 'dusun' => $permohonan->dusun,
-                'waktu' => $permohonan->created_at?->format('d/m/Y H:i') ?? now()->format('d/m/Y H:i'),
+                'waktu' => ($permohonan->created_at?->format('d/m/Y H:i') ?? now()->format('d/m/Y H:i')) . ' WITA',
             ]);
     }
 
@@ -194,7 +194,7 @@ class LayananController extends Controller
                     'lokasi' => $record->lokasi,
                     'pelapor' => $record->nama_pelapor,
                     'status' => $statusLabels[$record->status] ?? ucfirst($record->status),
-                    'tanggal' => $record->created_at?->format('d/m/Y H:i') ?? '-',
+                    'tanggal' => $record->created_at ? $record->created_at->format('d/m/Y H:i') . ' WITA' : '-',
                     'catatan' => $record->tanggapan_admin ?: 'Laporan telah tersimpan di sistem dan menunggu peninjauan perangkat desa.',
                 ];
             } else {

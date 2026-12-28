@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Desa')
-@section('meta_description', 'Profil resmi Pemerintah Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur. Sejarah desa, visi dan misi SUKO MULYO MANTAP, struktur organisasi pemerintahan desa, data wilayah, dan peta lokasi.')
+@section('meta_description', 'Profil resmi Pemerintah Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur. Sejarah desa, visi dan misi SUKOMULYO MANTAP, struktur organisasi pemerintahan desa, data wilayah, dan peta lokasi.')
 
 @php
     /* Periksa otomatis apakah terdapat foto asli kantor desa di public/images/profil/ */
     $profilFiles = glob(public_path('images/profil/*.{jpg,jpeg,png,webp}'), GLOB_BRACE) ?: [];
     $profilImage = count($profilFiles) ? asset('images/profil/' . basename($profilFiles[0])) : null;
 
-    /* B. Data Visi & Misi Resmi Pemerintah Desa Suko Mulyo */
-    $visiUtama = 'SUKO MULYO MANTAP';
+    /* B. Data Visi & Misi Resmi Pemerintah Desa Sukomulyo */
+    $visiUtama = 'SUKOMULYO MANTAP';
     $visiPenjelasan = 'Mandiri, Amanah, Nyaman, Transparan, Agamis, dan Profesional';
     $akronimMantap = [
         ['huruf' => 'M', 'kata' => 'Mandiri', 'makna' => 'Kemandirian desa dan perekonomian kerakyatan'],
@@ -27,12 +27,12 @@
         'Memantapkan sistem kelembagaan pemerintah desa dan keagamaan dalam membangun spiritualitas kehidupan sosial bermasyarakat.',
     ];
 
-    /* C. Struktur Organisasi dan Tata Kerja (SOTK) Pemerintah Desa Suko Mulyo */
+    /* C. Struktur Organisasi dan Tata Kerja (SOTK) Pemerintah Desa Sukomulyo */
     $pimpinanDesa = [
         'kepala_desa' => [
             'jabatan' => 'Kepala Desa',
             'nama' => 'Mustain B., S.Pd.I',
-            'keterangan' => 'Kepala Pemerintah Desa Suko Mulyo',
+            'keterangan' => 'Kepala Pemerintah Desa Sukomulyo',
         ],
         'sekretaris_desa' => [
             'jabatan' => 'Sekretaris Desa',
@@ -96,17 +96,17 @@
         [
             'jabatan' => 'Kepala Dusun I',
             'nama' => 'Anik Ekawati',
-            'wilayah' => 'Pelaksana Kewilayahan Dusun I Desa Suko Mulyo',
+            'wilayah' => 'Pelaksana Kewilayahan Dusun I Desa Sukomulyo',
         ],
         [
             'jabatan' => 'Kepala Dusun II',
             'nama' => 'Sunarto',
-            'wilayah' => 'Pelaksana Kewilayahan Dusun II Desa Suko Mulyo',
+            'wilayah' => 'Pelaksana Kewilayahan Dusun II Desa Sukomulyo',
         ],
         [
             'jabatan' => 'Kepala Dusun III',
             'nama' => 'Novi Andari',
-            'wilayah' => 'Pelaksana Kewilayahan Dusun III Desa Suko Mulyo',
+            'wilayah' => 'Pelaksana Kewilayahan Dusun III Desa Sukomulyo',
         ],
     ];
 
@@ -116,13 +116,13 @@
             'kategori' => 'Geografis Wilayah',
             'judul' => 'Luas Wilayah Desa',
             'nilai' => 'Menunggu Data Resmi',
-            'keterangan' => 'Data luas keseluruhan wilayah daratan Desa Suko Mulyo (Ha / km²).',
+            'keterangan' => 'Data luas keseluruhan wilayah daratan Desa Sukomulyo (Ha / km²).',
         ],
         [
             'kategori' => 'Pembagian Administratif',
             'judul' => 'Satuan Dusun / RW & RT',
             'nilai' => '3 Dusun (Dusun I, II & III)',
-            'keterangan' => 'Terdiri atas wilayah Dusun I, Dusun II, dan Dusun III di Desa Suko Mulyo.',
+            'keterangan' => 'Terdiri atas wilayah Dusun I, Dusun II, dan Dusun III di Desa Sukomulyo.',
         ],
         [
             'kategori' => 'Demografi Penduduk',
@@ -134,7 +134,7 @@
             'kategori' => 'Keluarga',
             'judul' => 'Jumlah Kepala Keluarga (KK)',
             'nilai' => 'Menunggu Data Resmi',
-            'keterangan' => 'Total Kepala Keluarga yang tercatat dalam administrasi Desa Suko Mulyo.',
+            'keterangan' => 'Total Kepala Keluarga yang tercatat dalam administrasi Desa Sukomulyo.',
         ],
     ];
 @endphp
@@ -148,8 +148,8 @@
          1. PAGE HERO & BREADCRUMB
          ================================================================ --}}
     <x-page-header
-        title="Profil Pemerintah Desa Suko Mulyo"
-        lead="Informasi resmi mengenai sejarah desa (4 Oktober 1982 – sekarang), visi dan misi &ldquo;SUKO MULYO MANTAP&rdquo;, Struktur Organisasi dan Tata Kerja (SOTK) Pemerintah Desa, serta data wilayah di Kecamatan Sepaku, Kabupaten Penajam Paser Utara."
+        title="Profil Pemerintah Desa Sukomulyo"
+        :lead="'Informasi resmi mengenai sejarah desa (4 Oktober 1982 – sekarang), visi dan misi \"SUKOMULYO MANTAP\", Struktur Organisasi dan Tata Kerja (SOTK) Pemerintah Desa, serta data wilayah di Kecamatan Sepaku, Kabupaten Penajam Paser Utara.'"
         :breadcrumbs="[['label' => 'Profil Desa']]"
     />
 
@@ -174,12 +174,12 @@
             <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-7 reveal">
                     <span class="home-eyebrow">Sejarah Singkat</span>
-                    <h2 id="sejarah-title" class="home-section-title mb-3">Sejarah Desa Suko Mulyo</h2>
+                    <h2 id="sejarah-title" class="home-section-title mb-3">Sejarah Desa Sukomulyo</h2>
                     <p class="editorial-lead mb-3" style="max-width: 65ch;">
-                        Desa Suko Mulyo merupakan desa yang berada di Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur. Desa ini memiliki sejarah yang berkaitan dengan perkembangan kawasan transmigrasi di wilayah Sepaku dan Semoi.
+                        Desa Sukomulyo merupakan desa yang berada di Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur. Desa ini memiliki sejarah yang berkaitan dengan perkembangan kawasan transmigrasi di wilayah Sepaku dan Semoi.
                     </p>
                     <p class="editorial-lead mb-0" style="max-width: 65ch;">
-                        Desa Suko Mulyo sebelumnya dikenal dengan nama Desa Semoi III dan kemudian mengalami perubahan nama berdasarkan SK Gubernur Kalimantan Timur Nomor 10 Tahun 1999 tanggal 5 Maret 1999.
+                        Desa Sukomulyo sebelumnya dikenal dengan nama Desa Semoi III dan kemudian mengalami perubahan nama berdasarkan SK Gubernur Kalimantan Timur Nomor 10 Tahun 1999 tanggal 5 Maret 1999.
                     </p>
                 </div>
 
@@ -218,7 +218,7 @@
                 <div class="col-lg-5 reveal">
                     <div class="profil-visi-panel mb-4">
                         <span class="home-eyebrow text-gold">Visi Pemerintah Desa</span>
-                        <blockquote class="profil-visi-quote">&ldquo;{{ $visiUtama }}&rdquo;</blockquote>
+                        <blockquote class="profil-visi-quote">"{{ $visiUtama }}"</blockquote>
                         <p class="profil-visi-sub">{{ $visiPenjelasan }}</p>
                     </div>
 
@@ -264,9 +264,9 @@
         <div class="container">
             <x-section-header
                 eyebrow="Organisasi & Tata Kerja"
-                title="Struktur Pemerintahan Desa Suko Mulyo"
+                title="Struktur Pemerintahan Desa Sukomulyo"
                 id="struktur-title"
-                desc="Susunan pimpinan, sekretariat, pelaksana teknis, dan pelaksana kewilayahan Desa Suko Mulyo." />
+                desc="Susunan pimpinan, sekretariat, pelaksana teknis, dan pelaksana kewilayahan Desa Sukomulyo." />
 
             {{-- Pimpinan Puncak: 3 Panel Horizontal --}}
             <div class="profil-lead-grid reveal">
@@ -385,6 +385,7 @@
 
     {{-- ================================================================
          5. DEMOGRAFI & GEOGRAFIS (STRIP METRIK + 2 TABEL RAPI)
+         TODO: Isi placeholder batas wilayah, luas, dan demografi dengan data resmi desa
          ================================================================ --}}
     <section id="data-wilayah" class="home-section home-section--soft" aria-labelledby="wilayah-title">
         <div class="container">
@@ -392,7 +393,7 @@
                 eyebrow="Demografi & Geografis"
                 title="Data Wilayah dan Kependudukan"
                 id="wilayah-title"
-                desc="Ringkasan kondisi geografis, batas administratif, dan kependudukan Desa Suko Mulyo." />
+                desc="Ringkasan kondisi geografis, batas administratif, dan kependudukan Desa Sukomulyo." />
 
             {{-- Strip 4 Metrik Ringkas --}}
             <div class="profil-kpi-strip reveal">
@@ -525,10 +526,10 @@
                     <div class="home-office h-100 d-flex flex-column justify-content-between">
                         <div>
                             <span class="desa-info-card-kicker">Keterangan Lokasi</span>
-                            <h3 class="h5 text-navy mb-3">Kantor Pemerintah Desa Suko Mulyo</h3>
+                            <h3 class="h5 text-navy mb-3">Kantor Pemerintah Desa Sukomulyo</h3>
                             <dl class="mb-4">
                                 <dt>Wilayah Administratif</dt>
-                                <dd>Desa Suko Mulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur</dd>
+                                <dd>Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur</dd>
                                 <dt>Status Titik Koordinat</dt>
                                 <dd>Menunggu verifikasi titik koordinat resmi Kantor Desa</dd>
                                 <dt>Alamat Lengkap Kantor</dt>

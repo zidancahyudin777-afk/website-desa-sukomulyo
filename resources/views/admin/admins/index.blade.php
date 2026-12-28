@@ -49,7 +49,7 @@
                                     </div>
                                 </td>
                                 <td class="small text-muted-gov">{{ $item->email }}</td>
-                                <td class="small text-muted-gov">{{ $item->created_at?->format('d/m/Y H:i') ?? '-' }}</td>
+                                <td class="small text-muted-gov">{{ $item->created_at ? $item->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
                                 <td class="text-end">
                                     <div class="d-inline-flex flex-wrap gap-2 justify-content-end">
                                         <a href="{{ route('admin.admins.edit', $item) }}" class="btn btn-gov-outline btn-sm">Edit</a>

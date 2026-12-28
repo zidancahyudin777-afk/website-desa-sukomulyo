@@ -65,7 +65,7 @@ class KaryaWarga extends Model
             return KontenPublik::placeholder(
                 'KARYA WARGA',
                 Str::limit($this->judul, 42),
-                'Kreativitas Masyarakat Desa Suko Mulyo'
+                'Kreativitas Masyarakat Desa Sukomulyo'
             );
         }
 
