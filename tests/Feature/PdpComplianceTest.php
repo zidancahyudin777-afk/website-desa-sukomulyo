@@ -53,6 +53,8 @@ class PdpComplianceTest extends TestCase
 
     public function test_submit_esurat_dengan_persetujuan_tersimpan_beserta_timestamp(): void
     {
+        \Illuminate\Support\Facades\Storage::fake('private');
+
         $this->post('/layanan/e-surat', [
             'jenis_surat' => 'domisili',
             'nama_lengkap' => 'Budi Santoso',
@@ -61,6 +63,9 @@ class PdpComplianceTest extends TestCase
             'dusun' => 'Dusun I',
             'alamat' => 'RT 01, Dusun I',
             'keperluan' => 'Pengurusan administrasi kependudukan.',
+            'data_tambahan' => ['status_tinggal' => 'Penduduk Tetap'],
+            'ktp' => \Illuminate\Http\UploadedFile::fake()->image('ktp.jpg', 400, 300),
+            'kk' => \Illuminate\Http\UploadedFile::fake()->create('kk.pdf', 100, 'application/pdf'),
             'persetujuan' => '1',
         ])->assertRedirect(route('esurat.index'))
             ->assertSessionHas('esurat_success');

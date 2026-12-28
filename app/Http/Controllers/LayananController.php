@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\PengaduanWarga;
 use App\Models\PermohonanSurat;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class LayananController extends Controller
 {
@@ -60,10 +64,32 @@ class LayananController extends Controller
         return hash_hmac('sha256', $value, (string) config('app.key'));
     }
 
+    private function jenisSuratConfig(): array
+    {
+        return config('surat.jenis', self::JENIS_SURAT);
+    }
+
+    private function simpanBerkasPrivat(UploadedFile $file, string $folder): string
+    {
+        if (! extension_loaded('fileinfo')) {
+            throw ValidationException::withMessages([
+                'berkas' => 'Layanan verifikasi berkas (fileinfo) belum aktif di server. Hubungi administrator desa.',
+            ]);
+        }
+
+        $ext = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension() ?: 'bin');
+        $namaAcak = Str::uuid()->toString() . '.' . $ext;
+        $folderBersih = trim($folder, '/');
+
+        Storage::disk('private')->putFileAs($folderBersih, $file, $namaAcak);
+
+        return $folderBersih . '/' . $namaAcak;
+    }
+
     public function esurat()
     {
         return view('pages.e-surat.index', [
-            'jenisSuratList' => self::JENIS_SURAT,
+            'jenisSuratList' => $this->jenisSuratConfig(),
         ]);
     }
 
@@ -74,8 +100,12 @@ class LayananController extends Controller
             abort(422, 'Permintaan tidak valid.');
         }
 
-        $validated = $request->validate([
-            'jenis_surat' => ['required', 'string', 'in:' . implode(',', array_keys(self::JENIS_SURAT))],
+        $jenisConfig = $this->jenisSuratConfig();
+        $jenisSlug = (string) $request->input('jenis_surat', '');
+        $definisi = $jenisConfig[$jenisSlug] ?? null;
+
+        $rules = [
+            'jenis_surat' => ['required', 'string', 'in:' . implode(',', array_keys($jenisConfig))],
             'nama_lengkap' => ['required', 'string', 'min:3', 'max:120'],
             'nik' => ['required', 'digits:16'],
             'no_hp' => ['required', 'regex:/^[0-9+\-\s]{9,20}$/'],
@@ -83,12 +113,77 @@ class LayananController extends Controller
             'alamat' => ['required', 'string', 'min:5', 'max:255'],
             'keperluan' => ['required', 'string', 'min:10', 'max:500'],
             'persetujuan' => ['accepted'],
-        ], [
+        ];
+
+        $messages = [
+            'jenis_surat.required' => 'Jenis surat wajib dipilih.',
+            'jenis_surat.in' => 'Jenis surat tidak valid.',
             'nik.digits' => 'NIK harus terdiri dari 16 digit angka.',
             'no_hp.regex' => 'Format nomor HP tidak valid.',
             'keperluan.min' => 'Uraian keperluan minimal 10 karakter.',
             'persetujuan.accepted' => 'Anda harus menyetujui Kebijakan Privasi sebelum mengirim permohonan.',
-        ]);
+            'ktp.required' => 'Berkas KTP wajib diunggah untuk jenis surat ini.',
+            'ktp.file' => 'Berkas KTP tidak valid.',
+            'ktp.mimes' => 'Format berkas KTP harus JPG, JPEG, PNG, atau PDF.',
+            'ktp.max' => 'Ukuran berkas KTP maksimal 2 MB.',
+            'kk.required' => 'Berkas Kartu Keluarga (KK) wajib diunggah untuk jenis surat ini.',
+            'kk.file' => 'Berkas Kartu Keluarga (KK) tidak valid.',
+            'kk.mimes' => 'Format berkas Kartu Keluarga (KK) harus JPG, JPEG, PNG, atau PDF.',
+            'kk.max' => 'Ukuran berkas Kartu Keluarga (KK) maksimal 2 MB.',
+        ];
+
+        // Aturan syarat berkas dinamis dari config/surat.php
+        $syaratBerkas = collect($definisi['syarat_berkas'] ?? [])->keyBy('kode');
+        foreach (['ktp', 'kk'] as $kodeBerkas) {
+            $wajib = (bool) ($syaratBerkas[$kodeBerkas]['wajib'] ?? false);
+            $rules[$kodeBerkas] = [
+                $wajib ? 'required' : 'nullable',
+                'file',
+                'mimes:jpg,jpeg,png,pdf',
+                'max:2048',
+            ];
+        }
+
+        // Aturan field dinamis per jenis surat dari config/surat.php
+        foreach ($definisi['fields'] ?? [] as $field) {
+            $namaField = $field['nama'];
+            $key = 'data_tambahan.' . $namaField;
+            $fieldRules = [! empty($field['wajib']) ? 'required' : 'nullable'];
+
+            if (($field['tipe'] ?? 'text') === 'number') {
+                $fieldRules[] = 'numeric';
+            } elseif (($field['tipe'] ?? 'text') === 'select' && ! empty($field['opsi'])) {
+                $fieldRules[] = 'string';
+                $fieldRules[] = 'in:' . implode(',', $field['opsi']);
+            } else {
+                $fieldRules[] = 'string';
+                $fieldRules[] = 'max:255';
+            }
+
+            $rules[$key] = $fieldRules;
+            $messages[$key . '.required'] = $field['label'] . ' wajib diisi.';
+            $messages[$key . '.in'] = 'Pilihan ' . $field['label'] . ' tidak valid.';
+            $messages[$key . '.numeric'] = $field['label'] . ' harus berupa angka.';
+        }
+
+        $validated = $request->validate($rules, $messages);
+
+        $ktpPath = $request->hasFile('ktp')
+            ? $this->simpanBerkasPrivat($request->file('ktp'), 'esurat/ktp')
+            : null;
+
+        $kkPath = $request->hasFile('kk')
+            ? $this->simpanBerkasPrivat($request->file('kk'), 'esurat/kk')
+            : null;
+
+        $dataTambahan = [];
+        foreach ($definisi['fields'] ?? [] as $field) {
+            $namaField = $field['nama'];
+            $nilai = $validated['data_tambahan'][$namaField] ?? null;
+            if ($nilai !== null && $nilai !== '') {
+                $dataTambahan[$namaField] = $this->bersihkanTeks((string) $nilai);
+            }
+        }
 
         $kode = $this->kodeAcak('SRT');
 
@@ -102,6 +197,9 @@ class LayananController extends Controller
             'dusun' => $validated['dusun'],
             'alamat' => $this->bersihkanTeks($validated['alamat']),
             'keperluan' => $this->bersihkanTeks($validated['keperluan']),
+            'ktp_path' => $ktpPath,
+            'kk_path' => $kkPath,
+            'data_tambahan' => $dataTambahan !== [] ? $dataTambahan : null,
             'status' => 'menunggu',
             'ip_hash' => $this->hashNilai((string) $request->ip()),
             'persetujuan_pada' => now(),
@@ -111,7 +209,7 @@ class LayananController extends Controller
             ->route('esurat.index')
             ->with('esurat_success', [
                 'kode' => $permohonan->kode_referensi,
-                'jenis_surat' => self::JENIS_SURAT[$permohonan->jenis_surat]['nama'],
+                'jenis_surat' => $jenisConfig[$permohonan->jenis_surat]['nama'] ?? $permohonan->jenis_surat,
                 'nama_lengkap' => $permohonan->nama_lengkap,
                 'dusun' => $permohonan->dusun,
                 'waktu' => ($permohonan->created_at?->format('d/m/Y H:i') ?? now()->format('d/m/Y H:i')) . ' WITA',
@@ -176,13 +274,21 @@ class LayananController extends Controller
             'judul_laporan' => ['required', 'string', 'min:5', 'max:150'],
             'lokasi' => ['required', 'string', 'min:3', 'max:180'],
             'isi_laporan' => ['required', 'string', 'min:15', 'max:1000'],
+            'lampiran' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:2048'],
             'nama_pelapor' => ['nullable', 'string', 'max:100'],
             'kontak_pelapor' => ['required', 'string', 'min:8', 'max:60'],
             'persetujuan' => ['accepted'],
         ], [
             'isi_laporan.min' => 'Uraian laporan minimal 15 karakter agar mudah ditindaklanjuti.',
+            'lampiran.file' => 'Berkas lampiran tidak valid.',
+            'lampiran.mimes' => 'Format lampiran harus JPG, JPEG, PNG, atau PDF.',
+            'lampiran.max' => 'Ukuran lampiran maksimal 2 MB.',
             'persetujuan.accepted' => 'Anda harus menyetujui Kebijakan Privasi sebelum mengirim laporan.',
         ]);
+
+        $lampiranPath = $request->hasFile('lampiran')
+            ? $this->simpanBerkasPrivat($request->file('lampiran'), 'elapor')
+            : null;
 
         $tiket = $this->kodeAcak('LPR');
 
@@ -192,6 +298,7 @@ class LayananController extends Controller
             'judul_laporan' => $this->bersihkanTeks($validated['judul_laporan']),
             'lokasi' => $this->bersihkanTeks($validated['lokasi']),
             'isi_laporan' => $this->bersihkanTeks($validated['isi_laporan']),
+            'lampiran_path' => $lampiranPath,
             'nama_pelapor' => $this->bersihkanTeks($validated['nama_pelapor']) ?: 'Warga (Anonim)',
             'kontak_encrypted' => $this->bersihkanTeks($validated['kontak_pelapor']),
             'status' => 'diterima',

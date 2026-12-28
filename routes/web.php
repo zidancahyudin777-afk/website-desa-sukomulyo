@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BerkasController as AdminBerkasController;
 use App\Http\Controllers\Admin\BeritaController as AdminBeritaController;
 use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
 use App\Http\Controllers\Admin\HeroController as AdminHeroController;
@@ -132,6 +133,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/password', [AdminPasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [AdminPasswordController::class, 'update'])->name('password.update');
     Route::get('/audit-log', [AuditLogController::class, 'index'])->name('audit.index');
+    Route::get('/berkas/{modul}/{id}/{kolom}', [AdminBerkasController::class, 'unduh'])
+        ->where(['modul' => 'surat|lapor', 'id' => '[0-9]+', 'kolom' => '[a-z]+'])
+        ->name('berkas.unduh');
 
     Route::resource('admins', AdminUserController::class)
         ->parameters(['admins' => 'adminUser'])

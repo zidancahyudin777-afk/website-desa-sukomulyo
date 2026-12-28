@@ -20,7 +20,17 @@
 
         <div class="desa-info-card mb-4">
             <form action="{{ route('admin.surat.index') }}" method="GET" class="row g-3 align-items-end">
-                <div class="col-md-4">
+                <div class="col-md-3">
+                    <label for="filter_jenis" class="form-label fw-semibold small text-navy mb-1">Jenis Surat</label>
+                    <select name="jenis" id="filter_jenis" class="form-select">
+                        <option value="">Semua Jenis</option>
+                        @foreach ($jenisSurat as $slug => $item)
+                            <option value="{{ $slug }}" @selected(($jenisAktif ?? '') === $slug)>{{ $item['nama'] }}</option>
+                        @endforeach
+                        <option value="lainnya" @selected(($jenisAktif ?? '') === 'lainnya')>Lainnya / Data Lama</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
                     <label for="filter_status" class="form-label fw-semibold small text-navy mb-1">Status Permohonan</label>
                     <select name="status" id="filter_status" class="form-select">
                         <option value="">Semua Status</option>
@@ -29,13 +39,13 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <label for="search_q" class="form-label fw-semibold small text-navy mb-1">Cari Nama Pemohon / No. Registrasi</label>
                     <input type="text" id="search_q" name="q" value="{{ $kataKunci }}" class="form-control" placeholder="Masukkan nama atau SRT-...">
                 </div>
                 <div class="col-auto d-flex gap-2">
                     <button type="submit" class="btn btn-gov-primary">Terapkan</button>
-                    @if ($statusAktif !== '' || $kataKunci !== '')
+                    @if ($statusAktif !== '' || ($jenisAktif ?? '') !== '' || $kataKunci !== '')
                         <a href="{{ route('admin.surat.index') }}" class="btn btn-gov-outline">Reset</a>
                     @endif
                 </div>

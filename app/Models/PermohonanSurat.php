@@ -18,6 +18,9 @@ class PermohonanSurat extends Model
         'dusun',
         'alamat',
         'keperluan',
+        'ktp_path',
+        'kk_path',
+        'data_tambahan',
         'status',
         'catatan_petugas',
         'ip_hash',
@@ -28,6 +31,8 @@ class PermohonanSurat extends Model
         'nik_encrypted',
         'nik_hash',
         'no_hp_encrypted',
+        'ktp_path',
+        'kk_path',
         'ip_hash',
     ];
 
@@ -36,6 +41,7 @@ class PermohonanSurat extends Model
         return [
             'nik_encrypted' => 'encrypted',
             'no_hp_encrypted' => 'encrypted',
+            'data_tambahan' => 'array',
             'persetujuan_pada' => 'datetime',
         ];
     }

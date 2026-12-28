@@ -8,6 +8,9 @@
     # Blokir akses langsung ke file sensitif dan konfigurasi
     RewriteRule ^(\.env.*|\.git.*|\.editorconfig|\.gitattributes|\.gitignore|\.npmrc|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js|README\.md|AGENTS\.md|CLAUDE\.md|DESIGN\.md)$ - [F,L,NC]
 
+    # Defense in depth: blokir eksplisit subpath internal storage (app/private, framework, logs)
+    RewriteRule ^storage/(app|framework|logs)(/.*)?$ - [F,L,NC]
+
     # Izinkan file publik /storage/<path> HANYA dari public/storage/<path> (folder storage/ internal tetap terblokir)
     RewriteRule ^storage/(.+)$ public/storage/$1 [L]
 

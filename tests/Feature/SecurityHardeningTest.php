@@ -27,6 +27,8 @@ class SecurityHardeningTest extends TestCase
 
     public function test_data_nik_dan_kontak_terenkripsi_di_database(): void
     {
+        \Illuminate\Support\Facades\Storage::fake('private');
+
         $nikAsli = '6409040101900099';
         $hpAsli = '081299998888';
 
@@ -38,6 +40,9 @@ class SecurityHardeningTest extends TestCase
             'dusun' => 'Dusun II',
             'alamat' => 'RT 03, Dusun II',
             'keperluan' => 'Keperluan administrasi <script>alert(1)</script> warga.',
+            'data_tambahan' => ['status_tinggal' => 'Penduduk Tetap'],
+            'ktp' => \Illuminate\Http\UploadedFile::fake()->image('ktp.jpg', 400, 300),
+            'kk' => \Illuminate\Http\UploadedFile::fake()->create('kk.pdf', 100, 'application/pdf'),
             'persetujuan' => '1',
         ])->assertRedirect(route('esurat.index'));
 

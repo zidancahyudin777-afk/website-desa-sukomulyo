@@ -67,6 +67,37 @@
                             <span class="tracking-dl-label">Keperluan</span>
                             <p class="tracking-dl-value">{{ $surat->keperluan }}</p>
                         </div>
+                        @if (is_array($surat->data_tambahan) && count($surat->data_tambahan) > 0)
+                            @php
+                                $fieldLabels = collect($jenisSurat[$surat->jenis_surat]['fields'] ?? [])->pluck('label', 'nama');
+                            @endphp
+                            @foreach ($surat->data_tambahan as $fieldKey => $fieldVal)
+                                <div>
+                                    <span class="tracking-dl-label">{{ $fieldLabels[$fieldKey] ?? ucwords(str_replace('_', ' ', $fieldKey)) }}</span>
+                                    <p class="tracking-dl-value">{{ $fieldVal }}</p>
+                                </div>
+                            @endforeach
+                        @endif
+                        <div>
+                            <span class="tracking-dl-label">Berkas KTP (Privat)</span>
+                            @if ($surat->ktp_path)
+                                <p class="tracking-dl-value mb-0">
+                                    <a href="{{ route('admin.berkas.unduh', ['modul' => 'surat', 'id' => $surat->id, 'kolom' => 'ktp']) }}" class="btn btn-gov-outline btn-sm">Unduh Berkas KTP</a>
+                                </p>
+                            @else
+                                <p class="tracking-dl-value text-muted-gov">Tidak ada berkas</p>
+                            @endif
+                        </div>
+                        <div>
+                            <span class="tracking-dl-label">Berkas KK (Privat)</span>
+                            @if ($surat->kk_path)
+                                <p class="tracking-dl-value mb-0">
+                                    <a href="{{ route('admin.berkas.unduh', ['modul' => 'surat', 'id' => $surat->id, 'kolom' => 'kk']) }}" class="btn btn-gov-outline btn-sm">Unduh Berkas KK</a>
+                                </p>
+                            @else
+                                <p class="tracking-dl-value text-muted-gov">Tidak ada berkas</p>
+                            @endif
+                        </div>
                         <div>
                             <span class="tracking-dl-label">Waktu Pengajuan</span>
                             <p class="tracking-dl-value text-muted-gov">{{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>

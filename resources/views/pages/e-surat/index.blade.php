@@ -60,7 +60,7 @@
                         <span class="home-eyebrow">Formulir Permohonan</span>
                         <h2 id="esurat-form-title" class="h4 font-editorial text-navy mb-4">Isi Data Pengajuan Surat</h2>
 
-                        <form action="{{ route('esurat.store') }}" method="POST" novalidate>
+                        <form action="{{ route('esurat.store') }}" method="POST" enctype="multipart/form-data" novalidate>
                             @csrf
                             <div class="d-none" aria-hidden="true">
                                 <input type="text" name="website_url" tabindex="-1" autocomplete="off">
@@ -77,6 +77,19 @@
                                     @error('jenis_surat')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
+                                </div>
+
+                                {{-- Panel Syarat Berkas Dinamis --}}
+                                <div class="col-12 d-none" id="esurat-syarat-panel">
+                                    <div class="p-3 rounded-2 border bg-light">
+                                        <div class="small fw-semibold text-navy mb-1">Syarat &amp; Berkas untuk Jenis Surat Terpilih:</div>
+                                        <ul class="small text-muted-gov mb-0 ps-3" id="esurat-syarat-list"></ul>
+                                    </div>
+                                </div>
+
+                                {{-- Field Tambahan Dinamis per Jenis Surat --}}
+                                <div class="col-12 d-none" id="esurat-dynamic-wrap">
+                                    <div class="row g-3" id="esurat-dynamic-fields"></div>
                                 </div>
 
                                 <div class="col-md-6">
@@ -128,6 +141,24 @@
                                     <label for="keperluan" class="form-label fw-semibold small text-navy">Keperluan / Keterangan Tambahan <span class="text-danger">*</span></label>
                                     <textarea id="keperluan" name="keperluan" rows="3" class="form-control @error('keperluan') is-invalid @enderror" placeholder="Jelaskan keperluan pengajuan surat secara singkat..." required>{{ old('keperluan') }}</textarea>
                                     @error('keperluan')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="ktp" class="form-label fw-semibold small text-navy">Unggah Foto / Scan KTP <span class="text-danger">*</span></label>
+                                    <input type="file" id="ktp" name="ktp" accept=".jpg,.jpeg,.png,.pdf" class="form-control @error('ktp') is-invalid @enderror" required>
+                                    <div class="form-text">Format JPG, JPEG, PNG, atau PDF. Maksimal 2 MB. Disimpan secara privat.</div>
+                                    @error('ktp')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="kk" class="form-label fw-semibold small text-navy">Unggah Foto / Scan KK <span class="text-danger">*</span></label>
+                                    <input type="file" id="kk" name="kk" accept=".jpg,.jpeg,.png,.pdf" class="form-control @error('kk') is-invalid @enderror" required>
+                                    <div class="form-text">Format JPG, JPEG, PNG, atau PDF. Maksimal 2 MB. Disimpan secara privat.</div>
+                                    @error('kk')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
@@ -220,5 +251,103 @@
             </div>
         </div>
     </section>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const definisiSurat = @json($jenisSuratList);
+    const oldData = @json(old('data_tambahan', []));
+    const errorBag = @json($errors->toArray());
+
+    const selectJenis = document.getElementById('jenis_surat');
+    const syaratPanel = document.getElementById('esurat-syarat-panel');
+    const syaratList = document.getElementById('esurat-syarat-list');
+    const dynamicWrap = document.getElementById('esurat-dynamic-wrap');
+    const dynamicFields = document.getElementById('esurat-dynamic-fields');
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function renderDinamis() {
+        const slug = selectJenis ? selectJenis.value : '';
+        const def = definisiSurat[slug] || null;
+
+        syaratList.innerHTML = '';
+        dynamicFields.innerHTML = '';
+
+        if (!def) {
+            syaratPanel.classList.add('d-none');
+            dynamicWrap.classList.add('d-none');
+            return;
+        }
+
+        const syaratItems = (def.syarat_berkas || []).map(function (b) {
+            return b.label + (b.wajib ? ' (Wajib diunggah)' : ' (Opsional)');
+        });
+        if (syaratItems.length > 0) {
+            syaratItems.forEach(function (teks) {
+                const li = document.createElement('li');
+                li.textContent = teks;
+                syaratList.appendChild(li);
+            });
+            syaratPanel.classList.remove('d-none');
+        } else {
+            syaratPanel.classList.add('d-none');
+        }
+
+        const fields = def.fields || [];
+        if (fields.length > 0) {
+            fields.forEach(function (f) {
+                const col = document.createElement('div');
+                col.className = f.tipe === 'textarea' ? 'col-12' : 'col-md-6';
+
+                const fieldName = 'data_tambahan[' + f.nama + ']';
+                const errKey = 'data_tambahan.' + f.nama;
+                const errMsg = errorBag[errKey] ? errorBag[errKey][0] : '';
+                const val = oldData && oldData[f.nama] !== undefined ? oldData[f.nama] : '';
+                const reqStar = f.wajib ? ' <span class="text-danger">*</span>' : '';
+                const reqAttr = f.wajib ? ' required' : '';
+                const invalidClass = errMsg ? ' is-invalid' : '';
+
+                let inputHtml = '';
+                if (f.tipe === 'select') {
+                    const opts = (f.opsi || []).map(function (o) {
+                        const sel = String(val) === String(o) ? ' selected' : '';
+                        return '<option value="' + escapeHtml(o) + '"' + sel + '>' + escapeHtml(o) + '</option>';
+                    }).join('');
+                    inputHtml = '<select id="dt_' + escapeHtml(f.nama) + '" name="' + escapeHtml(fieldName) + '" class="form-select' + invalidClass + '"' + reqAttr + '>' +
+                        '<option value="">-- Pilih ' + escapeHtml(f.label) + ' --</option>' + opts + '</select>';
+                } else if (f.tipe === 'textarea') {
+                    inputHtml = '<textarea id="dt_' + escapeHtml(f.nama) + '" name="' + escapeHtml(fieldName) + '" rows="2" class="form-control' + invalidClass + '" placeholder="' + escapeHtml(f.placeholder || '') + '"' + reqAttr + '>' + escapeHtml(val) + '</textarea>';
+                } else {
+                    const typeAttr = f.tipe === 'number' ? 'number' : 'text';
+                    inputHtml = '<input type="' + typeAttr + '" id="dt_' + escapeHtml(f.nama) + '" name="' + escapeHtml(fieldName) + '" value="' + escapeHtml(val) + '" class="form-control' + invalidClass + '" placeholder="' + escapeHtml(f.placeholder || '') + '"' + reqAttr + '>';
+                }
+
+                col.innerHTML =
+                    '<label for="dt_' + escapeHtml(f.nama) + '" class="form-label fw-semibold small text-navy">' + escapeHtml(f.label) + reqStar + '</label>' +
+                    inputHtml +
+                    (errMsg ? '<div class="invalid-feedback">' + escapeHtml(errMsg) + '</div>' : '');
+
+                dynamicFields.appendChild(col);
+            });
+            dynamicWrap.classList.remove('d-none');
+        } else {
+            dynamicWrap.classList.add('d-none');
+        }
+    }
+
+    if (selectJenis) {
+        selectJenis.addEventListener('change', renderDinamis);
+        renderDinamis();
+    }
+});
+</script>
+@endpush
 
 @endsection

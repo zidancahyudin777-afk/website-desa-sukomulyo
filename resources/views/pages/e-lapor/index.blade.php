@@ -56,7 +56,7 @@
                         <span class="home-eyebrow">Formulir Pengaduan</span>
                         <h2 id="elapor-form-title" class="h4 font-editorial text-navy mb-4">Sampaikan Laporan atau Aspirasi</h2>
 
-                        <form action="{{ route('elapor.store') }}" method="POST" novalidate>
+                        <form action="{{ route('elapor.store') }}" method="POST" enctype="multipart/form-data" novalidate>
                             @csrf
                             <div class="d-none" aria-hidden="true">
                                 <input type="text" name="website_url" tabindex="-1" autocomplete="off">
@@ -95,6 +95,15 @@
                                     <label for="isi_laporan" class="form-label fw-semibold small text-navy">Uraian Lengkap <span class="text-danger">*</span></label>
                                     <textarea id="isi_laporan" name="isi_laporan" rows="4" class="form-control @error('isi_laporan') is-invalid @enderror" placeholder="Jelaskan kronologi, kondisi lapangan, atau saran yang ingin disampaikan..." required>{{ old('isi_laporan') }}</textarea>
                                     @error('isi_laporan')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="lampiran" class="form-label fw-semibold small text-navy">Lampiran Foto / Dokumen Pendukung (Opsional)</label>
+                                    <input type="file" id="lampiran" name="lampiran" accept=".jpg,.jpeg,.png,.pdf" class="form-control @error('lampiran') is-invalid @enderror">
+                                    <div class="form-text">Format JPG, JPEG, PNG, atau PDF. Maksimal 2 MB. Disimpan secara privat untuk verifikasi petugas desa.</div>
+                                    @error('lampiran')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>

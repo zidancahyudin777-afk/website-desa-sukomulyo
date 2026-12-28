@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class LayananPotensiTest extends TestCase
@@ -20,11 +22,13 @@ class LayananPotensiTest extends TestCase
 
     public function test_validasi_dan_pengajuan_esurat(): void
     {
+        Storage::fake('private');
+
         $this->post('/layanan/e-surat', [
             'jenis_surat' => 'sku',
             'nama_lengkap' => 'Budi Santoso',
             'nik' => '123', // Tidak 16 digit
-        ])->assertSessionHasErrors(['nik', 'no_hp', 'dusun', 'alamat', 'keperluan']);
+        ])->assertSessionHasErrors(['nik', 'no_hp', 'dusun', 'alamat', 'keperluan', 'ktp', 'kk']);
 
         $response = $this->post('/layanan/e-surat', [
             'jenis_surat' => 'domisili',
@@ -34,6 +38,12 @@ class LayananPotensiTest extends TestCase
             'dusun' => 'Dusun I',
             'alamat' => 'RT 01, Dusun I, Desa Suko Mulyo',
             'keperluan' => 'Pengurusan administrasi kependudukan warga.',
+            'data_tambahan' => [
+                'status_tinggal' => 'Penduduk Tetap',
+                'lama_tinggal' => '4 tahun',
+            ],
+            'ktp' => UploadedFile::fake()->image('ktp-budi.jpg', 600, 400),
+            'kk' => UploadedFile::fake()->create('kk-budi.pdf', 120, 'application/pdf'),
             'persetujuan' => '1',
         ]);
 

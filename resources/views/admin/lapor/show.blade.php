@@ -63,6 +63,16 @@
                             <span class="tracking-dl-label">Isi Laporan</span>
                             <p class="tracking-dl-value">{{ $pengaduan->isi_laporan }}</p>
                         </div>
+                        <div style="grid-column: 1 / -1;">
+                            <span class="tracking-dl-label">Lampiran Berkas (Privat)</span>
+                            @if ($pengaduan->lampiran_path)
+                                <p class="tracking-dl-value mb-0">
+                                    <a href="{{ route('admin.berkas.unduh', ['modul' => 'lapor', 'id' => $pengaduan->id, 'kolom' => 'lampiran']) }}" class="btn btn-gov-outline btn-sm">Unduh Lampiran</a>
+                                </p>
+                            @else
+                                <p class="tracking-dl-value text-muted-gov">Tidak ada berkas</p>
+                            @endif
+                        </div>
                         <div>
                             <span class="tracking-dl-label">Waktu Laporan</span>
                             <p class="tracking-dl-value text-muted-gov">{{ $pengaduan->created_at ? $pengaduan->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>

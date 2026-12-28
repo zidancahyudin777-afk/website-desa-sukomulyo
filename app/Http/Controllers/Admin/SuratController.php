@@ -19,15 +19,28 @@ class SuratController extends Controller
 
     public function index(Request $request)
     {
+        $jenisSurat = config('surat.jenis', LayananController::JENIS_SURAT);
         $statusAktif = trim((string) $request->query('status', ''));
+        $jenisAktif = trim((string) $request->query('jenis', ''));
         $kataKunci = trim((string) $request->query('q', ''));
 
-        $query = PermohonanSurat::query()->latest();
+        $query = PermohonanSurat::query()->latest('created_at')->orderByDesc('id');
 
         if ($statusAktif !== '' && array_key_exists($statusAktif, self::STATUS_LIST)) {
             $query->where('status', $statusAktif);
         } else {
             $statusAktif = '';
+        }
+
+        if ($jenisAktif === 'lainnya') {
+            $query->where(function ($q) use ($jenisSurat) {
+                $q->whereNull('jenis_surat')
+                    ->orWhereNotIn('jenis_surat', array_keys($jenisSurat));
+            });
+        } elseif ($jenisAktif !== '' && array_key_exists($jenisAktif, $jenisSurat)) {
+            $query->where('jenis_surat', $jenisAktif);
+        } else {
+            $jenisAktif = '';
         }
 
         if ($kataKunci !== '') {
@@ -40,8 +53,9 @@ class SuratController extends Controller
         return view('admin.surat.index', [
             'daftarSurat' => $query->paginate(15)->withQueryString(),
             'statusList' => self::STATUS_LIST,
-            'jenisSurat' => LayananController::JENIS_SURAT,
+            'jenisSurat' => $jenisSurat,
             'statusAktif' => $statusAktif,
+            'jenisAktif' => $jenisAktif,
             'kataKunci' => $kataKunci,
         ]);
     }
@@ -53,7 +67,7 @@ class SuratController extends Controller
         return view('admin.surat.show', [
             'surat' => $surat,
             'statusList' => self::STATUS_LIST,
-            'jenisSurat' => LayananController::JENIS_SURAT,
+            'jenisSurat' => config('surat.jenis', LayananController::JENIS_SURAT),
         ]);
     }
 

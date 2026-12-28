@@ -14,6 +14,7 @@ class PengaduanWarga extends Model
         'judul_laporan',
         'lokasi',
         'isi_laporan',
+        'lampiran_path',
         'nama_pelapor',
         'kontak_encrypted',
         'status',
@@ -24,6 +25,7 @@ class PengaduanWarga extends Model
 
     protected $hidden = [
         'kontak_encrypted',
+        'lampiran_path',
         'ip_hash',
     ];
 
