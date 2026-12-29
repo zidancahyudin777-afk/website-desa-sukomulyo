@@ -154,10 +154,10 @@
     />
 
     {{-- Sub-navigasi Bagian Halaman --}}
-    <nav class="desa-subnav js-subnav-tabs" aria-label="Navigasi bagian profil desa">
+    <nav class="desa-subnav" aria-label="Navigasi bagian profil desa">
         <div class="container">
             <ul class="desa-subnav-list">
-                <li><a href="#sejarah" class="desa-subnav-link is-active">Sejarah Desa</a></li>
+                <li><a href="#sejarah" class="desa-subnav-link">Sejarah Desa</a></li>
                 <li><a href="#visi-misi" class="desa-subnav-link">Visi &amp; Misi</a></li>
                 <li><a href="#struktur-pemerintahan" class="desa-subnav-link">Struktur Pemerintahan</a></li>
                 <li><a href="#data-wilayah" class="desa-subnav-link">Demografi &amp; Geografis</a></li>
@@ -173,6 +173,7 @@
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-7 reveal">
+                    <span class="home-eyebrow">Sejarah Singkat</span>
                     <h2 id="sejarah-title" class="home-section-title mb-3">Sejarah Desa Sukomulyo</h2>
                     <p class="editorial-lead mb-3" style="max-width: 65ch;">
                         Desa Sukomulyo merupakan desa yang berada di Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur. Desa ini memiliki sejarah yang berkaitan dengan perkembangan kawasan transmigrasi di wilayah Sepaku dan Semoi.
@@ -216,7 +217,7 @@
             <div class="row g-4 g-lg-5 align-items-start">
                 <div class="col-lg-5 reveal">
                     <div class="profil-visi-panel mb-4">
-                        <span class="d-block small fw-semibold text-gold mb-2">Visi Pemerintah Desa</span>
+                        <span class="home-eyebrow text-gold">Visi Pemerintah Desa</span>
                         <blockquote class="profil-visi-quote">"{{ $visiUtama }}"</blockquote>
                         <p class="profil-visi-sub">{{ $visiPenjelasan }}</p>
                     </div>
@@ -515,7 +516,7 @@
                         <div class="desa-profile-badge-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <span class="small">Lokasi umum Kecamatan Sepaku</span>
                             <a href="https://www.google.com/maps/search/?api=1&query=Kecamatan+Sepaku+Penajam+Paser+Utara+Kalimantan+Timur" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-primary text-decoration-none">
-                                Buka di Google Maps
+                                Buka di Google Maps &rarr;
                             </a>
                         </div>
                     </div>

@@ -14,10 +14,10 @@
     <nav class="desa-subnav" aria-label="Navigasi pelacakan E-Lapor">
         <div class="container py-2">
             <div class="konten-filter-bar">
-                <a href="{{ route('elapor.index') }}" class="konten-filter-chip">Buat Laporan Baru</a>
+                <a href="{{ route('elapor.index') }}" class="konten-filter-chip">&larr; Buat Laporan Baru</a>
                 <a href="#pencarian-tiket" class="konten-filter-chip is-active">Lacak Tiket</a>
                 @if (auth('warga')->check())
-                    <a href="{{ route('warga.riwayat') }}" class="konten-filter-chip">Riwayat Saya</a>
+                    <a href="{{ route('warga.riwayat') }}" class="konten-filter-chip">Riwayat Saya &rarr;</a>
                 @endif
             </div>
         </div>
@@ -27,6 +27,7 @@
         <div class="container">
             <div class="tracking-wrap">
                 <div class="layanan-form-panel mb-4 reveal">
+                    <span class="home-eyebrow">Pencarian Tiket</span>
                     <h2 id="lacak-title" class="h4 font-editorial text-navy mb-3">Masukkan Nomor Tiket Laporan</h2>
 
                     <form action="{{ route('elapor.tracking') }}" method="GET" class="row g-3 align-items-end">
@@ -101,7 +102,8 @@
                                 Nomor tiket tidak terdaftar. Periksa kembali kode Anda atau hubungi kantor desa.
                             </p>
                             <a href="{{ route('elapor.index') }}" class="home-text-link">
-                                Buat Laporan Baru
+                                <span>Buat Laporan Baru</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
                     </div>

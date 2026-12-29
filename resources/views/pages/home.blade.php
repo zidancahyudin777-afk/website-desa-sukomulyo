@@ -64,22 +64,29 @@
     ];
 @endphp
 
+@section('header')
+    <div class="site-header--hero-overlay js-hero-header">
+        @includeIf('components.topbar')
+        @includeIf('components.navbar')
+    </div>
+@endsection
+
 @section('content')
     @php
         $heroSlides = collect($heroSlides ?? []);
         $defaultHeroJudul = 'Portal Resmi Desa Sukomulyo';
-        $defaultHeroSubjudul = 'Layanan administrasi surat, pengaduan warga, dan informasi resmi Pemerintah Desa Sukomulyo, Kecamatan Sepaku.';
+        $defaultHeroSubjudul = 'Pemerintahan, Pelayanan Publik, Potensi Desa, dan Informasi Warga';
         $firstSlide = $heroSlides->first();
         $initialHeroJudul = $firstSlide && $firstSlide->judul ? $firstSlide->judul : $defaultHeroJudul;
         $initialHeroSubjudul = $firstSlide && $firstSlide->subjudul ? $firstSlide->subjudul : $defaultHeroSubjudul;
-        $hasPhotoHero = $heroSlides->isNotEmpty() || (bool) $heroImage;
     @endphp
 
     {{-- ================================================================
-         1. HERO BERANDA PEMERINTAH DESA SUKOMULYO (CMS + FALLBACK SOLID)
+         1. HERO BANNER FULL-BLEED PEMERINTAHAN DESA SUKOMULYO
          ================================================================ --}}
     <section
-        class="home-hero-portal js-hero-slider {{ $hasPhotoHero ? 'has-bg-photo' : 'home-hero-portal--compact' }}"
+        class="home-hero-portal js-hero-slider {{ ($heroSlides->isNotEmpty() || $heroImage) ? 'has-bg-photo' : '' }}"
+        @if ($heroSlides->isEmpty() && $heroImage) style="background-image: url('{{ $heroImage }}');" @endif
         aria-labelledby="hero-title">
 
         @if ($heroSlides->isNotEmpty())
@@ -88,31 +95,21 @@
                     <img
                         src="{{ $slide->gambar }}"
                         alt="{{ $slide->teks_alt ?: ($slide->judul ?: 'Suasana Desa Sukomulyo') }}"
-                        width="1600"
-                        height="720"
                         class="home-hero-slide {{ $loop->first ? 'is-active' : '' }}"
                         data-judul="{{ $slide->judul ?: $defaultHeroJudul }}"
                         data-subjudul="{{ $slide->subjudul ?: $defaultHeroSubjudul }}"
-                        loading="eager"
-                        @if ($loop->first) fetchpriority="high" @endif
-                        onerror="this.closest('.home-hero-portal').classList.add('is-fallback'); this.remove();">
+                        loading="{{ $loop->first ? 'eager' : 'lazy' }}">
                 @endforeach
             </div>
-        @elseif ($heroImage)
-            <div class="home-hero-slides">
-                <img
-                    src="{{ $heroImage }}"
-                    alt="Suasana Desa Sukomulyo"
-                    width="1600"
-                    height="720"
-                    class="home-hero-slide is-active"
-                    loading="eager"
-                    fetchpriority="high"
-                    onerror="this.closest('.home-hero-portal').classList.add('is-fallback'); this.remove();">
-            </div>
-        @else
-            {{-- Fallback bermartabat tanpa ilustrasi vektor: bidang solid krem dengan garis aksen --}}
-            <div class="home-hero-portal-pattern" aria-hidden="true"></div>
+        @elseif (! $heroImage)
+            {{-- Pola geometris halus fallback ketika foto hero belum tersedia --}}
+            <svg class="home-hero-portal-pattern" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle cx="960" cy="140" r="240" stroke="#C6A45A" stroke-opacity="0.14" stroke-width="1.2"/>
+                <circle cx="960" cy="140" r="170" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+                <circle cx="220" cy="480" r="210" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+                <path d="M0 440 Q300 370 600 430 T1200 390" stroke="#C6A45A" stroke-opacity="0.16" stroke-width="1.5"/>
+                <path d="M0 490 Q320 420 640 475 T1200 445" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+            </svg>
         @endif
 
         <div class="container position-relative home-hero-portal-inner">
@@ -132,14 +129,6 @@
                     <a href="#layanan-publik" class="btn btn-hero-light">
                         Layanan Publik
                     </a>
-                </div>
-
-                <div class="home-hero-quickbar" aria-label="Pintasan informasi layanan">
-                    <span>Kec. Sepaku, Kab. Penajam Paser Utara</span>
-                    <span class="home-hero-quickbar-sep" aria-hidden="true">&bull;</span>
-                    <a href="{{ $link('layanan.status-permohonan', '#layanan-publik') }}">Cek Status Surat</a>
-                    <span class="home-hero-quickbar-sep" aria-hidden="true">&bull;</span>
-                    <a href="{{ $link('elapor.tracking', '#layanan-publik') }}">Lacak Tiket Laporan</a>
                 </div>
             </div>
         </div>
@@ -167,24 +156,46 @@
     @include('pages.home._statistik')
 
     {{-- ================================================================
-         2. PROFIL DESA (2 Kolom bila foto tersedia, blok teks kompak bila kosong)
+         2. PROFIL DESA (Layout 2 Kolom)
          ================================================================ --}}
-    <section id="profil-desa" class="home-section home-section--white" aria-labelledby="profil-title">
+    <section id="profil-desa" class="home-section home-section--soft" aria-labelledby="profil-title">
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
-                @if ($profilImage)
-                    <div class="col-lg-5 order-lg-2 desa-reveal">
-                        <div class="desa-profile-visual">
-                            <img src="{{ $profilImage }}" alt="Pemerintah Desa Sukomulyo" width="800" height="600" class="img-fluid w-100" style="aspect-ratio: 4/3; object-fit: cover;">
-                            <div class="desa-profile-badge-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                <span class="small fw-semibold text-navy">Pemerintah Desa Sukomulyo</span>
-                                <span class="small">Kec. Sepaku, Kab. Penajam Paser Utara</span>
-                            </div>
+                {{-- Kolom Kiri: Visual Representatif Desa Sukomulyo --}}
+                <div class="col-lg-5 order-lg-2 desa-reveal">
+                    <div class="desa-profile-visual">
+                        @if ($profilImage)
+                            <img src="{{ $profilImage }}" alt="Pemerintah Desa Sukomulyo" class="img-fluid w-100" style="aspect-ratio: 4/3; object-fit: cover;">
+                        @else
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" class="w-100 d-block" role="img" aria-label="Ilustrasi Balai Pemerintah Desa Sukomulyo">
+                                <rect width="600" height="400" fill="#EAF4FC"/>
+                                <path d="M0 310 Q160 275 320 305 T600 290 L600 400 L0 400 Z" fill="#D5E6F5"/>
+                                {{-- Gedung Kantor Desa --}}
+                                <polygon points="300,115 160,195 440,195" fill="#193B65"/>
+                                <rect x="185" y="195" width="230" height="125" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                                <rect x="175" y="320" width="250" height="10" fill="#193B65"/>
+                                <rect x="210" y="215" width="12" height="105" fill="#DCE9F5"/>
+                                <rect x="255" y="215" width="12" height="105" fill="#DCE9F5"/>
+                                <rect x="333" y="215" width="12" height="105" fill="#DCE9F5"/>
+                                <rect x="378" y="215" width="12" height="105" fill="#DCE9F5"/>
+                                <rect x="282" y="245" width="36" height="75" fill="#193B65"/>
+                                {{-- Tiang Bendera --}}
+                                <line x1="130" y1="130" x2="130" y2="330" stroke="#193B65" stroke-width="3"/>
+                                <rect x="131" y="130" width="32" height="10" fill="#D93829"/>
+                                <rect x="131" y="140" width="32" height="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                            </svg>
+                        @endif
+
+                        <div class="desa-profile-badge-bar d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-navy">Pemerintah Desa Sukomulyo</span>
+                            <span class="small">Kec. Sepaku, Kab. Penajam Paser Utara</span>
                         </div>
                     </div>
-                @endif
+                </div>
 
-                <div class="{{ $profilImage ? 'col-lg-7 order-lg-1' : 'col-lg-10' }} desa-reveal">
+                {{-- Kolom Kanan: Deskripsi & Cakupan Profil --}}
+                <div class="col-lg-7 order-lg-1 desa-reveal">
+                    <span class="editorial-eyebrow">Profil Wilayah</span>
                     <h2 id="profil-title" class="editorial-title mb-3">
                         Mengenal Pemerintahan dan Wilayah Desa Sukomulyo
                     </h2>
@@ -270,6 +281,7 @@
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-7">
+                    <span class="editorial-eyebrow">Pelayanan Resmi</span>
                     <h2 id="penutup-title" class="home-closing-title mb-3">
                         Butuh Surat Pengantar atau Ingin Menyampaikan Aspirasi?
                     </h2>

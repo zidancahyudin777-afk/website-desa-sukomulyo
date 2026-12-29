@@ -14,7 +14,7 @@
     <nav class="desa-subnav" aria-label="Navigasi galeri">
         <div class="container">
             <ul class="desa-subnav-list">
-                <li><a href="{{ route('berita.index') }}" class="desa-subnav-link">Berita &amp; Informasi</a></li>
+                <li><a href="{{ route('berita.index') }}" class="desa-subnav-link">&larr; Berita &amp; Informasi</a></li>
                 <li><a href="#galeri-foto" class="desa-subnav-link is-active">Galeri Foto</a></li>
             </ul>
         </div>
@@ -63,7 +63,7 @@
             </div>
 
             <div class="mt-5 pt-3 text-center">
-                <a href="{{ route('berita.index') }}" class="btn btn-gov-outline">Kembali ke Berita &amp; Informasi</a>
+                <a href="{{ route('berita.index') }}" class="btn btn-gov-outline">&larr; Kembali ke Berita &amp; Informasi</a>
             </div>
         </div>
     </section>

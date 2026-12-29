@@ -15,6 +15,7 @@
         <div class="container">
             <div class="tracking-wrap">
                 <div class="layanan-form-panel reveal">
+                    <span class="home-eyebrow">Registrasi Warga</span>
                     <h2 id="warga-register-title" class="h4 font-editorial text-navy mb-3">Buat Akun Baru</h2>
                     <p class="small text-muted-gov mb-4">
                         Pengajuan E-Surat dan E-Lapor tetap dapat dilakukan tanpa akun. Akun warga bersifat opsional untuk menyimpan riwayat pengajuan Anda.

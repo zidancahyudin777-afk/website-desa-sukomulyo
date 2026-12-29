@@ -17,7 +17,7 @@
                 <a href="#form-esurat" class="konten-filter-chip is-active">Ajukan Surat</a>
                 <a href="{{ route('layanan.status-permohonan') }}" class="konten-filter-chip">Cek Status Permohonan</a>
                 <a href="#daftar-persyaratan" class="konten-filter-chip">Jenis &amp; Persyaratan</a>
-                <a href="{{ route('elapor.index') }}" class="konten-filter-chip">Layanan E-Lapor</a>
+                <a href="{{ route('elapor.index') }}" class="konten-filter-chip">Layanan E-Lapor &rarr;</a>
             </div>
         </div>
     </nav>
@@ -65,7 +65,7 @@
                     </p>
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <a href="{{ $urlLacakSurat }}" class="btn btn-gov-primary btn-sm">
-                            Cek Status Permohonan
+                            Cek Status Permohonan &rarr;
                         </a>
                         @if ($waUrlSurat)
                             <a href="{{ $waUrlSurat }}" target="_blank" rel="noopener" class="btn btn-success btn-sm">
@@ -79,6 +79,7 @@
             <div class="row g-4 g-lg-5 align-items-start">
                 <div class="col-lg-7 reveal">
                     <div class="layanan-form-panel">
+                        <span class="home-eyebrow">Formulir Permohonan</span>
                         <h2 id="esurat-form-title" class="h4 font-editorial text-navy mb-4">Isi Data Pengajuan Surat</h2>
 
                         <form action="{{ route('esurat.store') }}" method="POST" enctype="multipart/form-data" novalidate>
@@ -215,6 +216,7 @@
 
                 <aside class="col-lg-5 reveal">
                     <div class="layanan-sidebar-block">
+                        <span class="home-eyebrow">Alur Pelayanan</span>
                         <h3 class="h5 font-editorial text-navy mb-3">Tahapan Pengajuan E-Surat</h3>
                         <ol class="home-service-steps mb-0">
                             <li>
@@ -233,12 +235,14 @@
                     </div>
 
                     <div class="layanan-sidebar-block">
+                        <span class="home-eyebrow">Pelayanan Tatap Muka</span>
                         <h3 class="h5 font-editorial text-navy mb-2">Kantor Pemerintah Desa Sukomulyo</h3>
                         <p class="text-muted-gov mb-3">
                             Layanan administrasi terpadu dilayani di Kantor Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara.
                         </p>
                         <a href="{{ route('profil.index') }}#struktur-pemerintahan" class="home-text-link">
-                            Lihat Perangkat Pelayanan Desa
+                            <span>Lihat Perangkat Pelayanan Desa</span>
+                            <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                 </aside>

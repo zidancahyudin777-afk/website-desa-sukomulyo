@@ -11,7 +11,7 @@
     'breadcrumbs' => [],
 ])
 
-<section class="desa-page-hero" aria-labelledby="page-hero-title">
+<section class="desa-page-hero kaltim-motif-bg" aria-labelledby="page-hero-title">
     <div class="container">
         @if (count($breadcrumbs))
             <nav class="desa-breadcrumbs" aria-label="Breadcrumb">

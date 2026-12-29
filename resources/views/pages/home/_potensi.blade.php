@@ -28,9 +28,10 @@
     ];
 @endphp
 
-<section id="potensi-desa" class="home-section home-section--soft" aria-labelledby="potensi-title">
+<section id="potensi-desa" class="home-section" aria-labelledby="potensi-title">
     <div class="container">
         <x-section-header
+            eyebrow="Potensi"
             title="Potensi Wisata, UMKM, dan Karya Warga"
             id="potensi-title"
             desc="Kenali kekuatan lokal Desa Sukomulyo dari tiga sisi." />
@@ -43,24 +44,26 @@
                         ? \Illuminate\Support\Str::limit(strip_tags((string) $row['item']->deskripsi), 120)
                         : $row['fallbackDesc'];
                     $gambar = $row['item']?->gambar;
-                    $hasGambar = ! empty($gambar) && ! str_starts_with((string) $gambar, 'data:image/svg+xml');
                 @endphp
-                <article class="home-strip {{ $hasGambar ? '' : 'is-text-only' }} reveal" style="transition-delay: {{ $i * 50 }}ms">
+                <article class="home-strip reveal" style="transition-delay: {{ $i * 50 }}ms">
                     <div class="row g-0 align-items-stretch">
-                        @if ($hasGambar)
-                            <div class="col-md-4">
-                                <a href="{{ $row['href'] }}" class="home-strip-media" tabindex="-1" aria-hidden="true">
+                        <div class="col-md-4">
+                            <a href="{{ $row['href'] }}" class="home-strip-media" tabindex="-1" aria-hidden="true">
+                                @if ($gambar)
                                     <img src="{{ $gambar }}" alt="" loading="lazy">
-                                </a>
-                            </div>
-                        @endif
-                        <div class="{{ $hasGambar ? 'col-md-8' : 'col-12' }}">
+                                @else
+                                    <span class="home-strip-placeholder"></span>
+                                @endif
+                            </a>
+                        </div>
+                        <div class="col-md-8">
                             <div class="home-strip-body">
                                 <span class="home-badge">{{ $row['label'] }}</span>
                                 <h3 class="home-strip-title">{{ $judul }}</h3>
                                 <p class="home-strip-desc">{{ $deskripsi }}</p>
                                 <a href="{{ $row['href'] }}" class="home-text-link">
-                                    Lihat <span class="visually-hidden">{{ $judul }}</span>
+                                    <span>Lihat <span class="visually-hidden">{{ $judul }}</span></span>
+                                    <span aria-hidden="true">&rarr;</span>
                                 </a>
                             </div>
                         </div>

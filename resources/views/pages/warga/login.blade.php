@@ -15,6 +15,7 @@
         <div class="container">
             <div class="tracking-wrap">
                 <div class="layanan-form-panel reveal">
+                    <span class="home-eyebrow">Portal Warga</span>
                     <h2 id="warga-login-title" class="h4 font-editorial text-navy mb-3">Masuk ke Akun Anda</h2>
 
                     @if (session('warga_error'))

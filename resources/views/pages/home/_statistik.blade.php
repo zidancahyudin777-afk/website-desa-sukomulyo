@@ -16,6 +16,7 @@
 <section id="statistik-desa" class="home-stats" aria-labelledby="statistik-title">
     <div class="container">
         <x-section-header
+            eyebrow="Data Desa"
             title="Desa Sukomulyo dalam Angka"
             id="statistik-title"
             :light="true" />

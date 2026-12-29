@@ -17,7 +17,7 @@
                 <li><a href="#berita-utama" class="desa-subnav-link is-active">Sorotan Utama</a></li>
                 <li><a href="#daftar-berita" class="desa-subnav-link">Daftar Berita</a></li>
                 <li><a href="#pengumuman-resmi" class="desa-subnav-link">Pengumuman Resmi</a></li>
-                <li><a href="{{ route('galeri.index') }}" class="desa-subnav-link">Galeri Kegiatan</a></li>
+                <li><a href="{{ route('galeri.index') }}" class="desa-subnav-link">Galeri Kegiatan &rarr;</a></li>
             </ul>
         </div>
     </nav>
@@ -37,16 +37,13 @@
                     $pendamping = collect($paginator->items())
                         ->reject(fn ($b) => $b['slug'] === $beritaUtama['slug'])
                         ->take(2);
-                    $utamaHasFoto = ! str_starts_with((string) $beritaUtama['gambar'], 'data:image/svg+xml');
                 @endphp
                 <div class="row g-4 g-lg-5">
                     <div class="col-lg-7 reveal">
-                        <article class="home-feature {{ $utamaHasFoto ? '' : 'is-text-only' }}">
-                            @if ($utamaHasFoto)
-                                <a href="{{ route('berita.show', ['slug' => $beritaUtama['slug']]) }}" class="home-feature-media" tabindex="-1" aria-hidden="true">
-                                    <img src="{{ $beritaUtama['gambar'] }}" alt="" loading="eager">
-                                </a>
-                            @endif
+                        <article class="home-feature">
+                            <a href="{{ route('berita.show', ['slug' => $beritaUtama['slug']]) }}" class="home-feature-media" tabindex="-1" aria-hidden="true">
+                                <img src="{{ $beritaUtama['gambar'] }}" alt="" loading="eager">
+                            </a>
                             <div class="home-meta">
                                 <span class="home-badge">{{ $beritaUtama['kategori'] }}</span>
                                 <span>{{ $beritaUtama['tanggal'] }}</span>
@@ -56,11 +53,9 @@
                                     {{ $beritaUtama['judul'] }}
                                 </a>
                             </h3>
-                            @if (! $utamaHasFoto && ! empty($beritaUtama['ringkasan']))
-                                <p class="home-feature-excerpt">{{ $beritaUtama['ringkasan'] }}</p>
-                            @endif
                             <a href="{{ route('berita.show', ['slug' => $beritaUtama['slug']]) }}" class="home-text-link">
-                                Baca selengkapnya
+                                <span>Baca selengkapnya</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         </article>
                     </div>
@@ -68,20 +63,12 @@
                     <div class="col-lg-5">
                         <ul class="home-news-list list-unstyled mb-0">
                             @foreach ($pendamping as $i => $item)
-                                @php
-                                    $itemHasFoto = ! str_starts_with((string) $item['gambar'], 'data:image/svg+xml');
-                                @endphp
                                 <li class="reveal" style="transition-delay: {{ ($i + 1) * 50 }}ms">
-                                    <article class="home-news-item {{ $itemHasFoto ? '' : 'is-text-only' }}">
-                                        @if ($itemHasFoto)
-                                            <div class="home-news-thumb">
-                                                <img src="{{ $item['gambar'] }}" alt="" loading="lazy">
-                                            </div>
-                                        @endif
+                                    <article class="home-news-item">
+                                        <div class="home-news-thumb">
+                                            <img src="{{ $item['gambar'] }}" alt="" loading="lazy">
+                                        </div>
                                         <div class="home-news-body">
-                                            @if (! $itemHasFoto)
-                                                <span class="home-news-kicker">{{ $item['kategori'] }}</span>
-                                            @endif
                                             <h3 class="home-news-title">
                                                 <a href="{{ route('berita.show', ['slug' => $item['slug']]) }}" class="stretched-link">
                                                     {{ $item['judul'] }}
@@ -126,15 +113,10 @@
 
             <div class="berita-list">
                 @forelse ($paginator->items() as $i => $berita)
-                    @php
-                        $beritaHasFoto = ! str_starts_with((string) $berita['gambar'], 'data:image/svg+xml');
-                    @endphp
-                    <article class="berita-list-item {{ $beritaHasFoto ? '' : 'is-text-only' }} reveal" style="transition-delay: {{ min($i, 5) * 50 }}ms">
-                        @if ($beritaHasFoto)
-                            <a href="{{ route('berita.show', ['slug' => $berita['slug']]) }}" class="berita-list-thumb" tabindex="-1" aria-hidden="true">
-                                <img src="{{ $berita['gambar'] }}" alt="" loading="lazy">
-                            </a>
-                        @endif
+                    <article class="berita-list-item reveal" style="transition-delay: {{ min($i, 5) * 50 }}ms">
+                        <a href="{{ route('berita.show', ['slug' => $berita['slug']]) }}" class="berita-list-thumb" tabindex="-1" aria-hidden="true">
+                            <img src="{{ $berita['gambar'] }}" alt="" loading="lazy">
+                        </a>
                         <div>
                             <div class="d-flex flex-wrap align-items-center gap-2">
                                 <span class="home-badge">{{ $berita['kategori'] }}</span>
@@ -147,7 +129,8 @@
                             </h3>
                             <p class="berita-list-excerpt">{{ $berita['ringkasan'] }}</p>
                             <a href="{{ route('berita.show', ['slug' => $berita['slug']]) }}" class="home-text-link">
-                                Baca selengkapnya
+                                <span>Baca selengkapnya</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
                     </article>
@@ -165,9 +148,9 @@
                         <ul class="desa-pagination">
                             <li>
                                 @if ($paginator->onFirstPage())
-                                    <span class="desa-page-link is-disabled" aria-disabled="true">Sebelumnya</span>
+                                    <span class="desa-page-link is-disabled" aria-disabled="true">&larr; Sebelumnya</span>
                                 @else
-                                    <a href="{{ $paginator->previousPageUrl() }}#daftar-berita" class="desa-page-link" rel="prev">Sebelumnya</a>
+                                    <a href="{{ $paginator->previousPageUrl() }}#daftar-berita" class="desa-page-link" rel="prev">&larr; Sebelumnya</a>
                                 @endif
                             </li>
                             @foreach (range(1, $paginator->lastPage()) as $nomor)
@@ -177,9 +160,9 @@
                             @endforeach
                             <li>
                                 @if ($paginator->hasMorePages())
-                                    <a href="{{ $paginator->nextPageUrl() }}#daftar-berita" class="desa-page-link" rel="next">Berikutnya</a>
+                                    <a href="{{ $paginator->nextPageUrl() }}#daftar-berita" class="desa-page-link" rel="next">Berikutnya &rarr;</a>
                                 @else
-                                    <span class="desa-page-link is-disabled" aria-disabled="true">Berikutnya</span>
+                                    <span class="desa-page-link is-disabled" aria-disabled="true">Berikutnya &rarr;</span>
                                 @endif
                             </li>
                         </ul>
@@ -212,7 +195,8 @@
                         </h3>
                         <p class="text-muted-gov mb-1" style="max-width: 65ch;">{{ $edaran['ringkasan'] }}</p>
                         <a href="{{ route('berita.show', ['slug' => $edaran['slug']]) }}" class="home-text-link">
-                            Detail Edaran
+                            <span>Detail Edaran</span>
+                            <span aria-hidden="true">&rarr;</span>
                         </a>
                     </article>
                 @endforeach
@@ -233,7 +217,7 @@
                     </p>
                 </div>
                 <a href="{{ route('galeri.index') }}" class="btn btn-gov-primary">
-                    Buka Galeri Kegiatan
+                    Buka Galeri Kegiatan &rarr;
                 </a>
             </div>
         </div>

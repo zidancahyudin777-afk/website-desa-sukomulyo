@@ -31,12 +31,12 @@
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <img src="{{ $footerLogo }}" alt="Lambang Kabupaten Penajam Paser Utara" width="43" height="50" class="gov-crest-img" loading="lazy">
                     <div>
-                        <h2 class="footer-brand-title mb-1">Pemerintah Desa Sukomulyo</h2>
-                        <p class="small mb-0" style="color: #DFDBD0;">Kecamatan Sepaku, Kabupaten Penajam Paser Utara</p>
+                        <p class="footer-heading mb-1">Kabupaten Penajam Paser Utara</p>
+                        <h2 class="footer-brand-title mb-0">Pemerintah Desa Sukomulyo</h2>
                     </div>
                 </div>
                 <p class="footer-desc mb-3">
-                    Situs resmi Pemerintah Desa Sukomulyo untuk informasi pemerintahan desa, pengumuman warga, serta layanan administrasi E-Surat dan E-Lapor.
+                    Website resmi Pemerintah Desa Sukomulyo sebagai sarana keterbukaan informasi publik, pelayanan administrasi masyarakat, dan komunikasi warga di wilayah Kecamatan Sepaku.
                 </p>
                 <div class="footer-address">
                     Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur
@@ -99,19 +99,18 @@
 
     {{-- Bar Hak Cipta --}}
     <div class="footer-bottom">
-        <div class="container py-3">
-            <p class="footer-bottom-region mb-2 small">
-                Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur
-            </p>
-            <div class="footer-bottom-row">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 py-3 text-center text-md-start">
                 <p class="mb-0 small">
                     &copy; {{ date('Y') }} Pemerintah Desa Sukomulyo. Seluruh hak cipta dilindungi.
                 </p>
-                <div class="footer-bottom-links small">
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 small">
+                    <span>Kecamatan Sepaku &bull; Kabupaten Penajam Paser Utara &bull; Kalimantan Timur</span>
+                    <span aria-hidden="true">|</span>
                     @if (auth('warga')->check())
-                        <a href="{{ route('warga.riwayat') }}">Riwayat Warga</a>
+                        <a href="{{ route('warga.riwayat') }}" class="text-white-50 text-decoration-none">Riwayat Warga</a>
                     @else
-                        <a href="{{ route('warga.login') }}">Masuk / Daftar Warga</a>
+                        <a href="{{ route('warga.login') }}" class="text-white-50 text-decoration-none">Masuk / Daftar Warga</a>
                     @endif
                 </div>
             </div>
