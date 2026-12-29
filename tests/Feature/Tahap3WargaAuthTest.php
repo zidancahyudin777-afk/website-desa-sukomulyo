@@ -230,8 +230,8 @@ class Tahap3WargaAuthTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee(route('admin.login'), false)
-            ->assertSee('Login Admin')
+            ->assertDontSee(route('admin.login'), false)
+            ->assertDontSee('Login Admin')
             ->assertSee(route('warga.login'), false)
             ->assertSee('Masuk / Daftar Warga');
 

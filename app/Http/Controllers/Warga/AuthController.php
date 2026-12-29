@@ -11,7 +11,9 @@ class AuthController extends Controller
 {
     public function showRegister()
     {
-        return view('pages.warga.register');
+        return view('pages.warga.register', [
+            'googleEnabled' => GoogleAuthController::isEnabled(),
+        ]);
     }
 
     public function register(Request $request)
@@ -47,7 +49,9 @@ class AuthController extends Controller
 
     public function showLogin()
     {
-        return view('pages.warga.login');
+        return view('pages.warga.login', [
+            'googleEnabled' => GoogleAuthController::isEnabled(),
+        ]);
     }
 
     public function login(Request $request)
@@ -61,8 +65,17 @@ class AuthController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
+        $email = strtolower(trim($validated['email']));
+        $existing = WargaUser::where('email', $email)->first();
+
+        if (! $existing || empty($existing->password)) {
+            return back()
+                ->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])
+                ->onlyInput('email');
+        }
+
         $credentials = [
-            'email' => strtolower(trim($validated['email'])),
+            'email' => $email,
             'password' => $validated['password'],
         ];
 

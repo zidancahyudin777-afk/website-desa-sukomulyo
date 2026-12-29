@@ -112,8 +112,6 @@
                     @else
                         <a href="{{ route('warga.login') }}" class="text-white-50 text-decoration-none">Masuk / Daftar Warga</a>
                     @endif
-                    <span aria-hidden="true">&middot;</span>
-                    <a href="{{ route('admin.login') }}" class="text-white-50 text-decoration-none">Login Admin</a>
                 </div>
             </div>
         </div>

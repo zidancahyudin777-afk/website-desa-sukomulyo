@@ -18,6 +18,7 @@ use App\Http\Controllers\GaleriController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\PotensiController;
 use App\Http\Controllers\Warga\AuthController as WargaAuthController;
+use App\Http\Controllers\Warga\GoogleAuthController as WargaGoogleAuthController;
 use App\Http\Controllers\Warga\RiwayatController as WargaRiwayatController;
 use Illuminate\Support\Facades\Route;
 
@@ -92,6 +93,12 @@ Route::prefix('warga')->name('warga.')->group(function () {
         Route::post('/login', [WargaAuthController::class, 'login'])
             ->middleware('throttle:5,1')
             ->name('login.attempt');
+        Route::get('/auth/google/redirect', [WargaGoogleAuthController::class, 'redirect'])
+            ->middleware('throttle:10,1')
+            ->name('auth.google.redirect');
+        Route::get('/auth/google/callback', [WargaGoogleAuthController::class, 'callback'])
+            ->middleware('throttle:10,1')
+            ->name('auth.google.callback');
     });
 
     Route::middleware('auth:warga')->group(function () {
