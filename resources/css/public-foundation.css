@@ -42,17 +42,19 @@ body.site-public {
     --pub-border: #D9D2C5;
     --pub-radius: 5px;
     --pub-shadow: none;
+    --pub-shadow-xs: 0 1px 2px rgba(20, 50, 39, 0.05);
+    --pub-shadow-hover: 0 4px 12px rgba(20, 50, 39, 0.08);
 
     /* Token Tipografi & Ritme */
     --pub-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", sans-serif;
     --pub-font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --text-h1: clamp(1.75rem, 3.2vw, 2.45rem);
-    --text-h2: clamp(1.38rem, 2.2vw, 1.8rem);
+    --text-h1: clamp(1.85rem, 3.5vw, 2.6rem);
+    --text-h2: clamp(1.42rem, 2.3vw, 1.85rem);
     --text-h3: clamp(1.08rem, 1.4vw, 1.24rem);
     --text-body: 1rem;
     --text-sm: 0.875rem;
     --pub-measure: 70ch;
-    --pub-space-section: clamp(2.5rem, 4.8vw, 3.75rem);
+    --pub-space-section: clamp(3rem, 5.4vw, 4.5rem);
 
     /* Pemetaan ulang variabel legacy khusus ruang lingkup publik */
     --color-navy: var(--pub-primary);
@@ -231,20 +233,41 @@ body.site-public .syarat-item {
     background-color: var(--pub-surface);
     border: 1px solid var(--pub-border);
     border-radius: var(--pub-radius);
-    box-shadow: none !important;
+    box-shadow: var(--pub-shadow-xs);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 body.site-public .home-service-tile:hover,
-body.site-public .home-strip:hover {
+body.site-public .home-strip:hover,
+body.site-public .desa-official-card:hover,
+body.site-public .syarat-item:hover {
     border-color: var(--pub-primary);
-    transform: none;
-    box-shadow: none !important;
+    transform: translateY(-1px);
+    box-shadow: var(--pub-shadow-hover);
+}
+
+/* Garis aksen kunyit pendek di bawah judul section (tanpa eyebrow kapital) */
+body.site-public .home-section-title,
+body.site-public .editorial-title {
+    position: relative;
+    padding-bottom: 0.65rem;
+}
+
+body.site-public .home-section-title::after,
+body.site-public .editorial-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background-color: var(--pub-accent);
+    margin-top: 0.55rem;
+    border-radius: 2px;
 }
 
 body.site-public .home-section-header {
     border-bottom: 1px solid var(--pub-border);
-    padding-bottom: 0.9rem;
-    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
 }
 
 body.site-public .home-section-header.is-light {
@@ -288,8 +311,37 @@ body.site-public .editorial-link:hover {
     text-decoration-thickness: 2px;
 }
 
-/* Hilangkan lingkaran biru seragam di sekitar ikon */
+/* Ikon profil & layanan dalam bidang hijau muda halus */
+body.site-public .desa-profile-point {
+    padding: 0.95rem 1rem;
+    background-color: var(--pub-surface);
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    box-shadow: var(--pub-shadow-xs);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+body.site-public .desa-profile-point:hover {
+    border-color: var(--pub-primary);
+    box-shadow: var(--pub-shadow-hover);
+    transform: translateY(-1px);
+}
+
 body.site-public .desa-profile-point-icon,
+body.site-public .home-service-row-icon {
+    background-color: var(--pub-primary-soft) !important;
+    border: 1px solid rgba(31, 78, 61, 0.14);
+    border-radius: var(--pub-radius) !important;
+    color: var(--pub-primary);
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+}
+
 body.site-public .desa-stat-icon {
     background-color: transparent !important;
     border-radius: 0 !important;
@@ -381,7 +433,7 @@ body.site-public .gov-navbar-inner {
 body.site-public .site-navbar .gov-brand-link {
     flex: 0 1 auto;
     min-width: 0;
-    max-width: calc(100% - 56px);
+    max-width: calc(100% - 58px);
     overflow: visible;
 }
 
@@ -403,8 +455,6 @@ body.site-public .gov-brand-sub {
     color: var(--pub-muted);
     line-height: 1.3;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 body.site-public .site-navbar .nav-link {
@@ -414,8 +464,9 @@ body.site-public .site-navbar .nav-link {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.3rem;
     padding: 0.45rem 0.5rem;
+    margin-inline: 0;
     white-space: nowrap;
 }
 
@@ -501,13 +552,15 @@ body.site-public .gov-navbar-cta-item {
     margin-top: 0.5rem;
 }
 
-/* Breakpoint menu penuh >= 960px (sehingga 975px & >= 992px selalu menu penuh 1 baris) */
-@media (min-width: 960px) {
+/* Breakpoint menu penuh >= 1024px (di 975px aktif hamburger, brand utuh tanpa tabrakan) */
+@media (min-width: 1024px) {
     body.site-public .site-navbar .gov-navbar-inner {
         flex-wrap: nowrap;
+        gap: 0.75rem;
     }
 
     body.site-public .site-navbar .gov-brand-link {
+        flex-shrink: 0;
         max-width: none;
     }
 
@@ -518,8 +571,8 @@ body.site-public .gov-navbar-cta-item {
 
     body.site-public .gov-navbar-collapse {
         display: flex !important;
-        flex-basis: auto;
-        flex-grow: 1;
+        flex: 1 1 auto;
+        min-width: 0;
         align-items: center;
         justify-content: flex-end;
         max-height: none;
@@ -529,19 +582,19 @@ body.site-public .gov-navbar-cta-item {
     body.site-public .gov-navbar-nav {
         flex-direction: row;
         align-items: center;
-        gap: 0.15rem;
+        gap: 0.1rem;
         padding-bottom: 0;
     }
 
     body.site-public .gov-navbar-cta-item {
         margin-top: 0;
-        margin-left: 0.45rem;
+        margin-left: 0.4rem;
     }
 }
 
-@media (min-width: 960px) and (max-width: 1120px) {
+@media (min-width: 1024px) and (max-width: 1199.98px) {
     body.site-public .gov-brand-title {
-        font-size: 0.96rem;
+        font-size: 0.94rem;
     }
 
     body.site-public .gov-brand-sub {
@@ -549,12 +602,25 @@ body.site-public .gov-navbar-cta-item {
     }
 
     body.site-public .site-navbar .nav-link {
-        font-size: 0.84rem;
-        padding-inline: 0.35rem;
+        font-size: 0.83rem;
+        padding-inline: 0.38rem;
+        margin-inline: 0;
     }
 
     body.site-public .site-navbar .nav-link.gov-navbar-cta {
-        padding: 0.4rem 0.75rem !important;
+        padding: 0.42rem 0.78rem !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    body.site-public .gov-navbar-nav {
+        gap: 0.25rem;
+    }
+
+    body.site-public .site-navbar .nav-link {
+        font-size: 0.9rem;
+        padding-inline: 0.55rem;
+        margin-inline: 0;
     }
 }
 
@@ -579,55 +645,52 @@ body.site-public .site-dropdown-menu .dropdown-item:focus-visible {
     color: var(--pub-primary-deep);
 }
 
-/* ---------- Hero Beranda (CMS Photo + Pita Judul Pendek saat Tanpa Foto) ---------- */
+/* ---------- Hero Beranda (Hijau Tua Solid + Aksen Kunyit / Foto CMS + Scrim Gelap) ---------- */
 body.site-public .home-hero-portal {
     position: relative;
     min-height: 0;
-    padding-block: clamp(1.75rem, 3.6vw, 2.65rem);
-    background-color: var(--pub-surface-alt);
+    max-height: 460px;
+    padding-block: clamp(2.25rem, 4.5vw, 3.4rem);
+    background-color: var(--pub-primary);
     background-image: none;
-    border-bottom: 1px solid var(--pub-border);
+    border-bottom: 3px solid var(--pub-accent);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     overflow: hidden;
 }
 
-/* Tanpa foto CMS: pita judul pendek & bermartabat (bukan panel krem kosong besar) */
+/* Tanpa foto CMS: bidang hijau tua solid berkarakter + aksen kunyit (tinggi terukur, bukan panel kosong) */
 body.site-public .home-hero-portal.home-hero-portal--compact,
 body.site-public .home-hero-portal:not(.has-bg-photo),
 body.site-public .home-hero-portal.is-fallback {
     min-height: 0;
-    padding-block: clamp(1.75rem, 3.4vw, 2.5rem);
-    background-color: var(--pub-surface-alt);
-    color: var(--pub-text);
+    max-height: 460px;
+    padding-block: clamp(2.25rem, 4.4vw, 3.35rem);
+    background-color: var(--pub-primary);
+    color: #FFFFFF;
 }
 
 body.site-public .home-hero-portal-pattern {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    border-top: 4px solid var(--pub-primary);
+    border-top: 3px solid rgba(201, 150, 26, 0.5);
 }
 
 body.site-public .home-hero-portal-pattern::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 3px;
-    background-color: var(--pub-accent);
-    opacity: 0.65;
+    content: none;
 }
 
-/* Mode foto CMS: cover + overlay gelap secukupnya agar teks putih kontras WCAG AA */
+/* Mode foto CMS: cover + scrim hijau gelap agar teks putih kontras WCAG AA */
 body.site-public .home-hero-portal::before {
     content: none;
     background: none;
 }
 
 body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) {
-    min-height: 440px;
+    min-height: 400px;
+    max-height: 480px;
     background-color: var(--pub-primary-deep);
     color: #FFFFFF;
 }
@@ -636,7 +699,7 @@ body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback)::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(16, 36, 28, 0.64);
+    background: rgba(15, 40, 30, 0.68);
     z-index: 1;
 }
 
@@ -667,40 +730,28 @@ body.site-public .home-hero-portal-inner {
 }
 
 body.site-public .home-hero-portal-content {
-    max-width: 680px;
+    max-width: 720px;
     margin-inline: 0;
     text-align: left;
-    padding-left: 1.25rem;
-    border-left: 4px solid var(--pub-primary);
-}
-
-body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .home-hero-portal-content {
-    border-left-color: var(--pub-accent);
+    padding-left: 1.35rem;
+    border-left: 4px solid var(--pub-accent);
 }
 
 body.site-public .home-hero-portal-title {
     font-family: var(--pub-font-display);
     font-size: var(--text-h1);
     font-weight: 700;
-    line-height: 1.18;
-    margin-bottom: 0.7rem;
-    color: var(--pub-primary-deep);
-}
-
-body.site-public .home-hero-portal-subtitle {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--pub-muted);
-    margin: 0 0 1.25rem;
-    max-width: 60ch;
-}
-
-body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .home-hero-portal-title {
+    line-height: 1.16;
+    margin-bottom: 0.75rem;
     color: #FFFFFF;
 }
 
-body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .home-hero-portal-subtitle {
-    color: rgba(255, 255, 255, 0.92);
+body.site-public .home-hero-portal-subtitle {
+    font-size: 1.03rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 1.45rem;
+    max-width: 60ch;
 }
 
 body.site-public .home-hero-portal-actions {
@@ -712,49 +763,59 @@ body.site-public .home-hero-portal-actions {
 }
 
 body.site-public .home-hero-portal .btn-hero-gold {
-    background-color: var(--pub-primary);
-    border: 1px solid var(--pub-primary);
-    color: #FFFFFF;
+    background-color: var(--pub-accent);
+    border: 1px solid var(--pub-accent);
+    color: var(--pub-accent-ink);
     min-height: 46px;
 }
 
 body.site-public .home-hero-portal .btn-hero-gold:hover,
 body.site-public .home-hero-portal .btn-hero-gold:focus-visible {
-    background-color: var(--pub-primary-hover);
-    border-color: var(--pub-primary-hover);
-    color: #FFFFFF;
-}
-
-body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .btn-hero-gold {
-    background-color: var(--pub-accent);
-    border-color: var(--pub-accent);
-    color: var(--pub-accent-ink);
-}
-
-body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .btn-hero-gold:hover,
-body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .btn-hero-gold:focus-visible {
     background-color: var(--pub-accent-hover);
     border-color: var(--pub-accent-hover);
     color: var(--pub-accent-ink);
 }
 
 body.site-public .home-hero-portal .btn-hero-light {
-    background-color: var(--pub-surface);
-    border: 1px solid var(--pub-primary);
-    color: var(--pub-primary);
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid #FFFFFF;
+    color: var(--pub-primary-deep);
     min-height: 46px;
 }
 
 body.site-public .home-hero-portal .btn-hero-light:hover,
 body.site-public .home-hero-portal .btn-hero-light:focus-visible {
-    background-color: var(--pub-primary-soft);
+    background-color: var(--pub-surface-alt);
+    border-color: var(--pub-surface-alt);
     color: var(--pub-primary-deep);
 }
 
-body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .btn-hero-light {
-    background-color: rgba(255, 255, 255, 0.95);
-    border-color: #FFFFFF;
-    color: var(--pub-primary-deep);
+body.site-public .home-hero-quickbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+body.site-public .home-hero-quickbar a {
+    color: #F4DC9A;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.site-public .home-hero-quickbar a:hover,
+body.site-public .home-hero-quickbar a:focus-visible {
+    color: #FFFFFF;
+}
+
+body.site-public .home-hero-quickbar-sep {
+    opacity: 0.6;
 }
 
 body.site-public .home-hero-dots {
@@ -920,13 +981,22 @@ body.site-public .home-news-kicker {
     margin-bottom: 0.2rem;
 }
 
-/* Berita & Potensi tanpa gambar asli: gaya teks editorial bersih */
+/* Berita sorotan: panel krem tipis + aksen kiri kunyit (editorial, bukan kartu SaaS) */
+body.site-public .home-feature {
+    background-color: var(--pub-surface-alt);
+    border: 1px solid var(--pub-border);
+    border-left: 4px solid var(--pub-accent);
+    border-radius: var(--pub-radius);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--pub-shadow-xs);
+}
+
 body.site-public .home-feature.is-text-only {
     background-color: var(--pub-surface-alt);
     border: 1px solid var(--pub-border);
-    border-left: 4px solid var(--pub-primary);
+    border-left: 4px solid var(--pub-accent);
     border-radius: var(--pub-radius);
-    padding: 1.35rem 1.45rem;
+    padding: 1.4rem 1.5rem;
 }
 
 body.site-public .home-news-item.is-text-only {
@@ -1166,6 +1236,7 @@ body.site-public .home-service-board {
     border: 1px solid var(--pub-border);
     border-radius: var(--pub-radius);
     background-color: var(--pub-surface);
+    box-shadow: var(--pub-shadow-xs);
     overflow: hidden;
 }
 
@@ -1174,9 +1245,14 @@ body.site-public .home-service-row {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.9rem 1rem;
     padding: 1.15rem 1.35rem;
     border-bottom: 1px solid var(--pub-border);
+    transition: background-color 160ms ease;
+}
+
+body.site-public .home-service-row:hover {
+    background-color: #FCFBF7;
 }
 
 body.site-public .home-service-row:last-child {
@@ -1221,11 +1297,21 @@ body.site-public .berita-list-thumb {
     overflow: hidden;
 }
 
-/* Mobile 360px: tidak ada horizontal scroll, target sentuh >=44px */
+/* Mobile & tablet kecil: tidak ada horizontal scroll, hero tidak terpotong, target sentuh >=44px */
+@media (max-width: 767.98px) {
+    body.site-public .home-hero-portal,
+    body.site-public .home-hero-portal.home-hero-portal--compact,
+    body.site-public .home-hero-portal:not(.has-bg-photo),
+    body.site-public .home-hero-portal.is-fallback,
+    body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) {
+        max-height: none;
+    }
+}
+
 @media (max-width: 575.98px) {
     body.site-public .home-hero-portal {
         min-height: 0;
-        padding-block: 1.5rem;
+        padding-block: 1.75rem;
     }
 
     body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) {

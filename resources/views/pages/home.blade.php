@@ -133,6 +133,14 @@
                         Layanan Publik
                     </a>
                 </div>
+
+                <div class="home-hero-quickbar" aria-label="Pintasan informasi layanan">
+                    <span>Kec. Sepaku, Kab. Penajam Paser Utara</span>
+                    <span class="home-hero-quickbar-sep" aria-hidden="true">&bull;</span>
+                    <a href="{{ $link('layanan.status-permohonan', '#layanan-publik') }}">Cek Status Surat</a>
+                    <span class="home-hero-quickbar-sep" aria-hidden="true">&bull;</span>
+                    <a href="{{ $link('elapor.tracking', '#layanan-publik') }}">Lacak Tiket Laporan</a>
+                </div>
             </div>
         </div>
 

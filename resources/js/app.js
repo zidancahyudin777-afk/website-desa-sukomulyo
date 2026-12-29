@@ -216,7 +216,7 @@ const DesaApp = {
         };
 
         navCollapse.addEventListener('show.bs.collapse', () => {
-            if (window.innerWidth < 960) {
+            if (window.innerWidth < 1024) {
                 document.body.classList.add('nav-drawer-open');
             }
         });
@@ -226,7 +226,7 @@ const DesaApp = {
         });
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth >= 960) {
+            if (window.innerWidth >= 1024) {
                 document.body.classList.remove('nav-drawer-open');
             }
         });
