@@ -64,29 +64,22 @@
     ];
 @endphp
 
-@section('header')
-    <div class="site-header--hero-overlay js-hero-header">
-        @includeIf('components.topbar')
-        @includeIf('components.navbar')
-    </div>
-@endsection
-
 @section('content')
     @php
         $heroSlides = collect($heroSlides ?? []);
         $defaultHeroJudul = 'Portal Resmi Desa Sukomulyo';
-        $defaultHeroSubjudul = 'Pemerintahan, Pelayanan Publik, Potensi Desa, dan Informasi Warga';
+        $defaultHeroSubjudul = 'Layanan administrasi surat, pengaduan warga, dan informasi resmi Pemerintah Desa Sukomulyo, Kecamatan Sepaku.';
         $firstSlide = $heroSlides->first();
         $initialHeroJudul = $firstSlide && $firstSlide->judul ? $firstSlide->judul : $defaultHeroJudul;
         $initialHeroSubjudul = $firstSlide && $firstSlide->subjudul ? $firstSlide->subjudul : $defaultHeroSubjudul;
+        $hasPhotoHero = $heroSlides->isNotEmpty() || (bool) $heroImage;
     @endphp
 
     {{-- ================================================================
-         1. HERO BANNER FULL-BLEED PEMERINTAHAN DESA SUKOMULYO
+         1. HERO BERANDA PEMERINTAH DESA SUKOMULYO (CMS + FALLBACK SOLID)
          ================================================================ --}}
     <section
-        class="home-hero-portal js-hero-slider {{ ($heroSlides->isNotEmpty() || $heroImage) ? 'has-bg-photo' : '' }}"
-        @if ($heroSlides->isEmpty() && $heroImage) style="background-image: url('{{ $heroImage }}');" @endif
+        class="home-hero-portal js-hero-slider {{ $hasPhotoHero ? 'has-bg-photo' : '' }}"
         aria-labelledby="hero-title">
 
         @if ($heroSlides->isNotEmpty())
@@ -95,21 +88,31 @@
                     <img
                         src="{{ $slide->gambar }}"
                         alt="{{ $slide->teks_alt ?: ($slide->judul ?: 'Suasana Desa Sukomulyo') }}"
+                        width="1600"
+                        height="720"
                         class="home-hero-slide {{ $loop->first ? 'is-active' : '' }}"
                         data-judul="{{ $slide->judul ?: $defaultHeroJudul }}"
                         data-subjudul="{{ $slide->subjudul ?: $defaultHeroSubjudul }}"
-                        loading="{{ $loop->first ? 'eager' : 'lazy' }}">
+                        loading="eager"
+                        @if ($loop->first) fetchpriority="high" @endif
+                        onerror="this.closest('.home-hero-portal').classList.add('is-fallback'); this.remove();">
                 @endforeach
             </div>
-        @elseif (! $heroImage)
-            {{-- Pola geometris halus fallback ketika foto hero belum tersedia --}}
-            <svg class="home-hero-portal-pattern" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <circle cx="960" cy="140" r="240" stroke="#C6A45A" stroke-opacity="0.14" stroke-width="1.2"/>
-                <circle cx="960" cy="140" r="170" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-                <circle cx="220" cy="480" r="210" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-                <path d="M0 440 Q300 370 600 430 T1200 390" stroke="#C6A45A" stroke-opacity="0.16" stroke-width="1.5"/>
-                <path d="M0 490 Q320 420 640 475 T1200 445" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-            </svg>
+        @elseif ($heroImage)
+            <div class="home-hero-slides">
+                <img
+                    src="{{ $heroImage }}"
+                    alt="Suasana Desa Sukomulyo"
+                    width="1600"
+                    height="720"
+                    class="home-hero-slide is-active"
+                    loading="eager"
+                    fetchpriority="high"
+                    onerror="this.closest('.home-hero-portal').classList.add('is-fallback'); this.remove();">
+            </div>
+        @else
+            {{-- Fallback bermartabat tanpa ilustrasi vektor: bidang solid krem dengan garis aksen --}}
+            <div class="home-hero-portal-pattern" aria-hidden="true"></div>
         @endif
 
         <div class="container position-relative home-hero-portal-inner">

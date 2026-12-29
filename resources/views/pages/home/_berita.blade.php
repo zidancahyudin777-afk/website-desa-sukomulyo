@@ -22,10 +22,7 @@
                         <h3 class="home-feature-title">
                             <a href="{{ $beritaUtama->url }}">{{ $beritaUtama->judul }}</a>
                         </h3>
-                        <a href="{{ $beritaUtama->url }}" class="home-text-link">
-                            <span>Baca selengkapnya</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
+                        <a href="{{ $beritaUtama->url }}" class="home-text-link">Baca selengkapnya</a>
                     </article>
                 </div>
 

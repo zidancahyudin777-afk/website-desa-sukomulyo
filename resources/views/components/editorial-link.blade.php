@@ -14,10 +14,7 @@
 ])
 
 @if ($href)
-    <a href="{{ $href }}" {{ $attributes->merge(['class' => 'editorial-link']) }}>
-        <span>{{ $label }}</span>
-        <span class="editorial-link-arrow" aria-hidden="true">&rarr;</span>
-    </a>
+    <a href="{{ $href }}" {{ $attributes->merge(['class' => 'editorial-link']) }}>{{ $label }}</a>
 @else
     <span {{ $attributes->merge(['class' => 'editorial-link is-pending']) }}>
         <span>{{ $label }}</span>

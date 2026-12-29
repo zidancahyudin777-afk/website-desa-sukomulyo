@@ -62,8 +62,7 @@
                                 <h3 class="home-strip-title">{{ $judul }}</h3>
                                 <p class="home-strip-desc">{{ $deskripsi }}</p>
                                 <a href="{{ $row['href'] }}" class="home-text-link">
-                                    <span>Lihat <span class="visually-hidden">{{ $judul }}</span></span>
-                                    <span aria-hidden="true">&rarr;</span>
+                                    Lihat <span class="visually-hidden">{{ $judul }}</span>
                                 </a>
                             </div>
                         </div>

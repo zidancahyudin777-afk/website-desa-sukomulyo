@@ -31,12 +31,12 @@
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <img src="{{ $footerLogo }}" alt="Lambang Kabupaten Penajam Paser Utara" width="43" height="50" class="gov-crest-img" loading="lazy">
                     <div>
-                        <p class="footer-heading mb-1">Kabupaten Penajam Paser Utara</p>
-                        <h2 class="footer-brand-title mb-0">Pemerintah Desa Sukomulyo</h2>
+                        <h2 class="footer-brand-title mb-1">Pemerintah Desa Sukomulyo</h2>
+                        <p class="small mb-0" style="color: #DFDBD0;">Kecamatan Sepaku, Kabupaten Penajam Paser Utara</p>
                     </div>
                 </div>
                 <p class="footer-desc mb-3">
-                    Website resmi Pemerintah Desa Sukomulyo sebagai sarana keterbukaan informasi publik, pelayanan administrasi masyarakat, dan komunikasi warga di wilayah Kecamatan Sepaku.
+                    Situs resmi Pemerintah Desa Sukomulyo untuk informasi pemerintahan desa, pengumuman warga, serta layanan administrasi E-Surat dan E-Lapor.
                 </p>
                 <div class="footer-address">
                     Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur

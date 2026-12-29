@@ -23,17 +23,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 
-    {{-- Font Resmi: Lora (Editorial Serif) & Plus Jakarta Sans (UI/Body) --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    {{-- Aset Vite --}}
+    {{-- Aset Vite (tipografi menggunakan system humanist sans-serif pada public-foundation.css) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')
 </head>
-<body>
+<body class="site-public">
     <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
     {{-- Slot Header (Topbar & Navbar) --}}

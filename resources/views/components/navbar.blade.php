@@ -29,9 +29,8 @@
             <a class="navbar-brand d-flex align-items-center gap-2 gap-sm-3 py-0 me-0 gov-brand-link" href="{{ $routes['home'] }}">
                 <img src="{{ $logoAsset }}" alt="Lambang Kabupaten Penajam Paser Utara" width="40" height="46" class="navbar-logo">
                 <span class="d-flex flex-column gov-brand-text">
-                    <span class="gov-brand-kicker">Kabupaten Penajam Paser Utara</span>
                     <span class="gov-brand-title">Pemerintah Desa Sukomulyo</span>
-                    <span class="gov-brand-sub">Kecamatan Sepaku &bull; Kalimantan Timur</span>
+                    <span class="gov-brand-sub">Kec. Sepaku, Kab. Penajam Paser Utara</span>
                 </span>
             </a>
 
