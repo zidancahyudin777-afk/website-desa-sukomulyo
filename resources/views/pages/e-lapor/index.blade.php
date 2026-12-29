@@ -15,7 +15,7 @@
         <div class="container py-2">
             <div class="konten-filter-bar">
                 <a href="#form-elapor" class="konten-filter-chip is-active">Buat Laporan</a>
-                <a href="{{ route('elapor.tracking') }}" class="konten-filter-chip">Lacak Tiket Laporan &rarr;</a>
+                <a href="{{ route('elapor.tracking') }}" class="konten-filter-chip">Lacak Tiket Laporan</a>
                 <a href="{{ route('esurat.index') }}" class="konten-filter-chip">Layanan E-Surat</a>
             </div>
         </div>
@@ -62,7 +62,7 @@
                     </p>
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <a href="{{ $urlLacakTiket }}" class="btn btn-gov-primary btn-sm">
-                            Lacak Status Tiket Ini &rarr;
+                            Lacak Status Tiket Ini
                         </a>
                         @if ($waUrlLapor)
                             <a href="{{ $waUrlLapor }}" target="_blank" rel="noopener" class="btn btn-success btn-sm">
@@ -76,7 +76,6 @@
             <div class="row g-4 g-lg-5 align-items-start">
                 <div class="col-lg-7 reveal">
                     <div class="layanan-form-panel">
-                        <span class="home-eyebrow">Formulir Pengaduan</span>
                         <h2 id="elapor-form-title" class="h4 font-editorial text-navy mb-4">Sampaikan Laporan atau Aspirasi</h2>
 
                         <form action="{{ route('elapor.store') }}" method="POST" enctype="multipart/form-data" novalidate>
@@ -171,8 +170,7 @@
                                 <div class="col-12 pt-1 d-flex flex-wrap gap-3 align-items-center">
                                     <button type="submit" class="btn btn-gov-primary">Kirim Laporan</button>
                                     <a href="{{ route('elapor.tracking') }}" class="home-text-link">
-                                        <span>Sudah punya nomor tiket? Lacak di sini</span>
-                                        <span aria-hidden="true">&rarr;</span>
+                                        Sudah punya nomor tiket? Lacak di sini
                                     </a>
                                 </div>
                             </div>
@@ -182,7 +180,6 @@
 
                 <aside class="col-lg-5 reveal">
                     <div class="layanan-sidebar-block">
-                        <span class="home-eyebrow">Mekanisme Penanganan</span>
                         <h3 class="h5 font-editorial text-navy mb-3">Alur Tindak Lanjut E-Lapor</h3>
                         <ol class="home-service-steps mb-4">
                             <li>

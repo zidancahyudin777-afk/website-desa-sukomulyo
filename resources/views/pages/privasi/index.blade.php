@@ -14,7 +14,6 @@
     <section class="home-section" aria-labelledby="privasi-heading">
         <div class="container">
             <div class="berita-article-prose reveal">
-                <span class="home-eyebrow">Perlindungan Data Pribadi</span>
                 <h2 id="privasi-heading" class="home-section-title mb-4">Komitmen Pemerintah Desa Sukomulyo</h2>
 
                 <div class="mb-4 pb-4 hairline-bottom">

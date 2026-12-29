@@ -14,10 +14,10 @@
     <nav class="desa-subnav" aria-label="Navigasi pelacakan E-Surat">
         <div class="container py-2">
             <div class="konten-filter-bar">
-                <a href="{{ route('esurat.index') }}" class="konten-filter-chip">&larr; Ajukan Surat Baru</a>
+                <a href="{{ route('esurat.index') }}" class="konten-filter-chip">Ajukan Surat Baru</a>
                 <a href="#pencarian-surat" class="konten-filter-chip is-active">Cek Status Permohonan</a>
                 @if (auth('warga')->check())
-                    <a href="{{ route('warga.riwayat') }}" class="konten-filter-chip">Riwayat Saya &rarr;</a>
+                    <a href="{{ route('warga.riwayat') }}" class="konten-filter-chip">Riwayat Saya</a>
                 @endif
             </div>
         </div>
@@ -27,7 +27,6 @@
         <div class="container">
             <div class="tracking-wrap">
                 <div class="layanan-form-panel mb-4 reveal">
-                    <span class="home-eyebrow">Pencarian Permohonan</span>
                     <h2 id="lacak-surat-title" class="h4 font-editorial text-navy mb-3">Masukkan Kode Referensi Surat</h2>
 
                     <form action="{{ route('layanan.status-permohonan') }}" method="GET" class="row g-3 align-items-end">
@@ -98,8 +97,7 @@
                                 Kode permohonan surat tidak ditemukan. Periksa kembali kode referensi Anda atau hubungi Kantor Desa Sukomulyo.
                             </p>
                             <a href="{{ route('esurat.index') }}" class="home-text-link">
-                                <span>Ajukan Permohonan Surat Baru</span>
-                                <span aria-hidden="true">&rarr;</span>
+                                Ajukan Permohonan Surat Baru
                             </a>
                         </div>
                     </div>

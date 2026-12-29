@@ -170,26 +170,16 @@
                         @if ($profilImage)
                             <img src="{{ $profilImage }}" alt="Pemerintah Desa Sukomulyo" class="img-fluid w-100" style="aspect-ratio: 4/3; object-fit: cover;">
                         @else
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" class="w-100 d-block" role="img" aria-label="Ilustrasi Balai Pemerintah Desa Sukomulyo">
-                                <rect width="600" height="400" fill="#EAF4FC"/>
-                                <path d="M0 310 Q160 275 320 305 T600 290 L600 400 L0 400 Z" fill="#D5E6F5"/>
-                                {{-- Gedung Kantor Desa --}}
-                                <polygon points="300,115 160,195 440,195" fill="#193B65"/>
-                                <rect x="185" y="195" width="230" height="125" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-                                <rect x="175" y="320" width="250" height="10" fill="#193B65"/>
-                                <rect x="210" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="255" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="333" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="378" y="215" width="12" height="105" fill="#DCE9F5"/>
-                                <rect x="282" y="245" width="36" height="75" fill="#193B65"/>
-                                {{-- Tiang Bendera --}}
-                                <line x1="130" y1="130" x2="130" y2="330" stroke="#193B65" stroke-width="3"/>
-                                <rect x="131" y="130" width="32" height="10" fill="#D93829"/>
-                                <rect x="131" y="140" width="32" height="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-                            </svg>
+                            <div class="desa-profile-fallback">
+                                <p class="small fw-semibold text-navy mb-2">Kantor Pemerintah Desa Sukomulyo</p>
+                                <p class="h5 fw-bold mb-2" style="color: var(--pub-primary-deep);">Kecamatan Sepaku, Kabupaten Penajam Paser Utara</p>
+                                <p class="small text-muted-gov mb-0">
+                                    Provinsi Kalimantan Timur. Foto dokumentasi kantor desa akan ditampilkan setelah diunggah.
+                                </p>
+                            </div>
                         @endif
 
-                        <div class="desa-profile-badge-bar d-flex justify-content-between align-items-center">
+                        <div class="desa-profile-badge-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <span class="small fw-semibold text-navy">Pemerintah Desa Sukomulyo</span>
                             <span class="small">Kec. Sepaku, Kab. Penajam Paser Utara</span>
                         </div>
@@ -198,7 +188,6 @@
 
                 {{-- Kolom Kanan: Deskripsi & Cakupan Profil --}}
                 <div class="col-lg-7 order-lg-1 desa-reveal">
-                    <span class="editorial-eyebrow">Profil Wilayah</span>
                     <h2 id="profil-title" class="editorial-title mb-3">
                         Mengenal Pemerintahan dan Wilayah Desa Sukomulyo
                     </h2>
@@ -284,7 +273,6 @@
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-7">
-                    <span class="editorial-eyebrow">Pelayanan Resmi</span>
                     <h2 id="penutup-title" class="home-closing-title mb-3">
                         Butuh Surat Pengantar atau Ingin Menyampaikan Aspirasi?
                     </h2>

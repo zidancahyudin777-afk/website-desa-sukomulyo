@@ -17,7 +17,7 @@
                 <li><a href="#berita-utama" class="desa-subnav-link is-active">Sorotan Utama</a></li>
                 <li><a href="#daftar-berita" class="desa-subnav-link">Daftar Berita</a></li>
                 <li><a href="#pengumuman-resmi" class="desa-subnav-link">Pengumuman Resmi</a></li>
-                <li><a href="{{ route('galeri.index') }}" class="desa-subnav-link">Galeri Kegiatan &rarr;</a></li>
+                <li><a href="{{ route('galeri.index') }}" class="desa-subnav-link">Galeri Kegiatan</a></li>
             </ul>
         </div>
     </nav>
@@ -54,8 +54,7 @@
                                 </a>
                             </h3>
                             <a href="{{ route('berita.show', ['slug' => $beritaUtama['slug']]) }}" class="home-text-link">
-                                <span>Baca selengkapnya</span>
-                                <span aria-hidden="true">&rarr;</span>
+                                Baca selengkapnya
                             </a>
                         </article>
                     </div>
@@ -129,8 +128,7 @@
                             </h3>
                             <p class="berita-list-excerpt">{{ $berita['ringkasan'] }}</p>
                             <a href="{{ route('berita.show', ['slug' => $berita['slug']]) }}" class="home-text-link">
-                                <span>Baca selengkapnya</span>
-                                <span aria-hidden="true">&rarr;</span>
+                                Baca selengkapnya
                             </a>
                         </div>
                     </article>
@@ -148,9 +146,9 @@
                         <ul class="desa-pagination">
                             <li>
                                 @if ($paginator->onFirstPage())
-                                    <span class="desa-page-link is-disabled" aria-disabled="true">&larr; Sebelumnya</span>
+                                    <span class="desa-page-link is-disabled" aria-disabled="true">Sebelumnya</span>
                                 @else
-                                    <a href="{{ $paginator->previousPageUrl() }}#daftar-berita" class="desa-page-link" rel="prev">&larr; Sebelumnya</a>
+                                    <a href="{{ $paginator->previousPageUrl() }}#daftar-berita" class="desa-page-link" rel="prev">Sebelumnya</a>
                                 @endif
                             </li>
                             @foreach (range(1, $paginator->lastPage()) as $nomor)
@@ -160,9 +158,9 @@
                             @endforeach
                             <li>
                                 @if ($paginator->hasMorePages())
-                                    <a href="{{ $paginator->nextPageUrl() }}#daftar-berita" class="desa-page-link" rel="next">Berikutnya &rarr;</a>
+                                    <a href="{{ $paginator->nextPageUrl() }}#daftar-berita" class="desa-page-link" rel="next">Berikutnya</a>
                                 @else
-                                    <span class="desa-page-link is-disabled" aria-disabled="true">Berikutnya &rarr;</span>
+                                    <span class="desa-page-link is-disabled" aria-disabled="true">Berikutnya</span>
                                 @endif
                             </li>
                         </ul>
@@ -195,8 +193,7 @@
                         </h3>
                         <p class="text-muted-gov mb-1" style="max-width: 65ch;">{{ $edaran['ringkasan'] }}</p>
                         <a href="{{ route('berita.show', ['slug' => $edaran['slug']]) }}" class="home-text-link">
-                            <span>Detail Edaran</span>
-                            <span aria-hidden="true">&rarr;</span>
+                            Detail Edaran
                         </a>
                     </article>
                 @endforeach
@@ -217,7 +214,7 @@
                     </p>
                 </div>
                 <a href="{{ route('galeri.index') }}" class="btn btn-gov-primary">
-                    Buka Galeri Kegiatan &rarr;
+                    Buka Galeri Kegiatan
                 </a>
             </div>
         </div>

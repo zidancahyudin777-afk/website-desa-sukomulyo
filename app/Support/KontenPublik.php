@@ -43,18 +43,16 @@ class KontenPublik
         return isset($files[$index]) ? asset('images/berita/' . basename($files[$index])) : null;
     }
 
-    public static function placeholder(string $kicker = '', string $title = '', string $subtitle = '', string $bg = '#F5F9FD'): string
+    public static function placeholder(string $kicker = '', string $title = '', string $subtitle = '', string $bg = '#F2EDE2'): string
     {
+        $label = trim($kicker) !== '' ? mb_substr(trim($kicker), 0, 28) : 'Berita';
+        $safeLabel = htmlspecialchars($label, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+
         $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>"
-            . "<rect width='800' height='500' fill='#F5F9FD'/>"
-            . "<path d='M0 390 Q220 350 440 385 T800 365' fill='none' stroke='#E2E8F0' stroke-width='1.5'/>"
-            . "<path d='M0 420 Q240 385 480 415 T800 395' fill='none' stroke='#193B65' stroke-width='1' opacity='0.08'/>"
-            . "<circle cx='660' cy='110' r='56' fill='none' stroke='#193B65' stroke-width='1' opacity='0.08'/>"
-            . "<g transform='translate(376,226)' fill='none' stroke='#193B65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.28'>"
-            . "<rect x='4' y='8' width='40' height='32' rx='4'/>"
-            . "<circle cx='16' cy='20' r='3'/>"
-            . "<path d='M44 32 L33 21 L18 36'/>"
-            . "</g>"
+            . "<rect width='800' height='500' fill='#F2EDE2'/>"
+            . "<rect x='0' y='0' width='800' height='10' fill='#1F4E3D'/>"
+            . "<rect x='36' y='44' width='728' height='412' fill='none' stroke='#D9D2C5' stroke-width='2'/>"
+            . "<text x='400' y='258' text-anchor='middle' font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-size='28' font-weight='600' fill='#1F4E3D'>{$safeLabel}</text>"
             . "</svg>";
 
         return 'data:image/svg+xml;utf8,' . rawurlencode($svg);

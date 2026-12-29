@@ -19,7 +19,7 @@
     <nav class="desa-subnav" aria-label="Navigasi halaman detail berita">
         <div class="container">
             <ul class="desa-subnav-list">
-                <li><a href="{{ route('berita.index') }}" class="desa-subnav-link">&larr; Kembali ke Daftar Berita</a></li>
+                <li><a href="{{ route('berita.index') }}" class="desa-subnav-link">Kembali ke Daftar Berita</a></li>
                 <li><a href="#isi-berita" class="desa-subnav-link is-active">Isi Berita</a></li>
                 <li><a href="#berita-terkait" class="desa-subnav-link">Berita Terkait</a></li>
             </ul>
@@ -60,7 +60,7 @@
 
                         <div class="pt-4 mt-4 hairline-top">
                             <a href="{{ route('berita.index') }}" class="btn btn-gov-primary">
-                                &larr; Kembali ke Daftar Berita
+                                Kembali ke Daftar Berita
                             </a>
                         </div>
                     </article>
@@ -69,7 +69,6 @@
                 {{-- Sidebar Ringkas --}}
                 <aside class="col-lg-4 reveal">
                     <div class="mb-4 pb-4 hairline-bottom">
-                        <span class="home-eyebrow">Telusuri Kategori</span>
                         <h3 class="h5 font-editorial text-navy mb-3">Kategori Berita Desa</h3>
                         <div class="konten-filter-bar">
                             @foreach ($kategoriList as $kat)
@@ -89,7 +88,7 @@
                             Lihat dokumentasi foto kegiatan pemerintahan, pembangunan, dan kemasyarakatan Desa Sukomulyo.
                         </p>
                         <a href="{{ route('galeri.index') }}" class="btn btn-gov-outline w-100">
-                            Buka Galeri Kegiatan &rarr;
+                            Buka Galeri Kegiatan
                         </a>
                     </div>
                 </aside>
@@ -125,8 +124,7 @@
                                     </a>
                                 </h3>
                                 <a href="{{ route('berita.show', ['slug' => $item['slug']]) }}" class="home-text-link">
-                                    <span>Baca selengkapnya</span>
-                                    <span aria-hidden="true">&rarr;</span>
+                                    Baca selengkapnya
                                 </a>
                             </div>
                         </article>

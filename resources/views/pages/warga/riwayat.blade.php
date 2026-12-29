@@ -21,7 +21,7 @@
 
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-4 mb-4 hairline-bottom">
                 <div>
-                    <span class="home-eyebrow">Akun Aktif</span>
+                    <span class="small text-muted-gov d-block">Akun Aktif</span>
                     <div class="fw-semibold text-navy">{{ $warga->name }} <span class="text-muted-gov fw-normal">({{ $warga->email }})</span></div>
                 </div>
                 <div class="d-flex flex-wrap gap-2">

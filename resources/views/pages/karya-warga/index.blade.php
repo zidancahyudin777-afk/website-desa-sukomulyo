@@ -57,8 +57,7 @@
                                         <div class="mt-auto d-flex flex-wrap align-items-center justify-content-between gap-2 w-100">
                                             <span class="home-meta-plain">{{ $item['kreator'] }}</span>
                                             <button type="button" class="btn btn-link p-0 home-text-link border-0" data-lightbox="{{ $item['gambar'] }}" data-caption="{{ $item['judul'] }}">
-                                                <span>Lihat</span>
-                                                <span aria-hidden="true">&rarr;</span>
+                                                Lihat
                                             </button>
                                         </div>
                                     </div>

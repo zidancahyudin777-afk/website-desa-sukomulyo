@@ -14,7 +14,7 @@
         <div class="container">
             <div class="tracking-wrap">
                 <div class="mb-3">
-                    <a href="{{ route('warga.riwayat') }}" class="btn btn-gov-outline btn-sm">&larr; Kembali ke Riwayat</a>
+                    <a href="{{ route('warga.riwayat') }}" class="btn btn-gov-outline btn-sm">Kembali ke Riwayat</a>
                 </div>
 
                 @php
