@@ -16,6 +16,9 @@
             <div class="konten-filter-bar">
                 <a href="{{ route('elapor.index') }}" class="konten-filter-chip">&larr; Buat Laporan Baru</a>
                 <a href="#pencarian-tiket" class="konten-filter-chip is-active">Lacak Tiket</a>
+                @if (auth('warga')->check())
+                    <a href="{{ route('warga.riwayat') }}" class="konten-filter-chip">Riwayat Saya &rarr;</a>
+                @endif
             </div>
         </div>
     </nav>

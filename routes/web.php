@@ -17,6 +17,8 @@ use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\GaleriController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\PotensiController;
+use App\Http\Controllers\Warga\AuthController as WargaAuthController;
+use App\Http\Controllers\Warga\RiwayatController as WargaRiwayatController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -79,6 +81,31 @@ Route::redirect('/karya', '/potensi/karya-warga', 301);
 
 Route::view('/kebijakan-privasi', 'pages.privasi.index')->name('privasi.index');
 
+/* Portal Akun Warga (Guard Terpisah `warga`, Tidak Mengganggu Auth Admin) */
+Route::prefix('warga')->name('warga.')->group(function () {
+    Route::middleware('guest:warga')->group(function () {
+        Route::get('/register', [WargaAuthController::class, 'showRegister'])->name('register');
+        Route::post('/register', [WargaAuthController::class, 'register'])
+            ->middleware('throttle:5,1')
+            ->name('register.store');
+        Route::get('/login', [WargaAuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [WargaAuthController::class, 'login'])
+            ->middleware('throttle:5,1')
+            ->name('login.attempt');
+    });
+
+    Route::middleware('auth:warga')->group(function () {
+        Route::post('/logout', [WargaAuthController::class, 'logout'])->name('logout');
+        Route::get('/riwayat', [WargaRiwayatController::class, 'index'])->name('riwayat');
+        Route::get('/riwayat/surat/{id}', [WargaRiwayatController::class, 'detailSurat'])
+            ->whereNumber('id')
+            ->name('riwayat.surat');
+        Route::get('/riwayat/laporan/{id}', [WargaRiwayatController::class, 'detailLaporan'])
+            ->whereNumber('id')
+            ->name('riwayat.laporan');
+    });
+});
+
 /* Fallback serve file storage (untuk shared hosting tanpa symlink storage:link) */
 Route::get('/storage/{path}', function (string $path) {
     $normalized = str_replace('\\', '/', $path);
@@ -118,7 +145,7 @@ Route::post('/admin/login', [AdminController::class, 'login'])
     ->middleware('throttle:admin-login')
     ->name('admin.login.attempt');
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth:web', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
     Route::get('/surat', [AdminSuratController::class, 'index'])->name('surat.index');

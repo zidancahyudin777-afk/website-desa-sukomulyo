@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PermohonanSurat extends Model
 {
     protected $table = 'permohonan_surat';
 
     protected $fillable = [
+        'warga_id',
         'kode_referensi',
         'jenis_surat',
         'nama_lengkap',
@@ -40,12 +42,18 @@ class PermohonanSurat extends Model
     protected function casts(): array
     {
         return [
+            'warga_id' => 'integer',
             'nik_encrypted' => 'encrypted',
             'no_hp_encrypted' => 'encrypted',
             'data_tambahan' => 'array',
             'cetak_data' => 'array',
             'persetujuan_pada' => 'datetime',
         ];
+    }
+
+    public function warga(): BelongsTo
+    {
+        return $this->belongsTo(WargaUser::class, 'warga_id');
     }
 
     public function maskedNik(): string

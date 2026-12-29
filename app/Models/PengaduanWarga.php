@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PengaduanWarga extends Model
 {
     protected $table = 'pengaduan_warga';
 
     protected $fillable = [
+        'warga_id',
         'nomor_tiket',
         'kategori_laporan',
         'judul_laporan',
@@ -32,8 +34,14 @@ class PengaduanWarga extends Model
     protected function casts(): array
     {
         return [
+            'warga_id' => 'integer',
             'kontak_encrypted' => 'encrypted',
             'persetujuan_pada' => 'datetime',
         ];
+    }
+
+    public function warga(): BelongsTo
+    {
+        return $this->belongsTo(WargaUser::class, 'warga_id');
     }
 }

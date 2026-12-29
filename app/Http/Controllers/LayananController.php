@@ -208,6 +208,7 @@ class LayananController extends Controller
         $kode = $this->kodeAcak('SRT');
 
         $permohonan = PermohonanSurat::create([
+            'warga_id' => auth('warga')->check() ? auth('warga')->id() : null,
             'kode_referensi' => $kode,
             'jenis_surat' => $validated['jenis_surat'],
             'nama_lengkap' => $this->bersihkanTeks($validated['nama_lengkap']),
@@ -314,13 +315,14 @@ class LayananController extends Controller
         $tiket = $this->kodeAcak('LPR');
 
         $laporan = PengaduanWarga::create([
+            'warga_id' => auth('warga')->check() ? auth('warga')->id() : null,
             'nomor_tiket' => $tiket,
             'kategori_laporan' => $validated['kategori_laporan'],
             'judul_laporan' => $this->bersihkanTeks($validated['judul_laporan']),
             'lokasi' => $this->bersihkanTeks($validated['lokasi']),
             'isi_laporan' => $this->bersihkanTeks($validated['isi_laporan']),
             'lampiran_path' => $lampiranPath,
-            'nama_pelapor' => $this->bersihkanTeks($validated['nama_pelapor']) ?: 'Warga (Anonim)',
+            'nama_pelapor' => $this->bersihkanTeks($validated['nama_pelapor'] ?? null) ?: 'Warga (Anonim)',
             'kontak_encrypted' => $this->bersihkanTeks($validated['kontak_pelapor']),
             'status' => 'diterima',
             'ip_hash' => $this->hashNilai((string) $request->ip()),

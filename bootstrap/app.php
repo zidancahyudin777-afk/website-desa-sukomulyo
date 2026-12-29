@@ -22,7 +22,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => AdminMiddleware::class,
         ]);
 
-        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        $middleware->redirectGuestsTo(fn (Request $request) => ($request->is('warga') || $request->is('warga/*'))
+            ? route('warga.login')
+            : route('admin.login'));
+
+        $middleware->redirectUsersTo(fn (Request $request) => ($request->is('warga') || $request->is('warga/*'))
+            ? route('warga.riwayat')
+            : route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

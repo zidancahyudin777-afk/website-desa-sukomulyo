@@ -16,6 +16,9 @@
             <div class="konten-filter-bar">
                 <a href="{{ route('esurat.index') }}" class="konten-filter-chip">&larr; Ajukan Surat Baru</a>
                 <a href="#pencarian-surat" class="konten-filter-chip is-active">Cek Status Permohonan</a>
+                @if (auth('warga')->check())
+                    <a href="{{ route('warga.riwayat') }}" class="konten-filter-chip">Riwayat Saya &rarr;</a>
+                @endif
             </div>
         </div>
     </nav>

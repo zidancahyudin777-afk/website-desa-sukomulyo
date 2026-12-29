@@ -104,9 +104,17 @@
                 <p class="mb-0 small">
                     &copy; {{ date('Y') }} Pemerintah Desa Sukomulyo. Seluruh hak cipta dilindungi.
                 </p>
-                <p class="mb-0 small">
-                    Kecamatan Sepaku &bull; Kabupaten Penajam Paser Utara &bull; Kalimantan Timur
-                </p>
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 small">
+                    <span>Kecamatan Sepaku &bull; Kabupaten Penajam Paser Utara &bull; Kalimantan Timur</span>
+                    <span aria-hidden="true">|</span>
+                    @if (auth('warga')->check())
+                        <a href="{{ route('warga.riwayat') }}" class="text-white-50 text-decoration-none">Riwayat Warga</a>
+                    @else
+                        <a href="{{ route('warga.login') }}" class="text-white-50 text-decoration-none">Masuk / Daftar Warga</a>
+                    @endif
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="{{ route('admin.login') }}" class="text-white-50 text-decoration-none">Login Admin</a>
+                </div>
             </div>
         </div>
     </div>

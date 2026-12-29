@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Models\WargaUser;
 
 return [
 
@@ -42,6 +43,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'warga' => [
+            'driver' => 'session',
+            'provider' => 'warga',
+        ],
     ],
 
     /*
@@ -65,6 +71,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'warga' => [
+            'driver' => 'eloquent',
+            'model' => WargaUser::class,
         ],
 
         // 'users' => [
