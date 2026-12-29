@@ -99,18 +99,19 @@
 
     {{-- Bar Hak Cipta --}}
     <div class="footer-bottom">
-        <div class="container">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 py-3 text-center text-md-start">
+        <div class="container py-3">
+            <p class="footer-bottom-region mb-2 small">
+                Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Provinsi Kalimantan Timur
+            </p>
+            <div class="footer-bottom-row">
                 <p class="mb-0 small">
                     &copy; {{ date('Y') }} Pemerintah Desa Sukomulyo. Seluruh hak cipta dilindungi.
                 </p>
-                <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 small">
-                    <span>Kecamatan Sepaku &bull; Kabupaten Penajam Paser Utara &bull; Kalimantan Timur</span>
-                    <span aria-hidden="true">|</span>
+                <div class="footer-bottom-links small">
                     @if (auth('warga')->check())
-                        <a href="{{ route('warga.riwayat') }}" class="text-white-50 text-decoration-none">Riwayat Warga</a>
+                        <a href="{{ route('warga.riwayat') }}">Riwayat Warga</a>
                     @else
-                        <a href="{{ route('warga.login') }}" class="text-white-50 text-decoration-none">Masuk / Daftar Warga</a>
+                        <a href="{{ route('warga.login') }}">Masuk / Daftar Warga</a>
                     @endif
                 </div>
             </div>

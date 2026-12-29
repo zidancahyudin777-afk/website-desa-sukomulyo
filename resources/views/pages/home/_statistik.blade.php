@@ -1,4 +1,4 @@
-{{-- STATISTIK DESA — band full-bleed navy, counter animate --}}
+{{-- STATISTIK DESA — hanya dirender bila ada minimal satu data numerik resmi --}}
 {{-- TODO: Isi nilai statistik kependudukan & wilayah dengan data resmi SIAK desa --}}
 @php
     $iconStat = [
@@ -7,37 +7,35 @@
         'map' => 'M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6',
         'building' => 'M14.763.075A.5.5 0 0 1 15 .5v15a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V14h-1v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V10a.5.5 0 0 1 .342-.474L6 7.64V4.5a.5.5 0 0 1 .276-.447l8-4a.5.5 0 0 1 .487.022',
     ];
-    $semuaKosong = collect($statistikDesa)->every(fn ($s) => $s['nilai'] === null);
+    $statistikTerisi = collect($statistikDesa)
+        ->filter(fn ($s) => is_numeric($s['nilai'] ?? null))
+        ->values();
 @endphp
 
+@if ($statistikTerisi->isNotEmpty())
 <section id="statistik-desa" class="home-stats" aria-labelledby="statistik-title">
     <div class="container">
         <x-section-header
-            eyebrow="Data Desa"
             title="Desa Sukomulyo dalam Angka"
             id="statistik-title"
             :light="true" />
 
         <div class="row g-4">
-            @foreach ($statistikDesa as $i => $stat)
-                @php $angka = is_numeric($stat['nilai'] ?? null) ? (int) $stat['nilai'] : null; @endphp
+            @foreach ($statistikTerisi as $i => $stat)
+                @php $angka = (int) $stat['nilai']; @endphp
                 <div class="col-6 col-lg-3 reveal" style="transition-delay: {{ $i * 50 }}ms">
                     <div class="home-stat">
                         <svg class="home-stat-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                             <path d="{{ $iconStat[$stat['icon']] ?? $iconStat['building'] }}"/>
                         </svg>
-                        <div class="home-stat-value"
-                             @if ($angka !== null) data-counter="{{ $angka }}" @endif>
-                            {{ $angka !== null ? number_format($angka, 0, ',', '.') : '—' }}
+                        <div class="home-stat-value" data-counter="{{ $angka }}">
+                            {{ number_format($angka, 0, ',', '.') }}
                         </div>
                         <div class="home-stat-label">{{ $stat['label'] }}</div>
                     </div>
                 </div>
             @endforeach
         </div>
-
-        @if ($semuaKosong)
-            <p class="home-stats-note">Data kependudukan menunggu verifikasi perangkat desa.</p>
-        @endif
     </div>
 </section>
+@endif

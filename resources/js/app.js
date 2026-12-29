@@ -13,6 +13,7 @@ const DesaApp = {
         this.initBackToTop();
         this.initTooltips();
         this.initMobileNavAutoClose();
+        this.initSubnavTabs();
         this.initFilterGroups();
         this.initLightbox();
         this.initDetailModal();
@@ -196,18 +197,90 @@ const DesaApp = {
     },
 
     /**
-     * Menutup menu collapse navbar di mobile setelah tautan non-dropdown diklik.
+     * Menutup menu collapse navbar di mobile setelah tautan diklik,
+     * menambahkan scroll lock saat menu terbuka, serta dukungan tombol Escape.
      */
     initMobileNavAutoClose() {
         const navCollapse = document.querySelector('.js-navbar-collapse');
+        const toggler = document.querySelector('.js-nav-toggler');
         const bootstrap = window.bootstrap;
         if (!navCollapse || !bootstrap || !bootstrap.Collapse) return;
 
-        navCollapse.querySelectorAll('a.nav-link:not(.dropdown-toggle)').forEach((link) => {
-            link.addEventListener('click', () => {
-                if (navCollapse.classList.contains('show')) {
-                    bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+        const closeNav = (returnFocus = false) => {
+            if (navCollapse.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+                if (returnFocus && toggler) {
+                    toggler.focus();
                 }
+            }
+        };
+
+        navCollapse.addEventListener('show.bs.collapse', () => {
+            if (window.innerWidth < 960) {
+                document.body.classList.add('nav-drawer-open');
+            }
+        });
+
+        navCollapse.addEventListener('hidden.bs.collapse', () => {
+            document.body.classList.remove('nav-drawer-open');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 960) {
+                document.body.classList.remove('nav-drawer-open');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navCollapse.classList.contains('show')) {
+                e.preventDefault();
+                closeNav(true);
+            }
+        });
+
+        navCollapse.querySelectorAll('a.nav-link:not(.dropdown-toggle), .gov-mobile-service-actions a, .dropdown-item').forEach((link) => {
+            link.addEventListener('click', () => closeNav(false));
+        });
+    },
+
+    /**
+     * Sub-navigasi tab (Profil, E-Surat, Berita): memastikan tab aktif terlihat saat load
+     * dan menandai indikator fade tepi saat dapat digulir horizontal.
+     */
+    initSubnavTabs() {
+        const subnavs = document.querySelectorAll('.desa-subnav');
+        if (!subnavs.length) return;
+
+        subnavs.forEach((nav) => {
+            const scroller = nav.querySelector('.desa-subnav-list, .konten-filter-bar');
+            if (!scroller) return;
+
+            const updateFade = () => {
+                const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+                if (maxScroll <= 4) {
+                    nav.classList.remove('can-scroll-left', 'can-scroll-right');
+                    return;
+                }
+                nav.classList.toggle('can-scroll-left', scroller.scrollLeft > 4);
+                nav.classList.toggle('can-scroll-right', scroller.scrollLeft < maxScroll - 4);
+            };
+
+            const activeLink = scroller.querySelector('.is-active');
+            if (activeLink && scroller.scrollWidth > scroller.clientWidth) {
+                activeLink.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+            }
+
+            updateFade();
+            scroller.addEventListener('scroll', updateFade, { passive: true });
+            window.addEventListener('resize', updateFade, { passive: true });
+
+            scroller.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', () => {
+                    scroller.querySelectorAll('.desa-subnav-link, .konten-filter-chip').forEach((el) => {
+                        el.classList.remove('is-active');
+                    });
+                    anchor.classList.add('is-active');
+                });
             });
         });
     },

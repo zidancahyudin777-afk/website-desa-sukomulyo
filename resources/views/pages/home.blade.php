@@ -79,7 +79,7 @@
          1. HERO BERANDA PEMERINTAH DESA SUKOMULYO (CMS + FALLBACK SOLID)
          ================================================================ --}}
     <section
-        class="home-hero-portal js-hero-slider {{ $hasPhotoHero ? 'has-bg-photo' : '' }}"
+        class="home-hero-portal js-hero-slider {{ $hasPhotoHero ? 'has-bg-photo' : 'home-hero-portal--compact' }}"
         aria-labelledby="hero-title">
 
         @if ($heroSlides->isNotEmpty())
@@ -159,35 +159,24 @@
     @include('pages.home._statistik')
 
     {{-- ================================================================
-         2. PROFIL DESA (Layout 2 Kolom)
+         2. PROFIL DESA (2 Kolom bila foto tersedia, blok teks kompak bila kosong)
          ================================================================ --}}
-    <section id="profil-desa" class="home-section home-section--soft" aria-labelledby="profil-title">
+    <section id="profil-desa" class="home-section home-section--white" aria-labelledby="profil-title">
         <div class="container">
             <div class="row g-4 g-lg-5 align-items-center">
-                {{-- Kolom Kiri: Visual Representatif Desa Sukomulyo --}}
-                <div class="col-lg-5 order-lg-2 desa-reveal">
-                    <div class="desa-profile-visual">
-                        @if ($profilImage)
-                            <img src="{{ $profilImage }}" alt="Pemerintah Desa Sukomulyo" class="img-fluid w-100" style="aspect-ratio: 4/3; object-fit: cover;">
-                        @else
-                            <div class="desa-profile-fallback">
-                                <p class="small fw-semibold text-navy mb-2">Kantor Pemerintah Desa Sukomulyo</p>
-                                <p class="h5 fw-bold mb-2" style="color: var(--pub-primary-deep);">Kecamatan Sepaku, Kabupaten Penajam Paser Utara</p>
-                                <p class="small text-muted-gov mb-0">
-                                    Provinsi Kalimantan Timur. Foto dokumentasi kantor desa akan ditampilkan setelah diunggah.
-                                </p>
+                @if ($profilImage)
+                    <div class="col-lg-5 order-lg-2 desa-reveal">
+                        <div class="desa-profile-visual">
+                            <img src="{{ $profilImage }}" alt="Pemerintah Desa Sukomulyo" width="800" height="600" class="img-fluid w-100" style="aspect-ratio: 4/3; object-fit: cover;">
+                            <div class="desa-profile-badge-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <span class="small fw-semibold text-navy">Pemerintah Desa Sukomulyo</span>
+                                <span class="small">Kec. Sepaku, Kab. Penajam Paser Utara</span>
                             </div>
-                        @endif
-
-                        <div class="desa-profile-badge-bar d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <span class="small fw-semibold text-navy">Pemerintah Desa Sukomulyo</span>
-                            <span class="small">Kec. Sepaku, Kab. Penajam Paser Utara</span>
                         </div>
                     </div>
-                </div>
+                @endif
 
-                {{-- Kolom Kanan: Deskripsi & Cakupan Profil --}}
-                <div class="col-lg-7 order-lg-1 desa-reveal">
+                <div class="{{ $profilImage ? 'col-lg-7 order-lg-1' : 'col-lg-10' }} desa-reveal">
                     <h2 id="profil-title" class="editorial-title mb-3">
                         Mengenal Pemerintahan dan Wilayah Desa Sukomulyo
                     </h2>

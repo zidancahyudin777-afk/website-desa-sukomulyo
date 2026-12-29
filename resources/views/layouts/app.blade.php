@@ -23,7 +23,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 
-    {{-- Aset Vite (tipografi menggunakan system humanist sans-serif pada public-foundation.css) --}}
+    {{-- Preload font self-hosted Plus Jakarta Sans (khusus judul/nama desa) --}}
+    <link rel="preload" href="{{ asset('fonts/plus-jakarta-sans-latin-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+
+    {{-- Aset Vite (CSS publik ter-scope di body.site-public) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')

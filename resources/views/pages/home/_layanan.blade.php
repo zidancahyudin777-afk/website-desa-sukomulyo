@@ -1,4 +1,4 @@
-{{-- LAYANAN CEPAT — gaya papan pengumuman / daftar layanan instansi desa --}}
+{{-- LAYANAN CEPAT — gaya papan pengumuman / daftar layanan instansi desa + syarat surat dari config/surat.php --}}
 @php
     $layananCepat = [
         [
@@ -26,6 +26,8 @@
             'cta' => 'Lihat Pengumuman',
         ],
     ];
+
+    $daftarJenisSurat = collect(config('surat.jenis', []));
 @endphp
 
 <section id="layanan-publik" class="home-section home-section--soft" aria-labelledby="layanan-title">
@@ -46,5 +48,30 @@
                 </div>
             @endforeach
         </div>
+
+        @if ($daftarJenisSurat->isNotEmpty())
+            <div class="home-syarat-panel mt-4 reveal">
+                <div class="home-syarat-panel-head">
+                    <h3 class="home-syarat-panel-title">Jenis Surat &amp; Syarat Berkas Utama</h3>
+                    <a href="{{ $link('esurat.index', '#layanan-publik') }}#daftar-persyaratan" class="home-text-link">Lihat rincian persyaratan</a>
+                </div>
+                <div class="home-syarat-list">
+                    @foreach ($daftarJenisSurat as $itemSurat)
+                        @php
+                            $syaratRingkas = collect($itemSurat['syarat_berkas'] ?? [])
+                                ->pluck('label')
+                                ->filter()
+                                ->implode(', ');
+                        @endphp
+                        <div class="home-syarat-row">
+                            <span class="home-syarat-name">{{ $itemSurat['nama'] }}</span>
+                            @if ($syaratRingkas !== '')
+                                <span class="home-syarat-docs">Syarat: {{ $syaratRingkas }}</span>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 </section>

@@ -154,10 +154,10 @@
     />
 
     {{-- Sub-navigasi Bagian Halaman --}}
-    <nav class="desa-subnav" aria-label="Navigasi bagian profil desa">
+    <nav class="desa-subnav js-subnav-tabs" aria-label="Navigasi bagian profil desa">
         <div class="container">
             <ul class="desa-subnav-list">
-                <li><a href="#sejarah" class="desa-subnav-link">Sejarah Desa</a></li>
+                <li><a href="#sejarah" class="desa-subnav-link is-active">Sejarah Desa</a></li>
                 <li><a href="#visi-misi" class="desa-subnav-link">Visi &amp; Misi</a></li>
                 <li><a href="#struktur-pemerintahan" class="desa-subnav-link">Struktur Pemerintahan</a></li>
                 <li><a href="#data-wilayah" class="desa-subnav-link">Demografi &amp; Geografis</a></li>

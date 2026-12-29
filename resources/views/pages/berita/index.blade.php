@@ -37,13 +37,16 @@
                     $pendamping = collect($paginator->items())
                         ->reject(fn ($b) => $b['slug'] === $beritaUtama['slug'])
                         ->take(2);
+                    $utamaHasFoto = ! str_starts_with((string) $beritaUtama['gambar'], 'data:image/svg+xml');
                 @endphp
                 <div class="row g-4 g-lg-5">
                     <div class="col-lg-7 reveal">
-                        <article class="home-feature">
-                            <a href="{{ route('berita.show', ['slug' => $beritaUtama['slug']]) }}" class="home-feature-media" tabindex="-1" aria-hidden="true">
-                                <img src="{{ $beritaUtama['gambar'] }}" alt="" loading="eager">
-                            </a>
+                        <article class="home-feature {{ $utamaHasFoto ? '' : 'is-text-only' }}">
+                            @if ($utamaHasFoto)
+                                <a href="{{ route('berita.show', ['slug' => $beritaUtama['slug']]) }}" class="home-feature-media" tabindex="-1" aria-hidden="true">
+                                    <img src="{{ $beritaUtama['gambar'] }}" alt="" loading="eager">
+                                </a>
+                            @endif
                             <div class="home-meta">
                                 <span class="home-badge">{{ $beritaUtama['kategori'] }}</span>
                                 <span>{{ $beritaUtama['tanggal'] }}</span>
@@ -53,6 +56,9 @@
                                     {{ $beritaUtama['judul'] }}
                                 </a>
                             </h3>
+                            @if (! $utamaHasFoto && ! empty($beritaUtama['ringkasan']))
+                                <p class="home-feature-excerpt">{{ $beritaUtama['ringkasan'] }}</p>
+                            @endif
                             <a href="{{ route('berita.show', ['slug' => $beritaUtama['slug']]) }}" class="home-text-link">
                                 Baca selengkapnya
                             </a>
@@ -62,12 +68,20 @@
                     <div class="col-lg-5">
                         <ul class="home-news-list list-unstyled mb-0">
                             @foreach ($pendamping as $i => $item)
+                                @php
+                                    $itemHasFoto = ! str_starts_with((string) $item['gambar'], 'data:image/svg+xml');
+                                @endphp
                                 <li class="reveal" style="transition-delay: {{ ($i + 1) * 50 }}ms">
-                                    <article class="home-news-item">
-                                        <div class="home-news-thumb">
-                                            <img src="{{ $item['gambar'] }}" alt="" loading="lazy">
-                                        </div>
+                                    <article class="home-news-item {{ $itemHasFoto ? '' : 'is-text-only' }}">
+                                        @if ($itemHasFoto)
+                                            <div class="home-news-thumb">
+                                                <img src="{{ $item['gambar'] }}" alt="" loading="lazy">
+                                            </div>
+                                        @endif
                                         <div class="home-news-body">
+                                            @if (! $itemHasFoto)
+                                                <span class="home-news-kicker">{{ $item['kategori'] }}</span>
+                                            @endif
                                             <h3 class="home-news-title">
                                                 <a href="{{ route('berita.show', ['slug' => $item['slug']]) }}" class="stretched-link">
                                                     {{ $item['judul'] }}
@@ -112,10 +126,15 @@
 
             <div class="berita-list">
                 @forelse ($paginator->items() as $i => $berita)
-                    <article class="berita-list-item reveal" style="transition-delay: {{ min($i, 5) * 50 }}ms">
-                        <a href="{{ route('berita.show', ['slug' => $berita['slug']]) }}" class="berita-list-thumb" tabindex="-1" aria-hidden="true">
-                            <img src="{{ $berita['gambar'] }}" alt="" loading="lazy">
-                        </a>
+                    @php
+                        $beritaHasFoto = ! str_starts_with((string) $berita['gambar'], 'data:image/svg+xml');
+                    @endphp
+                    <article class="berita-list-item {{ $beritaHasFoto ? '' : 'is-text-only' }} reveal" style="transition-delay: {{ min($i, 5) * 50 }}ms">
+                        @if ($beritaHasFoto)
+                            <a href="{{ route('berita.show', ['slug' => $berita['slug']]) }}" class="berita-list-thumb" tabindex="-1" aria-hidden="true">
+                                <img src="{{ $berita['gambar'] }}" alt="" loading="lazy">
+                            </a>
+                        @endif
                         <div>
                             <div class="d-flex flex-wrap align-items-center gap-2">
                                 <span class="home-badge">{{ $berita['kategori'] }}</span>

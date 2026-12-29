@@ -1,8 +1,28 @@
 /* ==========================================================================
-   TAHAP 4D-1: FONDASI TAMPILAN PUBLIK DESA SUKOMULYO
+   TAHAP 4D-1 / 4D-2 / 4D-3: FONDASI & POLESAN TAMPILAN PUBLIK DESA SUKOMULYO
    Scope ketat: HANYA body.site-public (tidak mempengaruhi body.admin-body).
    Palet lokal (lambang): Hijau Tua (#1F4E3D), Krem (#FAF7F0), Kunyit (#C9961A).
+   Font judul: Plus Jakarta Sans self-hosted (600/700, latin woff2).
+   Font isi: system sans humanis.
    ========================================================================== */
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("/fonts/plus-jakarta-sans-latin-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("/fonts/plus-jakarta-sans-latin-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 body.site-public {
     /* Design Tokens Publik Terpusat */
@@ -15,13 +35,24 @@ body.site-public {
     --pub-surface-alt: #F2EDE2;
     --pub-accent: #C9961A;
     --pub-accent-hover: #B08212;
-    --pub-accent-ink: #1B2620;
+    --pub-accent-text: #8A6200; /* WCAG AA >= 5:1 pada krem/putih */
+    --pub-accent-ink: #16221C;  /* WCAG AAA >= 7:1 di atas tombol kunyit */
     --pub-text: #1E2822;
-    --pub-muted: #4E5E55;
+    --pub-muted: #4A5A51;
     --pub-border: #D9D2C5;
     --pub-radius: 5px;
     --pub-shadow: none;
+
+    /* Token Tipografi & Ritme */
     --pub-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", sans-serif;
+    --pub-font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --text-h1: clamp(1.75rem, 3.2vw, 2.45rem);
+    --text-h2: clamp(1.38rem, 2.2vw, 1.8rem);
+    --text-h3: clamp(1.08rem, 1.4vw, 1.24rem);
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+    --pub-measure: 70ch;
+    --pub-space-section: clamp(2.5rem, 4.8vw, 3.75rem);
 
     /* Pemetaan ulang variabel legacy khusus ruang lingkup publik */
     --color-navy: var(--pub-primary);
@@ -30,12 +61,12 @@ body.site-public {
     --color-light-blue: var(--pub-primary-soft);
     --color-white: var(--pub-surface);
     --color-dark: var(--pub-text);
-    --color-gold: var(--pub-accent);
+    --color-gold: var(--pub-accent-text);
     --color-surface: var(--pub-surface-alt);
     --color-border: var(--pub-border);
     --color-muted: var(--pub-muted);
     --card-border: var(--pub-border);
-    --font-serif: var(--pub-font);
+    --font-serif: var(--pub-font-display);
     --font-sans: var(--pub-font);
     --radius-sm: 4px;
     --radius-md: var(--pub-radius);
@@ -52,11 +83,34 @@ body.site-public {
     --bs-link-hover-color: var(--pub-primary-hover);
 
     font-family: var(--pub-font);
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.65;
     color: var(--pub-text);
     background-color: var(--pub-bg);
     overflow-x: clip;
+}
+
+body.site-public.nav-drawer-open {
+    overflow: hidden;
+}
+
+body.site-public .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.5rem;
+    z-index: 2000;
+    background-color: var(--pub-primary-deep);
+    color: #FFFFFF;
+    padding: 0.65rem 1.1rem;
+    border-radius: var(--pub-radius);
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--pub-accent);
+}
+
+body.site-public .skip-link:focus {
+    left: 0.75rem;
 }
 
 body.site-public h1,
@@ -67,9 +121,39 @@ body.site-public .font-editorial,
 body.site-public .editorial-title,
 body.site-public .home-section-title,
 body.site-public .desa-page-hero-title {
-    font-family: var(--pub-font);
-    letter-spacing: -0.015em;
-    color: var(--pub-text);
+    font-family: var(--pub-font-display);
+    letter-spacing: -0.02em;
+    color: var(--pub-primary-deep);
+}
+
+body.site-public h1,
+body.site-public .desa-page-hero-title {
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+body.site-public h2,
+body.site-public .home-section-title,
+body.site-public .editorial-title {
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 1.28;
+}
+
+body.site-public h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+body.site-public .editorial-lead,
+body.site-public .berita-article-prose p {
+    max-width: var(--pub-measure);
+}
+
+body.site-public .text-gold {
+    color: var(--pub-accent-text) !important;
 }
 
 /* Fokus aksesibel seragam */
@@ -277,36 +361,62 @@ body.site-public .site-navbar,
 body.site-public .gov-navbar {
     background-color: var(--pub-surface);
     border-bottom: 1px solid var(--pub-border);
-    padding-block: 0.7rem;
+    padding-block: 0.6rem;
     box-shadow: none;
+    transition: box-shadow 180ms ease;
 }
 
 body.site-public .site-navbar.is-scrolled {
-    box-shadow: 0 1px 0 var(--pub-border);
+    box-shadow: 0 2px 10px rgba(20, 50, 39, 0.08);
+}
+
+body.site-public .gov-navbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+body.site-public .site-navbar .gov-brand-link {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 56px);
+    overflow: visible;
+}
+
+body.site-public .gov-brand-text {
+    min-width: 0;
 }
 
 body.site-public .gov-brand-title {
-    font-family: var(--pub-font);
-    font-size: 1.08rem;
+    font-family: var(--pub-font-display);
+    font-size: 1.04rem;
     font-weight: 700;
     color: var(--pub-primary-deep);
     line-height: 1.2;
+    white-space: nowrap;
 }
 
 body.site-public .gov-brand-sub {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--pub-muted);
     line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 body.site-public .site-navbar .nav-link {
     color: var(--pub-text);
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    padding: 0.45rem 0.35rem;
+    gap: 0.35rem;
+    padding: 0.45rem 0.5rem;
+    white-space: nowrap;
 }
 
 body.site-public .site-navbar .nav-link:hover,
@@ -315,19 +425,28 @@ body.site-public .site-navbar .nav-link.active {
     color: var(--pub-primary);
 }
 
+/* Hapus garis ::after legacy pada dropdown agar chevron SVG tampil bersih */
 body.site-public .site-navbar .nav-link::after,
 body.site-public .site-navbar .nav-link.dropdown-toggle::after {
-    background-color: var(--pub-primary);
-    height: 2px;
-    border-radius: 0;
+    display: none;
+    content: none;
+}
+
+body.site-public .gov-nav-chevron {
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+}
+
+body.site-public .gov-dropdown-toggle[aria-expanded="true"] .gov-nav-chevron {
+    transform: rotate(180deg);
 }
 
 body.site-public .site-navbar .nav-link.gov-navbar-cta {
     background-color: var(--pub-primary);
-    border-color: var(--pub-primary);
+    border: 1px solid var(--pub-primary);
     border-radius: var(--pub-radius);
     color: #FFFFFF !important;
-    padding: 0.5rem 1.05rem !important;
+    padding: 0.45rem 0.95rem !important;
 }
 
 body.site-public .site-navbar .nav-link.gov-navbar-cta:hover,
@@ -343,6 +462,100 @@ body.site-public .site-navbar-toggler {
     background-color: var(--pub-surface);
     min-width: 44px;
     min-height: 44px;
+    flex-shrink: 0;
+}
+
+/* Grup layanan cepat khusus panel mobile (< 960px) */
+body.site-public .gov-mobile-service-group {
+    background-color: var(--pub-surface-alt);
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    padding: 0.9rem;
+    margin: 0.85rem 0 0.75rem;
+}
+
+body.site-public .gov-mobile-group-label {
+    display: block;
+    font-family: var(--pub-font-display);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--pub-primary-deep);
+    margin-bottom: 0.6rem;
+}
+
+body.site-public .gov-mobile-service-actions {
+    display: grid;
+    gap: 0.5rem;
+}
+
+body.site-public .gov-navbar-collapse {
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+}
+
+body.site-public .gov-navbar-nav {
+    padding-bottom: 0.75rem;
+}
+
+body.site-public .gov-navbar-cta-item {
+    margin-top: 0.5rem;
+}
+
+/* Breakpoint menu penuh >= 960px (sehingga 975px & >= 992px selalu menu penuh 1 baris) */
+@media (min-width: 960px) {
+    body.site-public .site-navbar .gov-navbar-inner {
+        flex-wrap: nowrap;
+    }
+
+    body.site-public .site-navbar .gov-brand-link {
+        max-width: none;
+    }
+
+    body.site-public .site-navbar .site-navbar-toggler,
+    body.site-public .gov-mobile-service-group {
+        display: none !important;
+    }
+
+    body.site-public .gov-navbar-collapse {
+        display: flex !important;
+        flex-basis: auto;
+        flex-grow: 1;
+        align-items: center;
+        justify-content: flex-end;
+        max-height: none;
+        overflow: visible;
+    }
+
+    body.site-public .gov-navbar-nav {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.15rem;
+        padding-bottom: 0;
+    }
+
+    body.site-public .gov-navbar-cta-item {
+        margin-top: 0;
+        margin-left: 0.45rem;
+    }
+}
+
+@media (min-width: 960px) and (max-width: 1120px) {
+    body.site-public .gov-brand-title {
+        font-size: 0.96rem;
+    }
+
+    body.site-public .gov-brand-sub {
+        font-size: 0.71rem;
+    }
+
+    body.site-public .site-navbar .nav-link {
+        font-size: 0.84rem;
+        padding-inline: 0.35rem;
+    }
+
+    body.site-public .site-navbar .nav-link.gov-navbar-cta {
+        padding: 0.4rem 0.75rem !important;
+    }
 }
 
 body.site-public .site-dropdown-menu {
@@ -366,11 +579,11 @@ body.site-public .site-dropdown-menu .dropdown-item:focus-visible {
     color: var(--pub-primary-deep);
 }
 
-/* ---------- Hero Beranda (CMS Photo + Fallback Bermartabat) ---------- */
+/* ---------- Hero Beranda (CMS Photo + Pita Judul Pendek saat Tanpa Foto) ---------- */
 body.site-public .home-hero-portal {
     position: relative;
-    min-height: 360px;
-    padding-block: 3.5rem;
+    min-height: 0;
+    padding-block: clamp(1.75rem, 3.6vw, 2.65rem);
     background-color: var(--pub-surface-alt);
     background-image: none;
     border-bottom: 1px solid var(--pub-border);
@@ -379,9 +592,12 @@ body.site-public .home-hero-portal {
     overflow: hidden;
 }
 
-/* Fallback bermartabat: bidang solid krem + garis aksen hijau/kunyit tanpa ilustrasi vektor */
+/* Tanpa foto CMS: pita judul pendek & bermartabat (bukan panel krem kosong besar) */
+body.site-public .home-hero-portal.home-hero-portal--compact,
 body.site-public .home-hero-portal:not(.has-bg-photo),
 body.site-public .home-hero-portal.is-fallback {
+    min-height: 0;
+    padding-block: clamp(1.75rem, 3.4vw, 2.5rem);
     background-color: var(--pub-surface-alt);
     color: var(--pub-text);
 }
@@ -463,19 +679,20 @@ body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .home-hero-por
 }
 
 body.site-public .home-hero-portal-title {
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-family: var(--pub-font-display);
+    font-size: var(--text-h1);
     font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 0.85rem;
+    line-height: 1.18;
+    margin-bottom: 0.7rem;
     color: var(--pub-primary-deep);
 }
 
 body.site-public .home-hero-portal-subtitle {
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.6;
     color: var(--pub-muted);
-    margin: 0 0 1.5rem;
-    max-width: 58ch;
+    margin: 0 0 1.25rem;
+    max-width: 60ch;
 }
 
 body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) .home-hero-portal-title {
@@ -583,7 +800,7 @@ body.site-public .site-footer {
 }
 
 body.site-public .site-footer .footer-brand-title {
-    font-family: var(--pub-font);
+    font-family: var(--pub-font-display);
     font-size: 1.15rem;
     font-weight: 700;
     color: #FFFFFF;
@@ -630,6 +847,242 @@ body.site-public .site-footer .footer-bottom a {
     color: #F4DC9A !important;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+body.site-public .footer-bottom-region {
+    color: #DFDBD0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 0.65rem;
+}
+
+body.site-public .footer-bottom-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    body.site-public .footer-bottom-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* ---------- 4D-3: Ritme Section, Empty State Editorial, Syarat Surat, Subnav Tabs ---------- */
+body.site-public .home-section {
+    padding-block: var(--pub-space-section);
+}
+
+body.site-public .home-section--white {
+    background-color: var(--pub-surface);
+    border-bottom: 1px solid var(--pub-border);
+}
+
+body.site-public .home-section--soft {
+    background-color: var(--pub-bg);
+    border-bottom: 1px solid var(--pub-border);
+}
+
+/* Hierarki judul berita vs H2 */
+body.site-public .home-feature-title,
+body.site-public .berita-list-title {
+    font-family: var(--pub-font-display);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--pub-primary-deep);
+}
+
+body.site-public .home-feature-title {
+    font-size: clamp(1.22rem, 1.9vw, 1.5rem);
+}
+
+body.site-public .home-news-title {
+    font-family: var(--pub-font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.38;
+}
+
+body.site-public .home-feature-excerpt {
+    font-size: 0.96rem;
+    color: var(--pub-muted);
+    max-width: 62ch;
+    margin-bottom: 0.75rem;
+}
+
+body.site-public .home-news-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--pub-primary);
+    margin-bottom: 0.2rem;
+}
+
+/* Berita & Potensi tanpa gambar asli: gaya teks editorial bersih */
+body.site-public .home-feature.is-text-only {
+    background-color: var(--pub-surface-alt);
+    border: 1px solid var(--pub-border);
+    border-left: 4px solid var(--pub-primary);
+    border-radius: var(--pub-radius);
+    padding: 1.35rem 1.45rem;
+}
+
+body.site-public .home-news-item.is-text-only {
+    display: block;
+    grid-template-columns: 1fr;
+}
+
+body.site-public .berita-list-item.is-text-only {
+    display: block;
+    grid-template-columns: 1fr;
+}
+
+body.site-public .home-strip.is-text-only .home-strip-body {
+    padding: 1.25rem 1.4rem;
+}
+
+/* Ringkasan Jenis Surat & Syarat Berkas di Beranda (dari config/surat.php) */
+body.site-public .home-syarat-panel {
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    background-color: var(--pub-surface);
+    padding: 1.2rem 1.35rem;
+}
+
+body.site-public .home-syarat-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    border-bottom: 1px solid var(--pub-border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+
+body.site-public .home-syarat-panel-title {
+    font-family: var(--pub-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--pub-primary-deep);
+    margin: 0;
+}
+
+body.site-public .home-syarat-list {
+    display: grid;
+    gap: 0.65rem;
+}
+
+body.site-public .home-syarat-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--pub-border);
+}
+
+body.site-public .home-syarat-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+body.site-public .home-syarat-name {
+    font-weight: 600;
+    color: var(--pub-text);
+    font-size: 0.94rem;
+}
+
+body.site-public .home-syarat-docs {
+    font-size: 0.85rem;
+    color: var(--pub-muted);
+}
+
+/* Subnav Tab (/profil, /e-surat, /berita): wrap rapi di >=768px, scroll-snap + fade tepi di mobile */
+body.site-public .desa-subnav {
+    position: relative;
+    background-color: var(--pub-surface);
+    border-bottom: 1px solid var(--pub-border);
+}
+
+body.site-public .desa-subnav .container {
+    position: relative;
+}
+
+body.site-public .desa-subnav-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.65rem 2px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+}
+
+body.site-public .desa-subnav-list > li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    body.site-public .desa-subnav-list {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+}
+
+body.site-public .desa-subnav.can-scroll-right .container::after,
+body.site-public .desa-subnav.can-scroll-left .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+body.site-public .desa-subnav.can-scroll-right .container::after {
+    right: 0;
+    background: linear-gradient(to left, var(--pub-surface), rgba(255, 255, 255, 0));
+}
+
+body.site-public .desa-subnav.can-scroll-left .container::before {
+    left: 0;
+    background: linear-gradient(to right, var(--pub-surface), rgba(255, 255, 255, 0));
+}
+
+/* Aspect ratio pada media untuk mencegah CLS */
+body.site-public .home-feature-media img,
+body.site-public .berita-list-thumb img {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+body.site-public .home-news-thumb img {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    body.site-public *,
+    body.site-public *::before,
+    body.site-public *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* ---------- 4D-2: Fallback Profil Tanpa Vektor, Tab/Chip Radius Kecil, Variasi Layout ---------- */
@@ -771,7 +1224,12 @@ body.site-public .berita-list-thumb {
 /* Mobile 360px: tidak ada horizontal scroll, target sentuh >=44px */
 @media (max-width: 575.98px) {
     body.site-public .home-hero-portal {
-        min-height: 300px;
+        min-height: 0;
+        padding-block: 1.5rem;
+    }
+
+    body.site-public .home-hero-portal.has-bg-photo:not(.is-fallback) {
+        min-height: 320px;
         padding-block: 2.25rem;
     }
 
@@ -784,7 +1242,8 @@ body.site-public .berita-list-thumb {
     }
 
     body.site-public .gov-brand-title {
-        font-size: 0.98rem;
+        font-size: 0.94rem;
+        white-space: normal;
     }
 
     body.site-public .gov-brand-sub {
