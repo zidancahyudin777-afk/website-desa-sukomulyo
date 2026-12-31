@@ -70,11 +70,20 @@
                             <span class="tracking-dl-label">Keperluan</span>
                             <p class="tracking-dl-value">{{ $surat->keperluan }}</p>
                         </div>
-                        @if (is_array($surat->data_tambahan) && count($surat->data_tambahan) > 0)
-                            @php
-                                $fieldLabels = collect($jenisSurat[$surat->jenis_surat]['fields'] ?? [])->pluck('label', 'nama');
-                            @endphp
-                            @foreach ($surat->data_tambahan as $fieldKey => $fieldVal)
+                        @php
+                            $dataTampil = $surat->dataTambahanTampil();
+                            $fieldLabels = collect($jenisSurat[$surat->jenis_surat]['fields'] ?? [])->pluck('label', 'nama');
+                            $berkasLabels = config('surat.berkas_labels', []);
+                            $berkasTambahan = $surat->berkasTambahan();
+                            $extraCodes = collect($jenisSurat[$surat->jenis_surat]['syarat_berkas'] ?? [])
+                                ->pluck('kode')
+                                ->reject(fn ($k) => in_array($k, ['ktp', 'kk'], true))
+                                ->merge(array_keys($berkasTambahan))
+                                ->unique()
+                                ->values();
+                        @endphp
+                        @if (count($dataTampil) > 0)
+                            @foreach ($dataTampil as $fieldKey => $fieldVal)
                                 <div>
                                     <span class="tracking-dl-label">{{ $fieldLabels[$fieldKey] ?? ucwords(str_replace('_', ' ', $fieldKey)) }}</span>
                                     <p class="tracking-dl-value">{{ $fieldVal }}</p>
@@ -101,6 +110,22 @@
                                 <p class="tracking-dl-value text-muted-gov">Tidak ada berkas</p>
                             @endif
                         </div>
+                        @foreach ($extraCodes as $kodeBerkas)
+                            @php
+                                $labelBerkas = $berkasLabels[$kodeBerkas] ?? ucwords(str_replace('_', ' ', $kodeBerkas));
+                                $pathBerkas = $berkasTambahan[$kodeBerkas] ?? null;
+                            @endphp
+                            <div>
+                                <span class="tracking-dl-label">{{ $labelBerkas }} (Privat)</span>
+                                @if ($pathBerkas)
+                                    <p class="tracking-dl-value mb-0">
+                                        <a href="{{ route('admin.berkas.unduh', ['modul' => 'surat', 'id' => $surat->id, 'kolom' => $kodeBerkas]) }}" class="btn btn-gov-outline btn-sm">Unduh {{ $labelBerkas }}</a>
+                                    </p>
+                                @else
+                                    <p class="tracking-dl-value text-muted-gov">Tidak ada berkas</p>
+                                @endif
+                            </div>
+                        @endforeach
                         <div>
                             <span class="tracking-dl-label">Waktu Pengajuan</span>
                             <p class="tracking-dl-value text-muted-gov">{{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>

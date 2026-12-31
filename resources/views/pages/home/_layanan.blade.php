@@ -53,16 +53,23 @@
         </div>
 
         @if ($daftarJenisSurat->isNotEmpty())
+            @php
+                $totalJenisSurat = $daftarJenisSurat->count();
+                $jenisUnggulan = $daftarJenisSurat->take(5);
+            @endphp
             <div class="home-syarat-panel mt-4 reveal">
                 <div class="home-syarat-panel-head">
-                    <h3 class="home-syarat-panel-title">Jenis Surat &amp; Syarat Berkas Utama</h3>
+                    <div>
+                        <h3 class="home-syarat-panel-title">Jenis Surat &amp; Syarat Berkas Utama</h3>
+                        <p class="small text-muted-gov mb-0 mt-1">{{ $totalJenisSurat }} jenis surat tersedia secara daring.</p>
+                    </div>
                     <a href="{{ $link('esurat.index', '#layanan-publik') }}#daftar-persyaratan" class="home-text-link">
-                        <span>Lihat rincian persyaratan</span>
+                        <span>Lihat semua jenis surat dan persyaratan</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
                 </div>
                 <div class="home-syarat-list">
-                    @foreach ($daftarJenisSurat as $itemSurat)
+                    @foreach ($jenisUnggulan as $itemSurat)
                         @php
                             $syaratRingkas = collect($itemSurat['syarat_berkas'] ?? [])
                                 ->pluck('label')

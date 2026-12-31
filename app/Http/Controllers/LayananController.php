@@ -138,30 +138,51 @@ class LayananController extends Controller
         $messages = [
             'jenis_surat.required' => 'Jenis surat wajib dipilih.',
             'jenis_surat.in' => 'Jenis surat tidak valid.',
+            'nama_lengkap.required' => 'Nama lengkap pemohon wajib diisi.',
+            'nama_lengkap.min' => 'Nama lengkap pemohon minimal 3 karakter.',
+            'nama_lengkap.max' => 'Nama lengkap pemohon maksimal 120 karakter.',
+            'nik.required' => 'NIK wajib diisi.',
             'nik.digits' => 'NIK harus terdiri dari 16 digit angka.',
+            'no_hp.required' => 'Nomor HP / WhatsApp wajib diisi.',
             'no_hp.regex' => 'Format nomor HP tidak valid.',
+            'dusun.required' => 'Wilayah dusun wajib dipilih.',
+            'dusun.in' => 'Pilihan wilayah dusun tidak valid.',
+            'alamat.required' => 'Alamat lengkap wajib diisi.',
+            'alamat.min' => 'Alamat lengkap minimal 5 karakter.',
+            'alamat.max' => 'Alamat lengkap maksimal 255 karakter.',
+            'keperluan.required' => 'Keperluan surat wajib diisi.',
             'keperluan.min' => 'Uraian keperluan minimal 10 karakter.',
+            'keperluan.max' => 'Uraian keperluan maksimal 500 karakter.',
             'persetujuan.accepted' => 'Anda harus menyetujui Kebijakan Privasi sebelum mengirim permohonan.',
-            'ktp.required' => 'Berkas KTP wajib diunggah untuk jenis surat ini.',
-            'ktp.file' => 'Berkas KTP tidak valid.',
-            'ktp.mimes' => 'Format berkas KTP harus JPG, JPEG, PNG, atau PDF.',
-            'ktp.max' => 'Ukuran berkas KTP maksimal 2 MB.',
-            'kk.required' => 'Berkas Kartu Keluarga (KK) wajib diunggah untuk jenis surat ini.',
-            'kk.file' => 'Berkas Kartu Keluarga (KK) tidak valid.',
-            'kk.mimes' => 'Format berkas Kartu Keluarga (KK) harus JPG, JPEG, PNG, atau PDF.',
-            'kk.max' => 'Ukuran berkas Kartu Keluarga (KK) maksimal 2 MB.',
         ];
 
-        // Aturan syarat berkas dinamis dari config/surat.php
+        // Aturan syarat berkas dinamis dari config/surat.php (KTP, KK, dan berkas tambahan)
+        $berkasLabels = config('surat.berkas_labels', [
+            'ktp' => 'Berkas KTP',
+            'kk' => 'Berkas Kartu Keluarga (KK)',
+        ]);
         $syaratBerkas = collect($definisi['syarat_berkas'] ?? [])->keyBy('kode');
-        foreach (['ktp', 'kk'] as $kodeBerkas) {
+        $kodeBerkasAktif = array_values(array_unique(array_merge(
+            ['ktp', 'kk'],
+            $syaratBerkas->keys()->all()
+        )));
+
+        foreach ($kodeBerkasAktif as $kodeBerkas) {
+            if (! array_key_exists($kodeBerkas, $berkasLabels)) {
+                continue;
+            }
             $wajib = (bool) ($syaratBerkas[$kodeBerkas]['wajib'] ?? false);
+            $labelBerkas = $syaratBerkas[$kodeBerkas]['label'] ?? $berkasLabels[$kodeBerkas];
             $rules[$kodeBerkas] = [
                 $wajib ? 'required' : 'nullable',
                 'file',
                 'mimes:jpg,jpeg,png,pdf',
                 'max:2048',
             ];
+            $messages[$kodeBerkas . '.required'] = $labelBerkas . ' wajib diunggah untuk jenis surat ini.';
+            $messages[$kodeBerkas . '.file'] = $labelBerkas . ' tidak valid.';
+            $messages[$kodeBerkas . '.mimes'] = 'Format ' . $labelBerkas . ' harus JPG, JPEG, PNG, atau PDF.';
+            $messages[$kodeBerkas . '.max'] = 'Ukuran ' . $labelBerkas . ' maksimal 2 MB.';
         }
 
         // Aturan field dinamis per jenis surat dari config/surat.php
@@ -175,6 +196,9 @@ class LayananController extends Controller
             } elseif (($field['tipe'] ?? 'text') === 'select' && ! empty($field['opsi'])) {
                 $fieldRules[] = 'string';
                 $fieldRules[] = 'in:' . implode(',', $field['opsi']);
+            } elseif (($field['tipe'] ?? 'text') === 'textarea') {
+                $fieldRules[] = 'string';
+                $fieldRules[] = 'max:500';
             } else {
                 $fieldRules[] = 'string';
                 $fieldRules[] = 'max:255';
@@ -184,47 +208,95 @@ class LayananController extends Controller
             $messages[$key . '.required'] = $field['label'] . ' wajib diisi.';
             $messages[$key . '.in'] = 'Pilihan ' . $field['label'] . ' tidak valid.';
             $messages[$key . '.numeric'] = $field['label'] . ' harus berupa angka.';
+            $messages[$key . '.string'] = $field['label'] . ' harus berupa teks.';
+            $messages[$key . '.max'] = $field['label'] . ' terlalu panjang.';
         }
 
         $validated = $request->validate($rules, $messages);
 
-        $ktpPath = $request->hasFile('ktp')
-            ? $this->simpanBerkasPrivat($request->file('ktp'), 'esurat/ktp')
-            : null;
-
-        $kkPath = $request->hasFile('kk')
-            ? $this->simpanBerkasPrivat($request->file('kk'), 'esurat/kk')
-            : null;
-
-        $dataTambahan = [];
-        foreach ($definisi['fields'] ?? [] as $field) {
-            $namaField = $field['nama'];
-            $nilai = $validated['data_tambahan'][$namaField] ?? null;
-            if ($nilai !== null && $nilai !== '') {
-                $dataTambahan[$namaField] = $this->bersihkanTeks((string) $nilai);
+        // Cek total ukuran seluruh berkas sebelum menyimpan apa pun ke storage (cegah error server & berkas yatim)
+        $maxTotalKb = (int) config('surat.max_total_upload_kb', 6144);
+        $maxTotalBytes = $maxTotalKb * 1024;
+        $totalBytes = 0;
+        foreach ($kodeBerkasAktif as $kodeBerkas) {
+            if ($request->hasFile($kodeBerkas)) {
+                $totalBytes += (int) ($request->file($kodeBerkas)?->getSize() ?? 0);
             }
         }
+        if ($totalBytes > $maxTotalBytes) {
+            $batasMb = rtrim(rtrim(number_format($maxTotalKb / 1024, 1, ',', ''), '0'), ',');
+            throw ValidationException::withMessages([
+                'berkas_total' => "Total ukuran seluruh berkas unggahan melebihi batas aman {$batasMb} MB. Mohon perkecil ukuran berkas Anda (maksimal 2 MB per berkas) lalu unggah kembali.",
+            ]);
+        }
 
-        $kode = $this->kodeAcak('SRT');
+        $savedPaths = [];
+        try {
+            $ktpPath = null;
+            if ($request->hasFile('ktp')) {
+                $ktpPath = $this->simpanBerkasPrivat($request->file('ktp'), 'esurat/ktp');
+                $savedPaths[] = $ktpPath;
+            }
 
-        $permohonan = PermohonanSurat::create([
-            'warga_id' => auth('warga')->check() ? auth('warga')->id() : null,
-            'kode_referensi' => $kode,
-            'jenis_surat' => $validated['jenis_surat'],
-            'nama_lengkap' => $this->bersihkanTeks($validated['nama_lengkap']),
-            'nik_encrypted' => $validated['nik'],
-            'nik_hash' => $this->hashNilai($validated['nik']),
-            'no_hp_encrypted' => $this->bersihkanTeks($validated['no_hp']),
-            'dusun' => $validated['dusun'],
-            'alamat' => $this->bersihkanTeks($validated['alamat']),
-            'keperluan' => $this->bersihkanTeks($validated['keperluan']),
-            'ktp_path' => $ktpPath,
-            'kk_path' => $kkPath,
-            'data_tambahan' => $dataTambahan !== [] ? $dataTambahan : null,
-            'status' => 'menunggu',
-            'ip_hash' => $this->hashNilai((string) $request->ip()),
-            'persetujuan_pada' => now(),
-        ]);
+            $kkPath = null;
+            if ($request->hasFile('kk')) {
+                $kkPath = $this->simpanBerkasPrivat($request->file('kk'), 'esurat/kk');
+                $savedPaths[] = $kkPath;
+            }
+
+            $berkasTambahanPaths = [];
+            foreach ($kodeBerkasAktif as $kodeBerkas) {
+                if (in_array($kodeBerkas, ['ktp', 'kk'], true) || ! array_key_exists($kodeBerkas, $berkasLabels)) {
+                    continue;
+                }
+                if ($request->hasFile($kodeBerkas)) {
+                    $path = $this->simpanBerkasPrivat(
+                        $request->file($kodeBerkas),
+                        'esurat/' . $kodeBerkas
+                    );
+                    $berkasTambahanPaths[$kodeBerkas] = $path;
+                    $savedPaths[] = $path;
+                }
+            }
+
+            $dataTambahan = [];
+            foreach ($definisi['fields'] ?? [] as $field) {
+                $namaField = $field['nama'];
+                $nilai = $validated['data_tambahan'][$namaField] ?? null;
+                if ($nilai !== null && $nilai !== '') {
+                    $dataTambahan[$namaField] = $this->bersihkanTeks((string) $nilai);
+                }
+            }
+            if ($berkasTambahanPaths !== []) {
+                $dataTambahan['_berkas'] = $berkasTambahanPaths;
+            }
+
+            $kode = $this->kodeAcak('SRT');
+
+            $permohonan = PermohonanSurat::create([
+                'warga_id' => auth('warga')->check() ? auth('warga')->id() : null,
+                'kode_referensi' => $kode,
+                'jenis_surat' => $validated['jenis_surat'],
+                'nama_lengkap' => $this->bersihkanTeks($validated['nama_lengkap']),
+                'nik_encrypted' => $validated['nik'],
+                'nik_hash' => $this->hashNilai($validated['nik']),
+                'no_hp_encrypted' => $this->bersihkanTeks($validated['no_hp']),
+                'dusun' => $validated['dusun'],
+                'alamat' => $this->bersihkanTeks($validated['alamat']),
+                'keperluan' => $this->bersihkanTeks($validated['keperluan']),
+                'ktp_path' => $ktpPath,
+                'kk_path' => $kkPath,
+                'data_tambahan' => $dataTambahan !== [] ? $dataTambahan : null,
+                'status' => 'menunggu',
+                'ip_hash' => $this->hashNilai((string) $request->ip()),
+                'persetujuan_pada' => now(),
+            ]);
+        } catch (\Throwable $e) {
+            foreach ($savedPaths as $orphanPath) {
+                Storage::disk('private')->delete($orphanPath);
+            }
+            throw $e;
+        }
 
         return redirect()
             ->route('esurat.index')
@@ -255,9 +327,10 @@ class LayananController extends Controller
                     'ditolak' => 'Ditolak',
                 ];
 
+                $jenisConfig = $this->jenisSuratConfig();
                 $hasil = [
                     'kode' => $record->kode_referensi,
-                    'jenis_surat' => self::JENIS_SURAT[$record->jenis_surat]['nama'] ?? $record->jenis_surat,
+                    'jenis_surat' => $jenisConfig[$record->jenis_surat]['nama'] ?? $record->jenis_surat,
                     'nama_lengkap' => $record->nama_lengkap,
                     'dusun' => $record->dusun,
                     'status' => $statusLabels[$record->status] ?? ucfirst($record->status),

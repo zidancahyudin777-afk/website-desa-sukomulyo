@@ -18,12 +18,13 @@ class BerkasController extends Controller
         }
 
         if ($modul === 'surat') {
-            if (! in_array($kolom, ['ktp', 'kk'], true)) {
+            $allowedKolom = array_keys(config('surat.berkas_labels', ['ktp' => 'KTP', 'kk' => 'KK']));
+            if (! in_array($kolom, $allowedKolom, true)) {
                 abort(404);
             }
 
             $record = PermohonanSurat::findOrFail($id);
-            $path = $kolom === 'ktp' ? $record->ktp_path : $record->kk_path;
+            $path = $record->berkasPath($kolom);
             $kode = $record->kode_referensi;
             $prefix = strtoupper($kolom);
         } else {

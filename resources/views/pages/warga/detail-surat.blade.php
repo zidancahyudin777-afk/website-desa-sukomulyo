@@ -66,8 +66,13 @@
                             <span class="tracking-dl-label">Keperluan</span>
                             <p class="tracking-dl-value">{{ $surat->keperluan }}</p>
                         </div>
-                        @if (is_array($surat->data_tambahan) && count($surat->data_tambahan) > 0)
-                            @foreach ($surat->data_tambahan as $fieldKey => $fieldVal)
+                        @php
+                            $dataTampilWarga = $surat->dataTambahanTampil();
+                            $berkasTambahanWarga = $surat->berkasTambahan();
+                            $berkasLabelsWarga = config('surat.berkas_labels', []);
+                        @endphp
+                        @if (count($dataTampilWarga) > 0)
+                            @foreach ($dataTampilWarga as $fieldKey => $fieldVal)
                                 <div>
                                     <span class="tracking-dl-label">{{ $fieldLabels[$fieldKey] ?? ucwords(str_replace('_', ' ', $fieldKey)) }}</span>
                                     <p class="tracking-dl-value">{{ $fieldVal }}</p>
@@ -82,6 +87,12 @@
                             <span class="tracking-dl-label">Status Berkas KK</span>
                             <p class="tracking-dl-value text-muted-gov">{{ $surat->kk_path ? 'Terunggah (disimpan aman)' : 'Tidak ada berkas' }}</p>
                         </div>
+                        @foreach ($berkasTambahanWarga as $kodeBerkas => $pathBerkas)
+                            <div>
+                                <span class="tracking-dl-label">Status {{ $berkasLabelsWarga[$kodeBerkas] ?? ucwords(str_replace('_', ' ', $kodeBerkas)) }}</span>
+                                <p class="tracking-dl-value text-muted-gov">Terunggah (disimpan aman)</p>
+                            </div>
+                        @endforeach
                         <div class="pt-2" style="grid-column: 1 / -1;">
                             <span class="tracking-dl-label">Catatan Petugas</span>
                             <p class="tracking-dl-value text-muted-gov">{{ $surat->catatan_petugas ?: 'Menunggu verifikasi berkas oleh perangkat desa.' }}</p>

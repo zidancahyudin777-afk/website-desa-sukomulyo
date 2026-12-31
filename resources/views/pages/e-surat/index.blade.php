@@ -82,6 +82,12 @@
                         <span class="home-eyebrow">Formulir Permohonan</span>
                         <h2 id="esurat-form-title" class="h4 font-editorial text-navy mb-4">Isi Data Pengajuan Surat</h2>
 
+                        @error('berkas_total')
+                            <div class="alert alert-danger border rounded-2 small mb-4" role="alert">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
                         <form action="{{ route('esurat.store') }}" method="POST" enctype="multipart/form-data" novalidate>
                             @csrf
                             <div class="d-none" aria-hidden="true">
@@ -185,6 +191,11 @@
                                     @enderror
                                 </div>
 
+                                {{-- Unggahan Berkas Tambahan Dinamis per Jenis Surat (Pengantar RT/RW, SKTM RT, Polisi, RS/Bidan) --}}
+                                <div class="col-12 d-none" id="esurat-dynamic-files-wrap">
+                                    <div class="row g-3" id="esurat-dynamic-files"></div>
+                                </div>
+
                                 <div class="col-12">
                                     <div class="form-check py-2">
                                         <input
@@ -286,6 +297,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const syaratList = document.getElementById('esurat-syarat-list');
     const dynamicWrap = document.getElementById('esurat-dynamic-wrap');
     const dynamicFields = document.getElementById('esurat-dynamic-fields');
+    const dynamicFilesWrap = document.getElementById('esurat-dynamic-files-wrap');
+    const dynamicFiles = document.getElementById('esurat-dynamic-files');
 
     function escapeHtml(str) {
         return String(str ?? '')
@@ -301,14 +314,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
         syaratList.innerHTML = '';
         dynamicFields.innerHTML = '';
+        if (dynamicFiles) {
+            dynamicFiles.innerHTML = '';
+        }
 
         if (!def) {
             syaratPanel.classList.add('d-none');
             dynamicWrap.classList.add('d-none');
+            if (dynamicFilesWrap) {
+                dynamicFilesWrap.classList.add('d-none');
+            }
             return;
         }
 
-        const syaratItems = (def.syarat_berkas || []).map(function (b) {
+        const berkasList = def.syarat_berkas || [];
+        const syaratItems = berkasList.map(function (b) {
             return b.label + (b.wajib ? ' (Wajib diunggah)' : ' (Opsional)');
         });
         if (syaratItems.length > 0) {
@@ -320,6 +340,34 @@ document.addEventListener('DOMContentLoaded', function () {
             syaratPanel.classList.remove('d-none');
         } else {
             syaratPanel.classList.add('d-none');
+        }
+
+        // Render input unggah berkas tambahan selain KTP & KK
+        const extraFiles = berkasList.filter(function (b) {
+            return b.kode !== 'ktp' && b.kode !== 'kk';
+        });
+        if (dynamicFiles && dynamicFilesWrap) {
+            if (extraFiles.length > 0) {
+                extraFiles.forEach(function (b) {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6';
+                    const errMsg = errorBag[b.kode] ? errorBag[b.kode][0] : '';
+                    const reqStar = b.wajib ? ' <span class="text-danger">*</span>' : '';
+                    const reqAttr = b.wajib ? ' required' : '';
+                    const invalidClass = errMsg ? ' is-invalid' : '';
+
+                    col.innerHTML =
+                        '<label for="berkas_' + escapeHtml(b.kode) + '" class="form-label fw-semibold small text-navy">Unggah ' + escapeHtml(b.label) + reqStar + '</label>' +
+                        '<input type="file" id="berkas_' + escapeHtml(b.kode) + '" name="' + escapeHtml(b.kode) + '" accept=".jpg,.jpeg,.png,.pdf" class="form-control' + invalidClass + '"' + reqAttr + '>' +
+                        '<div class="form-text">Format JPG, JPEG, PNG, atau PDF. Maksimal 2 MB. Disimpan secara privat.</div>' +
+                        (errMsg ? '<div class="invalid-feedback">' + escapeHtml(errMsg) + '</div>' : '');
+
+                    dynamicFiles.appendChild(col);
+                });
+                dynamicFilesWrap.classList.remove('d-none');
+            } else {
+                dynamicFilesWrap.classList.add('d-none');
+            }
         }
 
         const fields = def.fields || [];

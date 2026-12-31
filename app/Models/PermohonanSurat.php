@@ -65,4 +65,66 @@ class PermohonanSurat extends Model
 
         return substr($nik, 0, 4) . str_repeat('*', max(0, strlen($nik) - 8)) . substr($nik, -4);
     }
+
+    /**
+     * Data tambahan pemohon yang aman ditampilkan (tanpa path berkas privat).
+     *
+     * @return array<string, string>
+     */
+    public function dataTambahanTampil(): array
+    {
+        $raw = is_array($this->data_tambahan) ? $this->data_tambahan : [];
+        $result = [];
+
+        foreach ($raw as $key => $val) {
+            if ($key === '_berkas' || is_array($val)) {
+                continue;
+            }
+            if ($val !== null && $val !== '') {
+                $result[(string) $key] = (string) $val;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Daftar path relatif berkas tambahan privat selain KTP & KK.
+     *
+     * @return array<string, string>
+     */
+    public function berkasTambahan(): array
+    {
+        $raw = is_array($this->data_tambahan) ? ($this->data_tambahan['_berkas'] ?? []) : [];
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        $allowed = array_keys(config('surat.berkas_labels', []));
+        $result = [];
+        foreach ($raw as $kode => $path) {
+            if (in_array($kode, $allowed, true) && is_string($path) && trim($path) !== '') {
+                $result[$kode] = $path;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Ambil path berkas privat berdasarkan kode kolom whitelisted.
+     */
+    public function berkasPath(string $kode): ?string
+    {
+        if ($kode === 'ktp') {
+            return $this->ktp_path;
+        }
+        if ($kode === 'kk') {
+            return $this->kk_path;
+        }
+
+        $extra = $this->berkasTambahan();
+
+        return $extra[$kode] ?? null;
+    }
 }

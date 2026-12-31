@@ -164,8 +164,13 @@ class SuratController extends Controller
     private function resolveCetakData(PermohonanSurat $surat): array
     {
         $defaultMeta = config('surat.cetak_default', []);
-        $jenisMeta = config('surat.jenis.' . $surat->jenis_surat, []);
-        $meta = array_merge($defaultMeta, is_array($jenisMeta) ? $jenisMeta : []);
+        $allJenis = config('surat.jenis', []);
+        $slug = (string) $surat->jenis_surat;
+        // Whitelist slug jenis surat ke template cetak agar isi tidak tertukar
+        $jenisMeta = ($slug !== '' && array_key_exists($slug, $allJenis) && is_array($allJenis[$slug]))
+            ? $allJenis[$slug]
+            : [];
+        $meta = array_merge($defaultMeta, $jenisMeta);
         $fields = $meta['cetak_fields'] ?? $defaultMeta['cetak_fields'] ?? [];
         $stored = is_array($surat->cetak_data) ? $surat->cetak_data : [];
 

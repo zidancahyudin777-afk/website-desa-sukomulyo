@@ -266,8 +266,11 @@
                 <td class="col-sep">:</td>
                 <td>{{ $surat->alamat }}</td>
             </tr>
-            @if (is_array($surat->data_tambahan) && count($surat->data_tambahan) > 0)
-                @foreach ($surat->data_tambahan as $fieldKey => $fieldVal)
+            @php
+                $dataTampilCetak = $surat->dataTambahanTampil();
+            @endphp
+            @if (count($dataTampilCetak) > 0)
+                @foreach ($dataTampilCetak as $fieldKey => $fieldVal)
                     <tr>
                         <td class="col-label">{{ $fieldLabels[$fieldKey] ?? ucwords(str_replace('_', ' ', $fieldKey)) }}</td>
                         <td class="col-sep">:</td>
