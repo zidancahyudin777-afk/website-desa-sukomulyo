@@ -25,8 +25,10 @@ class AuthController extends Controller
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'name.min' => 'Nama lengkap minimal 3 karakter.',
+            'name.max' => 'Nama lengkap maksimal 120 karakter.',
             'email.required' => 'Alamat email wajib diisi.',
             'email.email' => 'Format alamat email tidak valid.',
+            'email.max' => 'Alamat email maksimal 150 karakter.',
             'email.unique' => 'Alamat email ini sudah terdaftar.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
