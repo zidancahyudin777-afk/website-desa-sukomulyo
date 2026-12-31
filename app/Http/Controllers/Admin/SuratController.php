@@ -191,6 +191,27 @@ class SuratController extends Controller
             }
         }
 
+        // Sinkronkan tahun pada format nomor surat contoh dengan tahun tanggal surat secara dinamis
+        $tahunSurat = now()->format('Y');
+        if (! empty($values['tanggal_surat'])) {
+            try {
+                $tahunSurat = Carbon::parse($values['tanggal_surat'])->format('Y');
+            } catch (\Throwable) {
+                $tahunSurat = now()->format('Y');
+            }
+        }
+
+        if (! empty($meta['format_nomor']) && is_string($meta['format_nomor'])) {
+            $meta['format_nomor'] = preg_replace('/\b\d{4}\b$/', $tahunSurat, $meta['format_nomor']) ?? $meta['format_nomor'];
+        }
+
+        foreach ($fields as &$field) {
+            if (($field['key'] ?? '') === 'nomor_surat' && ! empty($field['placeholder']) && is_string($field['placeholder'])) {
+                $field['placeholder'] = preg_replace('/\b\d{4}\b$/', $tahunSurat, $field['placeholder']) ?? $field['placeholder'];
+            }
+        }
+        unset($field);
+
         return [$meta, $fields, $values];
     }
 

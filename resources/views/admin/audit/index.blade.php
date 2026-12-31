@@ -61,7 +61,7 @@
                             <tr>
                                 <td class="small text-muted-gov">{{ $log->created_at ? $log->created_at->format('d/m/Y H:i:s') . ' WITA' : '-' }}</td>
                                 <td class="fw-semibold text-navy">{{ $log->user?->name ?? 'Sistem' }}</td>
-                                <td><span class="badge-status {{ $badgeClass }}">{{ $aksiList[$log->aksi] ?? $log->aksi }}</span></td>
+                                <td><span class="badge-status {{ $badgeClass }}">{{ $aksiList[$log->aksi] ?? ucwords(str_replace('_', ' ', (string) $log->aksi)) }}</span></td>
                                 <td class="small text-muted-gov">{{ $log->ringkasan ?? '-' }}</td>
                                 <td class="small text-muted-gov admin-mono">{{ $log->ip_address ?? '-' }}</td>
                             </tr>

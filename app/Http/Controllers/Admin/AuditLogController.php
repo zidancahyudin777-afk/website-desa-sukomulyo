@@ -12,6 +12,9 @@ class AuditLogController extends Controller
     public const AKSI_LIST = [
         'lihat_surat' => 'Lihat Detail E-Surat',
         'update_surat' => 'Ubah Status E-Surat',
+        'update_cetak_surat' => 'Ubah Data Cetak Surat',
+        'cetak_surat' => 'Cetak Surat',
+        'unduh_berkas' => 'Unduh Berkas',
         'lihat_lapor' => 'Lihat Detail E-Lapor',
         'update_lapor' => 'Ubah Status E-Lapor',
     ];
