@@ -93,8 +93,8 @@
                 </div>
             @endif
 
-            <div class="row g-4 g-lg-5 align-items-start">
-                <div class="col-lg-7 reveal">
+            <div class="esurat-split-grid">
+                <div class="esurat-split-main reveal">
                     <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Pilihan layanan E-Surat">
                         <a href="#form-esurat" class="btn btn-gov-primary btn-sm" role="tab" aria-selected="true">
                             Ajukan Permohonan Surat
@@ -139,8 +139,8 @@
                                     @enderror
                                 </div>
 
-                                {{-- Panel Syarat Berkas Ringkas (tampil pada layar mobile di bawah dropdown) --}}
-                                <div class="col-12 d-none d-lg-none" id="esurat-syarat-panel">
+                                {{-- Panel Syarat Berkas Ringkas (tampil pada layar mobile < 900px di bawah dropdown) --}}
+                                <div class="col-12 d-none esurat-syarat-mobile-only" id="esurat-syarat-panel">
                                     <div class="p-3 rounded-2 border bg-light">
                                         <div class="small fw-semibold text-navy mb-1">Syarat &amp; Berkas untuk Jenis Surat Terpilih:</div>
                                         <ul class="small text-muted-gov mb-0 ps-3" id="esurat-syarat-list"></ul>
@@ -268,7 +268,7 @@
                     </div>
                 </div>
 
-                <aside class="col-lg-5 reveal">
+                <aside class="esurat-split-aside reveal">
                     <div class="layanan-sidebar-block" id="esurat-syarat-sidebar" aria-live="polite">
                         <span class="home-eyebrow">Panel Syarat Berkas</span>
                         <h3 class="h5 font-editorial text-navy mb-2" id="esurat-syarat-sidebar-title">Persyaratan Dokumen</h3>

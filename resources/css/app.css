@@ -341,7 +341,7 @@ a {
     transition: color 190ms ease-out;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
     .site-navbar .navbar-collapse {
         min-width: 0;
         flex: 1 1 auto;
@@ -704,7 +704,7 @@ main [id] {
    Responsivitas
    ========================================================================== */
 
-@media (max-width: 991.98px) {
+@media (max-width: 1023.98px) {
     .section-padding {
         padding-block: 3.5rem;
     }
@@ -804,5 +804,51 @@ main [id] {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+    }
+}
+
+/* Layout formulir E-Surat + panel syarat berdampingan mulai 900px (tablet & desktop) */
+body.site-public .esurat-split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+}
+
+body.site-public .esurat-split-main,
+body.site-public .esurat-split-aside {
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+body.site-public .esurat-split-main .layanan-form-panel,
+body.site-public .esurat-split-aside .layanan-sidebar-block,
+body.site-public .esurat-split-main .form-check-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) and (max-width: 991.98px) {
+    body.site-public #form-esurat > .container {
+        max-width: min(960px, 100%);
+    }
+}
+
+@media (min-width: 900px) {
+    body.site-public .esurat-split-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 1.75rem;
+    }
+
+    body.site-public .esurat-syarat-mobile-only {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    body.site-public .esurat-split-grid {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2.5rem;
     }
 }

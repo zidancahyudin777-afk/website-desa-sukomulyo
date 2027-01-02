@@ -161,8 +161,21 @@ body.site-public .gov-navbar-cta-item {
     margin-top: 0.5rem;
 }
 
-/* Pastikan menu mobile di atas hero overlay tetap terbaca kontras navy di atas putih */
+/* Pastikan menu mobile (< 1024px, termasuk 992-1023px) tidak punya dead zone & tetap kontras */
 @media (max-width: 1023.98px) {
+    body.site-public .site-navbar .site-navbar-toggler {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    body.site-public .gov-navbar-collapse {
+        flex-basis: 100%;
+        flex-grow: 1;
+    }
+
     body.site-public .site-header--hero-overlay:not(.is-scrolled) .gov-navbar-collapse {
         background-color: var(--color-white);
         border: 1px solid var(--color-border);

@@ -1,4 +1,4 @@
-import 'bootstrap';
+import * as bootstrap from 'bootstrap';
 
 /**
  * Helper interaksi global Portal Web Terpadu Desa Sukomulyo.
@@ -198,7 +198,6 @@ const DesaApp = {
      * Menginisialisasi Bootstrap Tooltip jika terdapat elemen pemicu.
      */
     initTooltips() {
-        const bootstrap = window.bootstrap;
         if (!bootstrap || !bootstrap.Tooltip) return;
 
         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
@@ -213,7 +212,6 @@ const DesaApp = {
     initMobileNavAutoClose() {
         const navCollapse = document.querySelector('.js-navbar-collapse');
         const toggler = document.querySelector('.js-nav-toggler');
-        const bootstrap = window.bootstrap;
         if (!navCollapse || !bootstrap || !bootstrap.Collapse) return;
 
         const closeNav = (returnFocus = false) => {
@@ -229,10 +227,16 @@ const DesaApp = {
             if (window.innerWidth < 1024) {
                 document.body.classList.add('nav-drawer-open');
             }
+            if (toggler) {
+                toggler.setAttribute('aria-label', 'Tutup menu navigasi');
+            }
         });
 
         navCollapse.addEventListener('hidden.bs.collapse', () => {
             document.body.classList.remove('nav-drawer-open');
+            if (toggler) {
+                toggler.setAttribute('aria-label', 'Buka menu navigasi');
+            }
         });
 
         window.addEventListener('resize', () => {

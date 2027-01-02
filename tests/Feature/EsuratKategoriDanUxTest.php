@@ -41,9 +41,17 @@ class EsuratKategoriDanUxTest extends TestCase
     {
         $admin = User::factory()->create(['is_admin' => true]);
 
-        // 1. Halaman E-Surat: optgroup 5 kategori, panel syarat samping, alur 4 langkah, tab cek kode
+        // 1. Halaman E-Surat: optgroup 5 kategori, panel syarat samping (>=900px), alur 4 langkah, tab cek kode, & aksesibilitas hamburger
         $esurat = $this->get(route('esurat.index'));
         $esurat->assertOk()
+            ->assertSee('class="esurat-split-grid"', false)
+            ->assertSee('class="esurat-split-main reveal"', false)
+            ->assertSee('class="esurat-split-aside reveal"', false)
+            ->assertSee('esurat-syarat-mobile-only', false)
+            ->assertSee('aria-controls="mainNavbarCollapse"', false)
+            ->assertSee('aria-expanded="false"', false)
+            ->assertSee('aria-label="Buka menu navigasi"', false)
+            ->assertDontSee('navbar-expand-lg', false)
             ->assertSee('<optgroup label="Umum">', false)
             ->assertSee('<optgroup label="Kependudukan">', false)
             ->assertSee('<optgroup label="Pernikahan">', false)
