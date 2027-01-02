@@ -119,6 +119,12 @@ class SecurityHardeningTest extends TestCase
         $this->get('/layanan/e-lapor/lacak?tiket=LPR-TEST-0001')
             ->assertOk()
             ->assertSee('Selesai')
+            ->assertSee('Penanganan laporan telah selesai.')
+            ->assertDontSee('Sudah dibersihkan oleh tim kerja bakti dusun.');
+
+        $this->actingAs($admin)
+            ->get(route('admin.lapor.show', $laporan))
+            ->assertOk()
             ->assertSee('Sudah dibersihkan oleh tim kerja bakti dusun.');
     }
 }

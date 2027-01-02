@@ -1,5 +1,7 @@
 <?php
 
+$tahunWita = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Makassar')))->format('Y');
+
 $cetakFieldsStandar = static fn (string $formatNomor, string $pembuka, string $penutup): array => [
     [
         'key' => 'nomor_surat',
@@ -165,11 +167,11 @@ return [
     */
     'cetak_default' => [
         'judul_surat' => 'SURAT KETERANGAN',
-        'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+        'format_nomor' => '470 / ... / DS-SM / ' . $tahunWita,
         'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa:',
         'redaksi_penutup' => 'Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
         'cetak_fields' => $cetakFieldsStandar(
-            '470 / ... / DS-SM / ' . date('Y'),
+            '470 / ... / DS-SM / ' . $tahunWita,
             'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa:',
             'Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
         ),
@@ -177,16 +179,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Kategori Pengelompokan Jenis Surat (Dropdown, Beranda, E-Surat, & Admin)
+    |--------------------------------------------------------------------------
+    */
+    'kategori' => [
+        'umum' => 'Umum',
+        'kependudukan' => 'Kependudukan',
+        'pernikahan' => 'Pernikahan',
+        'pertanahan' => 'Pertanahan',
+        'lainnya' => 'Lainnya',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Definisi Terpusat Jenis Surat, Field Dinamis, Syarat Berkas, & Metadata Cetak
     |--------------------------------------------------------------------------
     | Digunakan oleh form publik E-Surat, validasi controller, cetak resmi, dan panel admin.
-    | 5 jenis lama dipertahankan utuh + 8 jenis baru yang persyaratannya lengkap dari Docs.
+    | Total 24 jenis surat dikelompokkan dalam 5 kategori (Umum, Kependudukan, Pernikahan, Pertanahan, Lainnya).
     */
     'jenis' => [
         'sku' => [
             'nama' => 'Surat Keterangan Usaha (SKU)',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT KETERANGAN USAHA',
-            'format_nomor' => '503 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '503 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini benar-benar memiliki dan menjalankan usaha di wilayah Desa Sukomulyo:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Usaha ini dibuat dengan sebenarnya agar dapat dipergunakan untuk keperluan administrasi usaha sebagaimana mestinya.',
             'deskripsi' => 'Untuk keperluan administrasi perizinan usaha mikro/kecil, perbankan, atau lembaga keuangan.',
@@ -220,7 +236,7 @@ return [
                 ],
             ],
             'cetak_fields' => $cetakFieldsStandar(
-                '503 / ... / DS-SM / ' . date('Y'),
+                '503 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini benar-benar memiliki dan menjalankan usaha di wilayah Desa Sukomulyo:',
                 'Demikian Surat Keterangan Usaha ini dibuat dengan sebenarnya agar dapat dipergunakan untuk keperluan administrasi usaha sebagaimana mestinya.'
             ),
@@ -238,8 +254,9 @@ return [
 
         'sktm' => [
             'nama' => 'Surat Keterangan Tidak Mampu (SKTM)',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT KETERANGAN TIDAK MAMPU',
-            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '401 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini berdomisili di Desa Sukomulyo dan tergolong keluarga kurang mampu:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Tidak Mampu ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Untuk keperluan pengajuan bantuan pendidikan, keringanan biaya kesehatan, atau layanan sosial.',
@@ -265,7 +282,7 @@ return [
                 ],
             ],
             'cetak_fields' => $cetakFieldsStandar(
-                '401 / ... / DS-SM / ' . date('Y'),
+                '401 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini berdomisili di Desa Sukomulyo dan tergolong keluarga kurang mampu:',
                 'Demikian Surat Keterangan Tidak Mampu ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -283,8 +300,9 @@ return [
 
         'domisili' => [
             'nama' => 'Surat Keterangan Domisili',
+            'kategori' => 'kependudukan',
             'judul_surat' => 'SURAT KETERANGAN DOMISILI',
-            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '470 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini benar-benar berdomisili di wilayah Desa Sukomulyo:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Domisili ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Untuk menerangkan tempat tinggal warga di wilayah Desa Sukomulyo, Kecamatan Sepaku.',
@@ -308,7 +326,7 @@ return [
                 ],
             ],
             'cetak_fields' => $cetakFieldsStandar(
-                '470 / ... / DS-SM / ' . date('Y'),
+                '470 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini benar-benar berdomisili di wilayah Desa Sukomulyo:',
                 'Demikian Surat Keterangan Domisili ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -325,8 +343,9 @@ return [
 
         'skck' => [
             'nama' => 'Surat Pengantar SKCK',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT PENGANTAR SKCK',
-            'format_nomor' => '331 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '331 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan bahwa warga tersebut di bawah ini berkelakuan baik dan diberikan pengantar untuk pengurusan Surat Keterangan Catatan Kepolisian (SKCK):',
             'redaksi_penutup' => 'Demikian Surat Pengantar SKCK ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Pengantar dari Pemerintah Desa untuk penerbitan Surat Keterangan Catatan Kepolisian.',
@@ -340,7 +359,7 @@ return [
                 ],
             ],
             'cetak_fields' => $cetakFieldsStandar(
-                '331 / ... / DS-SM / ' . date('Y'),
+                '331 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan bahwa warga tersebut di bawah ini berkelakuan baik dan diberikan pengantar untuk pengurusan Surat Keterangan Catatan Kepolisian (SKCK):',
                 'Demikian Surat Pengantar SKCK ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -357,8 +376,9 @@ return [
 
         'umum' => [
             'nama' => 'Surat Pengantar Umum',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT PENGANTAR',
-            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '470 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa:',
             'redaksi_penutup' => 'Demikian Surat Pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Keperluan administrasi kependudukan atau pengantar resmi lainnya sesuai kebutuhan warga.',
@@ -372,7 +392,7 @@ return [
                 ],
             ],
             'cetak_fields' => $cetakFieldsStandar(
-                '470 / ... / DS-SM / ' . date('Y'),
+                '470 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa:',
                 'Demikian Surat Pengantar ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -393,8 +413,9 @@ return [
 
         'sktm_sekolah' => [
             'nama' => 'Surat Keterangan Tidak Mampu (Sekolah)',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT KETERANGAN TIDAK MAMPU (SEKOLAH)',
-            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '401 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini berdomisili di Desa Sukomulyo dan berasal dari keluarga kurang mampu untuk keperluan pendidikan/sekolah:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Tidak Mampu (Sekolah) ini dibuat dengan sebenarnya untuk dapat dipergunakan dalam pengurusan administrasi pendidikan sebagaimana mestinya.',
             'deskripsi' => 'Untuk keperluan pengajuan beasiswa, KIP, atau keringanan biaya sekolah/pendidikan.',
@@ -408,7 +429,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '401 / ... / DS-SM / ' . date('Y'),
+                '401 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini berdomisili di Desa Sukomulyo dan berasal dari keluarga kurang mampu untuk keperluan pendidikan/sekolah:',
                 'Demikian Surat Keterangan Tidak Mampu (Sekolah) ini dibuat dengan sebenarnya untuk dapat dipergunakan dalam pengurusan administrasi pendidikan sebagaimana mestinya.'
             ),
@@ -422,14 +443,15 @@ return [
 
         'sktm_umum' => [
             'nama' => 'Surat Keterangan Tidak Mampu (Umum)',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT KETERANGAN TIDAK MAMPU (UMUM)',
-            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '401 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini benar-benar berdomisili di Desa Sukomulyo dan tergolong keluarga tidak mampu:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Tidak Mampu (Umum) ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Untuk keperluan keringanan biaya layanan umum, kesehatan, atau bantuan sosial dengan pengantar SKTM RT/RW.',
             'fields' => $fieldsPemohonUmum(true),
             'cetak_fields' => $cetakFieldsStandar(
-                '401 / ... / DS-SM / ' . date('Y'),
+                '401 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini benar-benar berdomisili di Desa Sukomulyo dan tergolong keluarga tidak mampu:',
                 'Demikian Surat Keterangan Tidak Mampu (Umum) ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -446,8 +468,9 @@ return [
 
         'penghasilan_orang_tua' => [
             'nama' => 'Surat Keterangan Penghasilan Orang Tua',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT KETERANGAN PENGHASILAN ORANG TUA',
-            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '401 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya penghasilan per bulan dari warga tersebut di bawah ini:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Penghasilan Orang Tua ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Untuk menerangkan rata-rata penghasilan orang tua per bulan bagi keperluan pendidikan atau administrasi lainnya.',
@@ -461,7 +484,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '401 / ... / DS-SM / ' . date('Y'),
+                '401 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya penghasilan per bulan dari warga tersebut di bawah ini:',
                 'Demikian Surat Keterangan Penghasilan Orang Tua ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -475,8 +498,9 @@ return [
 
         'domisili_usaha' => [
             'nama' => 'Surat Keterangan Domisili Usaha',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT KETERANGAN DOMISILI USAHA',
-            'format_nomor' => '503 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '503 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini memiliki dan menjalankan usaha yang berdomisili di wilayah Desa Sukomulyo:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Domisili Usaha ini dibuat dengan sebenarnya agar dapat dipergunakan untuk keperluan administrasi usaha sebagaimana mestinya.',
             'deskripsi' => 'Untuk menerangkan lokasi/domisili usaha warga di wilayah Desa Sukomulyo.',
@@ -497,7 +521,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '503 / ... / DS-SM / ' . date('Y'),
+                '503 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini memiliki dan menjalankan usaha yang berdomisili di wilayah Desa Sukomulyo:',
                 'Demikian Surat Keterangan Domisili Usaha ini dibuat dengan sebenarnya agar dapat dipergunakan untuk keperluan administrasi usaha sebagaimana mestinya.'
             ),
@@ -511,8 +535,9 @@ return [
 
         'kehilangan' => [
             'nama' => 'Surat Keterangan Kehilangan',
+            'kategori' => 'lainnya',
             'judul_surat' => 'SURAT KETERANGAN KEHILANGAN',
-            'format_nomor' => '331 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '331 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini telah melaporkan kehilangan barang/dokumen:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Kehilangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Khusus keterangan kehilangan barang atau dokumen umum dengan surat kehilangan kepolisian (untuk kehilangan KK gunakan Surat Keterangan Hilang Kartu Keluarga).',
@@ -526,7 +551,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '331 / ... / DS-SM / ' . date('Y'),
+                '331 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini telah melaporkan kehilangan barang/dokumen:',
                 'Demikian Surat Keterangan Kehilangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -543,8 +568,9 @@ return [
 
         'kelahiran' => [
             'nama' => 'Surat Keterangan Kelahiran',
+            'kategori' => 'kependudukan',
             'judul_surat' => 'SURAT KETERANGAN KELAHIRAN',
-            'format_nomor' => '472.11 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '472.11 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa telah lahir seorang anak dengan keterangan sebagai berikut:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Kelahiran ini dibuat dengan sebenarnya untuk dapat dipergunakan dalam pengurusan administrasi kependudukan/Akta Kelahiran sebagaimana mestinya.',
             'deskripsi' => 'Untuk pengurusan Akta Kelahiran dan pembaruan Kartu Keluarga berdasarkan surat lahir dari RS/Bidan.',
@@ -628,7 +654,7 @@ return [
                 ],
             ],
             'cetak_fields' => $cetakFieldsStandar(
-                '472.11 / ... / DS-SM / ' . date('Y'),
+                '472.11 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa telah lahir seorang anak dengan keterangan sebagai berikut:',
                 'Demikian Surat Keterangan Kelahiran ini dibuat dengan sebenarnya untuk dapat dipergunakan dalam pengurusan administrasi kependudukan/Akta Kelahiran sebagaimana mestinya.'
             ),
@@ -645,8 +671,9 @@ return [
 
         'pindah' => [
             'nama' => 'Surat Keterangan Pindah',
+            'kategori' => 'kependudukan',
             'judul_surat' => 'SURAT KETERANGAN PINDAH',
-            'format_nomor' => '475 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '475 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini bermaksud pindah domisili dari wilayah Desa Sukomulyo:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Pindah ini dibuat dengan sebenarnya untuk dapat dipergunakan dalam pengurusan kepindahan penduduk sebagaimana mestinya.',
             'deskripsi' => 'Untuk pengurusan perpindahan penduduk keluar dari wilayah Desa Sukomulyo.',
@@ -674,7 +701,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '475 / ... / DS-SM / ' . date('Y'),
+                '475 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini bermaksud pindah domisili dari wilayah Desa Sukomulyo:',
                 'Demikian Surat Keterangan Pindah ini dibuat dengan sebenarnya untuk dapat dipergunakan dalam pengurusan kepindahan penduduk sebagaimana mestinya.'
             ),
@@ -688,14 +715,15 @@ return [
 
         'belum_pernah_nikah' => [
             'nama' => 'Surat Keterangan Belum Pernah Nikah',
+            'kategori' => 'pernikahan',
             'judul_surat' => 'SURAT KETERANGAN BELUM PERNAH NIKAH',
-            'format_nomor' => '474.2 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '474.2 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini berstatus belum pernah menikah:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Belum Pernah Nikah ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Untuk keperluan administrasi pernikahan di KUA, melamar pekerjaan, atau persyaratan instansi.',
             'fields' => $fieldsPemohonUmum(false),
             'cetak_fields' => $cetakFieldsStandar(
-                '474.2 / ... / DS-SM / ' . date('Y'),
+                '474.2 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini berstatus belum pernah menikah:',
                 'Demikian Surat Keterangan Belum Pernah Nikah ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -713,8 +741,9 @@ return [
 
         'rekomendasi_beasiswa' => [
             'nama' => 'Surat Rekomendasi Beasiswa',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT REKOMENDASI BEASISWA',
-            'format_nomor' => '420 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '420 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, memberikan rekomendasi kepada warga tersebut di bawah ini untuk mengajukan program beasiswa pendidikan:',
             'redaksi_penutup' => 'Demikian Surat Rekomendasi Beasiswa ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Rekomendasi Pemerintah Desa bagi pelajar atau mahasiswa yang mengajukan program beasiswa.',
@@ -735,7 +764,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '420 / ... / DS-SM / ' . date('Y'),
+                '420 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, memberikan rekomendasi kepada warga tersebut di bawah ini untuk mengajukan program beasiswa pendidikan:',
                 'Demikian Surat Rekomendasi Beasiswa ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -751,8 +780,9 @@ return [
 
         'pernyataan_tanggungan' => [
             'nama' => 'Surat Pernyataan Tanggungan',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT PERNYATAAN TANGGUNGAN',
-            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '470 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini menanggung biaya hidup/pendidikan anak yang tercantum berikut:',
             'redaksi_penutup' => 'Demikian Surat Pernyataan Tanggungan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Pernyataan resmi tanggungan anak/keluarga untuk keperluan administrasi pendidikan, tunjangan, atau instansi.',
@@ -773,7 +803,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '470 / ... / DS-SM / ' . date('Y'),
+                '470 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini menanggung biaya hidup/pendidikan anak yang tercantum berikut:',
                 'Demikian Surat Pernyataan Tanggungan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -787,8 +817,9 @@ return [
 
         'pernyataan_status' => [
             'nama' => 'Surat Pernyataan Status Perkawinan',
+            'kategori' => 'pernikahan',
             'judul_surat' => 'SURAT PERNYATAAN STATUS PERKAWINAN',
-            'format_nomor' => '474.2 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '474.2 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya mengenai status perkawinan yang bersangkutan (Belum Pernah Menikah, Janda, Duda, atau Sudah Menikah) sebagaimana tercantum berikut:',
             'redaksi_penutup' => 'Demikian Surat Pernyataan Status Perkawinan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.',
             'deskripsi' => 'Pernyataan resmi status perkawinan yang dinyatakan (Belum Pernah Menikah, Janda, Duda, atau Sudah Menikah) untuk keperluan administrasi.',
@@ -802,7 +833,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '474.2 / ... / DS-SM / ' . date('Y'),
+                '474.2 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya mengenai status perkawinan yang bersangkutan (Belum Pernah Menikah, Janda, Duda, atau Sudah Menikah) sebagaimana tercantum berikut:',
                 'Demikian Surat Pernyataan Status Perkawinan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.'
             ),
@@ -816,8 +847,9 @@ return [
 
         'pernyataan_berpisah' => [
             'nama' => 'Surat Pernyataan Berpisah',
+            'kategori' => 'pernikahan',
             'judul_surat' => 'SURAT PERNYATAAN BERPISAH',
-            'format_nomor' => '474.2 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '474.2 / ... / DS-SM / ' . $tahunWita,
             'ruang_materai' => true,
             'catatan_form' => 'Keterangan: Surat ini adalah surat pernyataan berpisah tempat tinggal atau hidup terpisah, bukan akta cerai dan bukan putusan pengadilan.',
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah berpisah tempat tinggal atau hidup terpisah dengan pasangannya. Surat pernyataan ini bukan akta cerai dan bukan putusan pengadilan:',
@@ -847,7 +879,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '474.2 / ... / DS-SM / ' . date('Y'),
+                '474.2 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah berpisah tempat tinggal atau hidup terpisah dengan pasangannya. Surat pernyataan ini bukan akta cerai dan bukan putusan pengadilan:',
                 'Demikian Surat Pernyataan Berpisah tempat tinggal atau hidup terpisah ini dibuat dengan sebenarnya (bukan akta cerai dan bukan putusan pengadilan) serta diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
             ),
@@ -864,8 +896,9 @@ return [
 
         'pernyataan_nikah_siri' => [
             'nama' => 'Surat Pernyataan Nikah Siri',
+            'kategori' => 'pernikahan',
             'judul_surat' => 'SURAT PERNYATAAN NIKAH SIRI',
-            'format_nomor' => '474.2 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '474.2 / ... / DS-SM / ' . $tahunWita,
             'ruang_materai' => true,
             'catatan_form' => 'Keterangan: Ini adalah surat pernyataan, bukan buku atau akta nikah, dan perkawinan belum tercatat di Dukcapil.',
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah melangsungkan pernikahan secara agama (nikah siri) dan perkawinan tersebut belum tercatat di Dukcapil. Dokumen ini adalah surat pernyataan, bukan buku atau akta nikah:',
@@ -895,7 +928,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '474.2 / ... / DS-SM / ' . date('Y'),
+                '474.2 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah melangsungkan pernikahan secara agama (nikah siri) dan perkawinan tersebut belum tercatat di Dukcapil. Dokumen ini adalah surat pernyataan, bukan buku atau akta nikah:',
                 'Demikian Surat Pernyataan Nikah Siri ini dibuat dengan sebenarnya (bukan buku atau akta nikah, dan perkawinan belum tercatat di Dukcapil) serta diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
             ),
@@ -912,8 +945,9 @@ return [
 
         'pernyataan_tidak_memiliki_kk_ijazah' => [
             'nama' => 'Surat Pernyataan Tidak Memiliki KK / Ijazah',
+            'kategori' => 'kependudukan',
             'judul_surat' => 'SURAT PERNYATAAN TIDAK MEMILIKI KK / IJAZAH',
-            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '470 / ... / DS-SM / ' . $tahunWita,
             'ruang_materai' => true,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya dokumen mana yang belum atau tidak dimiliki oleh pemohon (Kartu Keluarga (KK) atau Ijazah) sesuai keterangan berikut:',
             'redaksi_penutup' => 'Demikian Surat Pernyataan Tidak Memiliki KK / Ijazah ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.',
@@ -935,7 +969,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '470 / ... / DS-SM / ' . date('Y'),
+                '470 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya dokumen mana yang belum atau tidak dimiliki oleh pemohon (Kartu Keluarga (KK) atau Ijazah) sesuai keterangan berikut:',
                 'Demikian Surat Pernyataan Tidak Memiliki KK / Ijazah ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
             ),
@@ -952,8 +986,9 @@ return [
 
         'pernyataan_tidak_memiliki_slip_gaji' => [
             'nama' => 'Surat Pernyataan Tidak Memiliki Slip Gaji',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT PERNYATAAN TIDAK MEMILIKI SLIP GAJI',
-            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '401 / ... / DS-SM / ' . $tahunWita,
             'ruang_materai' => true,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa orang tua dari pemohon bekerja pada sektor non-formal sehingga tidak memiliki slip gaji resmi, dengan keterangan sebagai berikut:',
             'redaksi_penutup' => 'Demikian Surat Pernyataan Tidak Memiliki Slip Gaji ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.',
@@ -982,7 +1017,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '401 / ... / DS-SM / ' . date('Y'),
+                '401 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa orang tua dari pemohon bekerja pada sektor non-formal sehingga tidak memiliki slip gaji resmi, dengan keterangan sebagai berikut:',
                 'Demikian Surat Pernyataan Tidak Memiliki Slip Gaji ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
             ),
@@ -999,8 +1034,9 @@ return [
 
         'sktm_listrik_kuliah' => [
             'nama' => 'Surat Keterangan Tidak Mampu (Listrik / Kuliah)',
+            'kategori' => 'umum',
             'judul_surat' => 'SURAT KETERANGAN TIDAK MAMPU (LISTRIK / KULIAH)',
-            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '401 / ... / DS-SM / ' . $tahunWita,
             'ruang_materai' => true,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini tergolong keluarga kurang mampu untuk tujuan keringanan listrik atau keperluan kuliah:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Tidak Mampu (Listrik / Kuliah) ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.',
@@ -1025,7 +1061,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '401 / ... / DS-SM / ' . date('Y'),
+                '401 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini tergolong keluarga kurang mampu untuk tujuan keringanan listrik atau keperluan kuliah:',
                 'Demikian Surat Keterangan Tidak Mampu (Listrik / Kuliah) ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.'
             ),
@@ -1042,8 +1078,9 @@ return [
 
         'rumah_tidak_layak' => [
             'nama' => 'Surat Keterangan Rumah Tidak Layak Huni',
+            'kategori' => 'pertanahan',
             'judul_surat' => 'SURAT KETERANGAN RUMAH TIDAK LAYAK HUNI',
-            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '401 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa tempat tinggal warga tersebut di bawah ini termasuk kategori Rumah Tidak Layak Huni (RTLH):',
             'redaksi_penutup' => 'Demikian Surat Keterangan Rumah Tidak Layak Huni ini dibuat dengan sebenarnya untuk keperluan pengajuan bantuan perbaikan rumah sebagaimana mestinya.',
             'deskripsi' => 'Untuk keperluan pengajuan program bantuan perbaikan Rumah Tidak Layak Huni (RTLH).',
@@ -1057,7 +1094,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '401 / ... / DS-SM / ' . date('Y'),
+                '401 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa tempat tinggal warga tersebut di bawah ini termasuk kategori Rumah Tidak Layak Huni (RTLH):',
                 'Demikian Surat Keterangan Rumah Tidak Layak Huni ini dibuat dengan sebenarnya untuk keperluan pengajuan bantuan perbaikan rumah sebagaimana mestinya.'
             ),
@@ -1071,8 +1108,9 @@ return [
 
         'perubahan_pekerjaan' => [
             'nama' => 'Surat Keterangan Perubahan Pekerjaan',
+            'kategori' => 'kependudukan',
             'judul_surat' => 'SURAT KETERANGAN PERUBAHAN PEKERJAAN',
-            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '470 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini mengalami perubahan data pekerjaan:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Perubahan Pekerjaan ini dibuat dengan sebenarnya untuk keperluan pembaruan data KTP/KK di Dinas Dukcapil sebagaimana mestinya.',
             'deskripsi' => 'Pengantar pembaruan kolom pekerjaan pada KTP elektronik dan Kartu Keluarga.',
@@ -1093,7 +1131,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '470 / ... / DS-SM / ' . date('Y'),
+                '470 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini mengalami perubahan data pekerjaan:',
                 'Demikian Surat Keterangan Perubahan Pekerjaan ini dibuat dengan sebenarnya untuk keperluan pembaruan data KTP/KK di Dinas Dukcapil sebagaimana mestinya.'
             ),
@@ -1107,8 +1145,9 @@ return [
 
         'hilang_kk' => [
             'nama' => 'Surat Keterangan Hilang Kartu Keluarga (KK)',
+            'kategori' => 'kependudukan',
             'judul_surat' => 'SURAT KETERANGAN HILANG KARTU KELUARGA',
-            'format_nomor' => '471.1 / ... / DS-SM / ' . date('Y'),
+            'format_nomor' => '471.1 / ... / DS-SM / ' . $tahunWita,
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa Kartu Keluarga (KK) milik warga tersebut di bawah ini dilaporkan hilang:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Hilang Kartu Keluarga ini dibuat dengan sebenarnya untuk keperluan pengurusan penerbitan kembali Kartu Keluarga di Dinas Dukcapil sebagaimana mestinya.',
             'deskripsi' => 'Khusus keterangan kehilangan Kartu Keluarga (KK) untuk pengurusan penerbitan ulang KK di Dukcapil (bukan barang umum).',
@@ -1129,7 +1168,7 @@ return [
                 ],
             ]),
             'cetak_fields' => $cetakFieldsStandar(
-                '471.1 / ... / DS-SM / ' . date('Y'),
+                '471.1 / ... / DS-SM / ' . $tahunWita,
                 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa Kartu Keluarga (KK) milik warga tersebut di bawah ini dilaporkan hilang:',
                 'Demikian Surat Keterangan Hilang Kartu Keluarga ini dibuat dengan sebenarnya untuk keperluan pengurusan penerbitan kembali Kartu Keluarga di Dinas Dukcapil sebagaimana mestinya.'
             ),

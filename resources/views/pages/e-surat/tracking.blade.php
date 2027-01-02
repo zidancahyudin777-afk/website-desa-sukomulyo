@@ -2,6 +2,7 @@
 
 @section('title', 'Cek Status Permohonan Surat')
 @section('meta_description', 'Lacak status pengajuan surat keterangan administrasi warga Desa Sukomulyo menggunakan kode referensi E-Surat.')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 
@@ -15,7 +16,7 @@
         <div class="container py-2">
             <div class="konten-filter-bar">
                 <a href="{{ route('esurat.index') }}" class="konten-filter-chip">&larr; Ajukan Surat Baru</a>
-                <a href="#pencarian-surat" class="konten-filter-chip is-active">Cek Status Permohonan</a>
+                <a href="#pencarian-surat" class="konten-filter-chip is-active">Cek Kode Referensi</a>
                 @if (auth('warga')->check())
                     <a href="{{ route('warga.riwayat') }}" class="konten-filter-chip">Riwayat Saya &rarr;</a>
                 @endif
@@ -26,6 +27,15 @@
     <section id="pencarian-surat" class="home-section" aria-labelledby="lacak-surat-title">
         <div class="container">
             <div class="tracking-wrap">
+                <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Pilihan layanan E-Surat">
+                    <a href="{{ route('esurat.index') }}" class="btn btn-gov-outline btn-sm" role="tab" aria-selected="false">
+                        Ajukan Permohonan Surat
+                    </a>
+                    <a href="#pencarian-surat" class="btn btn-gov-primary btn-sm" role="tab" aria-selected="true">
+                        Cek Kode Referensi / Lacak Status
+                    </a>
+                </div>
+
                 <div class="layanan-form-panel mb-4 reveal">
                     <span class="home-eyebrow">Pencarian Permohonan</span>
                     <h2 id="lacak-surat-title" class="h4 font-editorial text-navy mb-3">Masukkan Kode Referensi Surat</h2>
@@ -43,12 +53,25 @@
 
                 @if ($hasil)
                     @php
-                        $statusBadge = match (strtolower($hasil['status'])) {
+                        $statusKode = $hasil['status_kode'] ?? 'menunggu';
+                        $statusBadge = match ($statusKode) {
                             'selesai' => 'badge-status--success',
-                            'sedang diproses' => 'badge-status--info',
+                            'diproses' => 'badge-status--info',
                             'ditolak' => 'badge-status--danger',
                             default => 'badge-status--warning',
                         };
+                        $tahapAktif = match ($statusKode) {
+                            'selesai' => 4,
+                            'diproses' => 3,
+                            'ditolak' => 2,
+                            default => 2,
+                        };
+                        $timelineSteps = [
+                            ['no' => 1, 'judul' => 'Permohonan Masuk', 'ket' => 'Permohonan tercatat di sistem'],
+                            ['no' => 2, 'judul' => 'Verifikasi Berkas', 'ket' => 'Pemeriksaan kelengkapan oleh petugas'],
+                            ['no' => 3, 'judul' => 'Diproses & Dicetak', 'ket' => 'Pembuatan dan penandatanganan surat'],
+                            ['no' => 4, 'judul' => 'Selesai & Siap Diambil', 'ket' => 'Surat siap diambil di Kantor Desa'],
+                        ];
                     @endphp
                     <div class="layanan-form-panel reveal">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 hairline-bottom">
@@ -64,26 +87,54 @@
                             <span class="badge-status {{ $statusBadge }}">{{ $hasil['status'] }}</span>
                         </div>
 
+                        <div class="mb-4 pb-3 hairline-bottom" aria-label="Timeline status permohonan">
+                            <span class="tracking-dl-label d-block mb-2">Timeline Status Permohonan</span>
+                            @if ($statusKode === 'ditolak')
+                                <div class="alert alert-danger small mb-3" role="status">
+                                    Permohonan tidak dapat dilanjutkan. Silakan periksa catatan petugas di bawah ini.
+                                </div>
+                            @endif
+                            <div class="row g-2">
+                                @foreach ($timelineSteps as $step)
+                                    @php
+                                        $isDone = $statusKode !== 'ditolak' && ($step['no'] < $tahapAktif || ($statusKode === 'selesai' && $step['no'] === 4));
+                                        $isCurrent = $step['no'] === $tahapAktif && $statusKode !== 'selesai';
+                                        $stepBorder = $isDone
+                                            ? 'border-success bg-success-subtle'
+                                            : ($isCurrent
+                                                ? ($statusKode === 'ditolak' ? 'border-danger bg-danger-subtle' : 'border-primary bg-light')
+                                                : 'border-secondary-subtle bg-white opacity-75');
+                                    @endphp
+                                    <div class="col-6 col-md-3">
+                                        <div class="p-2 rounded-2 border h-100 {{ $stepBorder }}">
+                                            <div class="small fw-bold text-navy">{{ $step['no'] }}. {{ $step['judul'] }}</div>
+                                            <div class="small text-muted-gov" style="font-size: 0.78rem;">{{ $step['ket'] }}</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
                         <div class="tracking-result-grid">
                             <div>
                                 <span class="tracking-dl-label">Jenis Surat</span>
                                 <p class="tracking-dl-value fw-semibold text-navy">{{ $hasil['jenis_surat'] }}</p>
                             </div>
                             <div>
-                                <span class="tracking-dl-label">Nama Pemohon</span>
-                                <p class="tracking-dl-value">{{ $hasil['nama_lengkap'] }}</p>
+                                <span class="tracking-dl-label">Pemohon (Tersamar)</span>
+                                <p class="tracking-dl-value">{{ $hasil['nama_tersamar'] }}</p>
                             </div>
                             <div>
-                                <span class="tracking-dl-label">Wilayah Dusun</span>
-                                <p class="tracking-dl-value">{{ $hasil['dusun'] }}</p>
+                                <span class="tracking-dl-label">Status</span>
+                                <p class="tracking-dl-value fw-semibold">{{ $hasil['status'] }}</p>
                             </div>
                             <div>
                                 <span class="tracking-dl-label">Waktu Pengajuan</span>
                                 <p class="tracking-dl-value">{{ $hasil['tanggal'] }}</p>
                             </div>
                             <div class="pt-2" style="grid-column: 1 / -1;">
-                                <span class="tracking-dl-label">Catatan Petugas</span>
-                                <p class="tracking-dl-value text-muted-gov">{{ $hasil['catatan'] }}</p>
+                                <span class="tracking-dl-label">Keterangan Status Publik</span>
+                                <p class="tracking-dl-value text-muted-gov">{{ $hasil['keterangan_publik'] }}</p>
                             </div>
                         </div>
                     </div>

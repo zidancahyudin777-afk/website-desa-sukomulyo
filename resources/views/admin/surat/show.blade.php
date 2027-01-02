@@ -128,11 +128,11 @@
                         @endforeach
                         <div>
                             <span class="tracking-dl-label">Waktu Pengajuan</span>
-                            <p class="tracking-dl-value text-muted-gov">{{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
+                            <p class="tracking-dl-value text-muted-gov">{{ $surat->created_at ? $surat->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
                         </div>
                         <div>
                             <span class="tracking-dl-label">Pembaruan Terakhir</span>
-                            <p class="tracking-dl-value text-muted-gov">{{ $surat->updated_at ? $surat->updated_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
+                            <p class="tracking-dl-value text-muted-gov">{{ $surat->updated_at ? $surat->updated_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
                         </div>
                     </div>
                 </div>

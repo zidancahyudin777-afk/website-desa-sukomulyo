@@ -62,7 +62,7 @@
                                     <tr>
                                         <td class="fw-semibold text-navy">{{ $surat->kode_referensi }}</td>
                                         <td>{{ $jenisSurat[$surat->jenis_surat]['nama'] ?? $surat->jenis_surat }}</td>
-                                        <td class="small text-muted-gov">{{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
+                                        <td class="small text-muted-gov">{{ $surat->created_at ? $surat->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
                                         <td><span class="badge-status {{ $badgeClass }}">{{ $statusSurat[$surat->status] ?? ucfirst($surat->status) }}</span></td>
                                         <td class="text-end">
                                             <a href="{{ route('warga.riwayat.surat', $surat->id) }}" class="btn btn-gov-outline btn-sm">Detail</a>
@@ -109,7 +109,7 @@
                                         <td class="fw-semibold text-navy">{{ $laporan->nomor_tiket }}</td>
                                         <td>{{ $laporan->judul_laporan }}</td>
                                         <td class="small">{{ $kategoriLaporan[$laporan->kategori_laporan] ?? $laporan->kategori_laporan }}</td>
-                                        <td class="small text-muted-gov">{{ $laporan->created_at ? $laporan->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
+                                        <td class="small text-muted-gov">{{ $laporan->created_at ? $laporan->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
                                         <td><span class="badge-status {{ $badgeClass }}">{{ $statusLaporan[$laporan->status] ?? ucfirst($laporan->status) }}</span></td>
                                         <td class="text-end">
                                             <a href="{{ route('warga.riwayat.laporan', $laporan->id) }}" class="btn btn-gov-outline btn-sm">Detail</a>

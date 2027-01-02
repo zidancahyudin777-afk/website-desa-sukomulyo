@@ -52,10 +52,33 @@ class SuratController extends Controller
             });
         }
 
+        $kategoriMap = config('surat.kategori', [
+            'umum' => 'Umum',
+            'kependudukan' => 'Kependudukan',
+            'pernikahan' => 'Pernikahan',
+            'pertanahan' => 'Pertanahan',
+            'lainnya' => 'Lainnya',
+        ]);
+        $jenisSuratPerKategori = [];
+        foreach ($kategoriMap as $kodeKategori => $labelKategori) {
+            $jenisSuratPerKategori[$kodeKategori] = [
+                'label' => $labelKategori,
+                'items' => [],
+            ];
+        }
+        foreach ($jenisSurat as $slug => $item) {
+            $kat = (string) ($item['kategori'] ?? 'lainnya');
+            if (! array_key_exists($kat, $jenisSuratPerKategori)) {
+                $kat = 'lainnya';
+            }
+            $jenisSuratPerKategori[$kat]['items'][$slug] = $item;
+        }
+
         return view('admin.surat.index', [
             'daftarSurat' => $query->paginate(15)->withQueryString(),
             'statusList' => self::STATUS_LIST,
             'jenisSurat' => $jenisSurat,
+            'jenisSuratPerKategori' => $jenisSuratPerKategori,
             'statusAktif' => $statusAktif,
             'jenisAktif' => $jenisAktif,
             'kataKunci' => $kataKunci,
@@ -142,7 +165,7 @@ class SuratController extends Controller
         $tanggalFormatted = '-';
         if (! empty($cetakValues['tanggal_surat'])) {
             try {
-                $tanggalFormatted = Carbon::parse($cetakValues['tanggal_surat'])->locale('id')->translatedFormat('d F Y');
+                $tanggalFormatted = Carbon::parse($cetakValues['tanggal_surat'], 'Asia/Makassar')->locale('id')->translatedFormat('d F Y');
             } catch (\Throwable) {
                 $tanggalFormatted = (string) $cetakValues['tanggal_surat'];
             }
@@ -185,19 +208,19 @@ class SuratController extends Controller
             if ($key === 'keperluan') {
                 $values[$key] = (string) ($surat->keperluan ?? '');
             } elseif ($key === 'tanggal_surat') {
-                $values[$key] = now()->format('Y-m-d');
+                $values[$key] = now('Asia/Makassar')->format('Y-m-d');
             } else {
                 $values[$key] = (string) ($field['default'] ?? '');
             }
         }
 
-        // Sinkronkan tahun pada format nomor surat contoh dengan tahun tanggal surat secara dinamis
-        $tahunSurat = now()->format('Y');
+        // Sinkronkan tahun pada format nomor surat contoh dengan tahun tanggal surat secara dinamis (WITA)
+        $tahunSurat = now('Asia/Makassar')->format('Y');
         if (! empty($values['tanggal_surat'])) {
             try {
-                $tahunSurat = Carbon::parse($values['tanggal_surat'])->format('Y');
+                $tahunSurat = Carbon::parse($values['tanggal_surat'], 'Asia/Makassar')->format('Y');
             } catch (\Throwable) {
-                $tahunSurat = now()->format('Y');
+                $tahunSurat = now('Asia/Makassar')->format('Y');
             }
         }
 

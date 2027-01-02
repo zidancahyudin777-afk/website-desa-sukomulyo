@@ -50,7 +50,7 @@ const DesaApp = {
     },
 
     /**
-     * Tombol salin kode referensi / nomor tiket dengan fallback execCommand.
+     * Tombol salin kode referensi / nomor tiket dengan fallback execCommand & prompt manual.
      */
     initCopyButtons() {
         const buttons = document.querySelectorAll('.js-copy-code');
@@ -64,11 +64,15 @@ const DesaApp = {
             textarea.style.opacity = '0';
             document.body.appendChild(textarea);
             textarea.select();
+            let ok = false;
             try {
-                document.execCommand('copy');
+                ok = document.execCommand('copy');
+            } catch {
+                ok = false;
             } finally {
                 document.body.removeChild(textarea);
             }
+            return ok;
         };
 
         buttons.forEach((btn) => {
@@ -77,17 +81,23 @@ const DesaApp = {
                 const defaultLabel = btn.getAttribute('data-copy-default') || 'Salin';
                 if (!text) return;
 
+                let copied = false;
                 try {
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         await navigator.clipboard.writeText(text);
+                        copied = true;
                     } else {
-                        copyFallback(text);
+                        copied = copyFallback(text);
                     }
                 } catch {
-                    copyFallback(text);
+                    copied = copyFallback(text);
                 }
 
-                btn.textContent = 'Tersalin';
+                if (!copied && typeof window.prompt === 'function') {
+                    window.prompt('Salin kode secara manual (Ctrl+C / tahan teks):', text);
+                }
+
+                btn.textContent = copied ? 'Tersalin' : 'Salin Manual';
                 window.setTimeout(() => {
                     btn.textContent = defaultLabel;
                 }, 2000);

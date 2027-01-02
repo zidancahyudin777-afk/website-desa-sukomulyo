@@ -15,7 +15,7 @@ class BersihkanDataWarga extends Command
     public function handle(): int
     {
         $hari = max(1, (int) $this->option('hari'));
-        $batas = now()->subDays($hari);
+        $batas = now('Asia/Makassar')->subDays($hari);
         $dryRun = (bool) $this->option('dry-run');
 
         $suratQuery = PermohonanSurat::query()
@@ -36,7 +36,7 @@ class BersihkanDataWarga extends Command
         $jumlahLapor = $laporQuery->count();
 
         if ($dryRun) {
-            $this->info("[DRY-RUN] Batas retensi: {$hari} hari (sebelum {$batas->format('Y-m-d H:i:s')}).");
+            $this->info("[DRY-RUN] Batas retensi: {$hari} hari (sebelum {$batas->format('Y-m-d H:i:s')} WITA).");
             $this->line("- Permohonan E-Surat yang akan dianonimkan: {$jumlahSurat}");
             $this->line("- Pengaduan E-Lapor yang akan dianonimkan: {$jumlahLapor}");
 

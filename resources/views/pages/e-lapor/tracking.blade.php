@@ -2,6 +2,7 @@
 
 @section('title', 'Lacak Tiket E-Lapor')
 @section('meta_description', 'Lacak status penanganan laporan atau aspirasi warga Desa Sukomulyo menggunakan nomor tiket E-Lapor.')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 
@@ -43,12 +44,23 @@
 
                 @if ($hasil)
                     @php
-                        $statusBadge = match (strtolower($hasil['status'])) {
+                        $statusKode = $hasil['status_kode'] ?? 'diterima';
+                        $statusBadge = match ($statusKode) {
                             'selesai' => 'badge-status--success',
-                            'sedang diproses' => 'badge-status--info',
+                            'diproses' => 'badge-status--info',
                             'ditolak' => 'badge-status--danger',
                             default => 'badge-status--warning',
                         };
+                        $tahapAktif = match ($statusKode) {
+                            'selesai' => 3,
+                            'diproses' => 2,
+                            default => 1,
+                        };
+                        $timelineLapor = [
+                            ['no' => 1, 'judul' => 'Laporan Diterima', 'ket' => 'Tiket tercatat di sistem'],
+                            ['no' => 2, 'judul' => 'Sedang Diproses', 'ket' => 'Peninjauan & tindak lanjut petugas'],
+                            ['no' => 3, 'judul' => 'Selesai', 'ket' => 'Penanganan laporan selesai'],
+                        ];
                     @endphp
                     <div class="layanan-form-panel reveal">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 hairline-bottom">
@@ -58,36 +70,56 @@
                                     <h3 class="h5 font-editorial text-navy mb-0">{{ $hasil['tiket'] }}</h3>
                                     <x-copy-code-button
                                         :code="$hasil['tiket']"
+                                        label="Salin Kode"
                                         aria-label="Salin nomor tiket {{ $hasil['tiket'] }}" />
                                 </div>
                             </div>
                             <span class="badge-status {{ $statusBadge }}">{{ $hasil['status'] }}</span>
                         </div>
 
+                        <div class="mb-4 pb-3 hairline-bottom" aria-label="Timeline status laporan">
+                            <span class="tracking-dl-label d-block mb-2">Timeline Status Laporan</span>
+                            <div class="row g-2">
+                                @foreach ($timelineLapor as $step)
+                                    @php
+                                        $isDone = $statusKode !== 'ditolak' && ($step['no'] < $tahapAktif || ($statusKode === 'selesai' && $step['no'] === 3));
+                                        $isCurrent = $step['no'] === $tahapAktif && $statusKode !== 'selesai';
+                                        $stepBorder = $isDone
+                                            ? 'border-success bg-success-subtle'
+                                            : ($isCurrent
+                                                ? ($statusKode === 'ditolak' ? 'border-danger bg-danger-subtle' : 'border-primary bg-light')
+                                                : 'border-secondary-subtle bg-white opacity-75');
+                                    @endphp
+                                    <div class="col-12 col-sm-4">
+                                        <div class="p-2 rounded-2 border h-100 {{ $stepBorder }}">
+                                            <div class="small fw-bold text-navy">{{ $step['no'] }}. {{ $step['judul'] }}</div>
+                                            <div class="small text-muted-gov" style="font-size: 0.78rem;">{{ $step['ket'] }}</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
                         <div class="tracking-result-grid">
                             <div>
-                                <span class="tracking-dl-label">Judul Laporan</span>
-                                <p class="tracking-dl-value fw-semibold text-navy">{{ $hasil['judul'] }}</p>
+                                <span class="tracking-dl-label">Kategori Laporan</span>
+                                <p class="tracking-dl-value fw-semibold text-navy">{{ $hasil['kategori'] }}</p>
                             </div>
                             <div>
-                                <span class="tracking-dl-label">Kategori</span>
-                                <p class="tracking-dl-value">{{ $hasil['kategori'] }}</p>
+                                <span class="tracking-dl-label">Pelapor (Tersamar)</span>
+                                <p class="tracking-dl-value">{{ $hasil['nama_tersamar'] }}</p>
                             </div>
                             <div>
-                                <span class="tracking-dl-label">Lokasi</span>
-                                <p class="tracking-dl-value">{{ $hasil['lokasi'] }}</p>
-                            </div>
-                            <div>
-                                <span class="tracking-dl-label">Pelapor</span>
-                                <p class="tracking-dl-value">{{ $hasil['pelapor'] }}</p>
+                                <span class="tracking-dl-label">Status</span>
+                                <p class="tracking-dl-value fw-semibold">{{ $hasil['status'] }}</p>
                             </div>
                             <div>
                                 <span class="tracking-dl-label">Tanggal Masuk</span>
                                 <p class="tracking-dl-value">{{ $hasil['tanggal'] }}</p>
                             </div>
                             <div class="pt-2" style="grid-column: 1 / -1;">
-                                <span class="tracking-dl-label">Tanggapan / Catatan Petugas</span>
-                                <p class="tracking-dl-value text-muted-gov">{{ $hasil['catatan'] }}</p>
+                                <span class="tracking-dl-label">Keterangan Status Publik</span>
+                                <p class="tracking-dl-value text-muted-gov">{{ $hasil['keterangan_publik'] }}</p>
                             </div>
                         </div>
                     </div>

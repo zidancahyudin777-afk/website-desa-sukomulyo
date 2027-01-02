@@ -15,7 +15,7 @@
         <div class="container py-2">
             <div class="konten-filter-bar">
                 <a href="#form-esurat" class="konten-filter-chip is-active">Ajukan Surat</a>
-                <a href="{{ route('layanan.status-permohonan') }}" class="konten-filter-chip">Cek Status Permohonan</a>
+                <a href="{{ route('layanan.status-permohonan') }}" class="konten-filter-chip">Cek Kode Referensi</a>
                 <a href="#daftar-persyaratan" class="konten-filter-chip">Jenis &amp; Persyaratan</a>
                 <a href="{{ route('elapor.index') }}" class="konten-filter-chip">Layanan E-Lapor &rarr;</a>
             </div>
@@ -40,32 +40,49 @@
                     $urlLacakSurat = route('layanan.status-permohonan', ['kode' => $sukses['kode']]);
                     $waUrlSurat = ! empty($adminWhatsapp)
                         ? 'https://wa.me/' . $adminWhatsapp . '?text=' . urlencode(
-                            "Halo Admin Desa Sukomulyo, saya telah mengajukan permohonan E-Surat.\n" .
+                            "Halo Admin Desa Sukomulyo, saya telah mengajukan E-Surat.\n" .
                             "Kode Referensi: {$sukses['kode']}\n" .
-                            "Jenis Surat: {$sukses['jenis_surat']}\n" .
                             "Lacak status: {$urlLacakSurat}"
                         )
                         : null;
                 @endphp
-                <div class="alert alert-success border rounded-2 p-4 mb-4" role="status">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                        <strong class="text-navy">Permohonan Surat Berhasil Dicatat</strong>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <span class="badge-status badge-status--info">Kode Referensi: {{ $sukses['kode'] }}</span>
+                <div class="alert alert-success border border-success rounded-3 p-4 mb-4 shadow-sm" role="status" aria-live="polite" id="esurat-success-box">
+                    <div class="text-center pb-3 mb-3 border-bottom border-success-subtle">
+                        <span class="badge-status badge-status--success mb-2">Pengajuan Diterima</span>
+                        <h2 class="h5 font-editorial text-navy mb-1">Permohonan Surat Berhasil Dicatat</h2>
+                        <p class="small text-muted-gov mb-3">
+                            <strong>Penting:</strong> Simpan atau catat kode referensi ini dengan baik. Apabila kode hilang, silakan hubungi atau datang langsung ke Kantor Desa Sukomulyo dengan membawa KTP asli.
+                        </p>
+                        <div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-2 px-4 py-3 rounded-2 bg-white border border-success-subtle">
+                            <span class="small text-muted-gov">Kode Referensi:</span>
+                            <strong class="fs-4 font-monospace text-navy" id="esurat-kode-besar">{{ $sukses['kode'] }}</strong>
                             <x-copy-code-button
                                 :code="$sukses['kode']"
+                                label="Salin Kode"
                                 aria-label="Salin kode referensi {{ $sukses['kode'] }}" />
                         </div>
                     </div>
-                    <p class="small mb-1">
+                    <p class="small text-center mb-1">
                         Jenis Surat: <strong>{{ $sukses['jenis_surat'] }}</strong> &bull; Pemohon: <strong>{{ $sukses['nama_lengkap'] }}</strong> ({{ $sukses['dusun'] }})
                     </p>
-                    <p class="small text-muted-gov mb-3">
-                        Waktu pengajuan: {{ $sukses['waktu'] }}. Simpan kode referensi di atas dan lanjutkan verifikasi berkas fisik di Kantor Desa Sukomulyo.
+                    <p class="small text-center text-muted-gov mb-3">
+                        Waktu pengajuan: {{ $sukses['waktu'] }}.
                     </p>
-                    <div class="d-flex flex-wrap align-items-center gap-2">
+                    @if (! empty($sukses['berkas_fisik']) && is_array($sukses['berkas_fisik']))
+                        <div class="p-3 rounded-2 bg-white border border-success-subtle mb-3 text-start" id="esurat-success-fisik">
+                            <div class="small fw-semibold text-navy mb-1">
+                                Berkas fisik yang wajib diserahkan atau ditunjukkan saat verifikasi dan pengambilan surat di Kantor Desa:
+                            </div>
+                            <ul class="small text-muted-gov mb-0 ps-3">
+                                @foreach ($sukses['berkas_fisik'] as $itemFisik)
+                                    <li>{{ $itemFisik }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
                         <a href="{{ $urlLacakSurat }}" class="btn btn-gov-primary btn-sm">
-                            Cek Status Permohonan &rarr;
+                            Lacak Status Permohonan &rarr;
                         </a>
                         @if ($waUrlSurat)
                             <a href="{{ $waUrlSurat }}" target="_blank" rel="noopener" class="btn btn-success btn-sm">
@@ -78,6 +95,15 @@
 
             <div class="row g-4 g-lg-5 align-items-start">
                 <div class="col-lg-7 reveal">
+                    <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Pilihan layanan E-Surat">
+                        <a href="#form-esurat" class="btn btn-gov-primary btn-sm" role="tab" aria-selected="true">
+                            Ajukan Permohonan Surat
+                        </a>
+                        <a href="{{ route('layanan.status-permohonan') }}" class="btn btn-gov-outline btn-sm" role="tab" aria-selected="false">
+                            Cek Kode Referensi / Lacak Status
+                        </a>
+                    </div>
+
                     <div class="layanan-form-panel">
                         <span class="home-eyebrow">Formulir Permohonan</span>
                         <h2 id="esurat-form-title" class="h4 font-editorial text-navy mb-4">Isi Data Pengajuan Surat</h2>
@@ -98,8 +124,14 @@
                                     <label for="jenis_surat" class="form-label fw-semibold small text-navy">Jenis Surat Keterangan <span class="text-danger">*</span></label>
                                     <select id="jenis_surat" name="jenis_surat" class="form-select @error('jenis_surat') is-invalid @enderror" required>
                                         <option value="">-- Pilih Jenis Surat --</option>
-                                        @foreach ($jenisSuratList as $kode => $item)
-                                            <option value="{{ $kode }}" @selected(old('jenis_surat') === $kode)>{{ $item['nama'] }}</option>
+                                        @foreach ($jenisSuratPerKategori as $grup)
+                                            @if (count($grup['items']) > 0)
+                                                <optgroup label="{{ $grup['label'] }}">
+                                                    @foreach ($grup['items'] as $kode => $item)
+                                                        <option value="{{ $kode }}" @selected(old('jenis_surat') === $kode)>{{ $item['nama'] }}</option>
+                                                    @endforeach
+                                                </optgroup>
+                                            @endif
                                         @endforeach
                                     </select>
                                     @error('jenis_surat')
@@ -107,8 +139,8 @@
                                     @enderror
                                 </div>
 
-                                {{-- Panel Syarat Berkas Dinamis --}}
-                                <div class="col-12 d-none" id="esurat-syarat-panel">
+                                {{-- Panel Syarat Berkas Ringkas (tampil pada layar mobile di bawah dropdown) --}}
+                                <div class="col-12 d-none d-lg-none" id="esurat-syarat-panel">
                                     <div class="p-3 rounded-2 border bg-light">
                                         <div class="small fw-semibold text-navy mb-1">Syarat &amp; Berkas untuk Jenis Surat Terpilih:</div>
                                         <ul class="small text-muted-gov mb-0 ps-3" id="esurat-syarat-list"></ul>
@@ -197,6 +229,16 @@
                                     <div class="row g-3" id="esurat-dynamic-files"></div>
                                 </div>
 
+                                {{-- Ringkasan Berkas Fisik Sebelum Submit --}}
+                                <div class="col-12 d-none" id="esurat-ringkasan-fisik">
+                                    <div class="p-3 rounded-2 border bg-light">
+                                        <div class="small fw-semibold text-navy mb-1">
+                                            Ringkasan Berkas Fisik (Diserahkan / Ditunjukkan saat Verifikasi &amp; Pengambilan di Kantor Desa):
+                                        </div>
+                                        <ul class="small text-muted-gov mb-0 ps-3" id="esurat-ringkasan-fisik-list"></ul>
+                                    </div>
+                                </div>
+
                                 <div class="col-12">
                                     <div class="form-check py-2">
                                         <input
@@ -227,21 +269,45 @@
                 </div>
 
                 <aside class="col-lg-5 reveal">
+                    <div class="layanan-sidebar-block" id="esurat-syarat-sidebar" aria-live="polite">
+                        <span class="home-eyebrow">Panel Syarat Berkas</span>
+                        <h3 class="h5 font-editorial text-navy mb-2" id="esurat-syarat-sidebar-title">Persyaratan Dokumen</h3>
+                        <p class="small text-muted-gov mb-0" id="esurat-syarat-sidebar-empty">
+                            Pilih jenis surat pada formulir di samping untuk melihat daftar berkas yang perlu diunggah secara digital dan berkas fisik yang wajib dibawa ke Kantor Desa.
+                        </p>
+                        <div class="d-none" id="esurat-syarat-sidebar-detail">
+                            <p class="small text-muted-gov mb-3" id="esurat-syarat-sidebar-desc"></p>
+                            <div class="mb-3">
+                                <div class="small fw-semibold text-navy mb-1">Berkas Diunggah Digital (JPG/PNG/PDF, maks. 2 MB):</div>
+                                <ul class="small text-muted-gov mb-0 ps-3" id="esurat-syarat-upload-list"></ul>
+                            </div>
+                            <div class="mb-2">
+                                <div class="small fw-semibold text-navy mb-1">Berkas Dibawa Fisik ke Kantor Desa:</div>
+                                <ul class="small text-muted-gov mb-0 ps-3" id="esurat-syarat-fisik-list"></ul>
+                            </div>
+                            <p class="small text-navy fw-semibold mt-3 mb-0 p-2 rounded-2 bg-light border d-none" id="esurat-syarat-sidebar-catatan"></p>
+                        </div>
+                    </div>
+
                     <div class="layanan-sidebar-block">
                         <span class="home-eyebrow">Alur Pelayanan</span>
-                        <h3 class="h5 font-editorial text-navy mb-3">Tahapan Pengajuan E-Surat</h3>
+                        <h3 class="h5 font-editorial text-navy mb-3">Alur Pengajuan E-Surat (4 Langkah)</h3>
                         <ol class="home-service-steps mb-0">
                             <li>
-                                <strong>Pilih Jenis Surat</strong>
-                                <span>Tentukan jenis surat pengantar atau keterangan yang dibutuhkan.</span>
+                                <strong>Isi Form dan Pilih Jenis Surat</strong>
+                                <span>Pilih kategori serta jenis surat yang dibutuhkan, lengkapi data pemohon, dan unggah berkas persyaratan.</span>
                             </li>
                             <li>
-                                <strong>Lengkapi Data Pemohon</strong>
-                                <span>Pastikan NIK, nomor telepon aktif, dan alamat dusun sesuai KTP/KK.</span>
+                                <strong>Kirim Pengajuan Digital</strong>
+                                <span>Kirim permohonan untuk mendapatkan kode referensi resmi sebagai bukti pendaftaran.</span>
                             </li>
                             <li>
-                                <strong>Verifikasi Berkas di Kantor Desa</strong>
-                                <span>Tunjukkan kode referensi serta dokumen KTP/KK asli kepada Kasi Pelayanan.</span>
+                                <strong>Verifikasi Berkas dan Pencetakan</strong>
+                                <span>Perangkat desa memverifikasi kelengkapan berkas, memproses, dan mencetak surat resmi.</span>
+                            </li>
+                            <li>
+                                <strong>Pengambilan Surat Fisik</strong>
+                                <span>Datang ke Kantor Desa Sukomulyo dengan membawa berkas asli (KTP, KK, dan dokumen pendukung) serta kode referensi.</span>
                             </li>
                         </ol>
                     </div>
@@ -268,21 +334,37 @@
                 eyebrow="Panduan Berkas"
                 title="Jenis Surat & Kelengkapan Persyaratan"
                 id="syarat-title"
-                desc="Siapkan dokumen pendukung berikut sebelum mengajukan permohonan surat." />
+                desc="Daftar lengkap 24 jenis surat dikelompokkan dalam 5 kategori. Siapkan dokumen pendukung berikut sebelum mengajukan permohonan." />
 
-            <div class="syarat-grid">
-                @foreach ($jenisSuratList as $i => $surat)
-                    <article class="syarat-item reveal" style="transition-delay: {{ min($i, 5) * 50 }}ms">
-                        <h3 class="syarat-item-title">{{ $surat['nama'] }}</h3>
-                        <p class="text-muted-gov mb-0">{{ $surat['deskripsi'] }}</p>
-                        <ul class="syarat-pills">
-                            @foreach ($surat['syarat'] as $syarat)
-                                <li>{{ $syarat }}</li>
-                            @endforeach
-                        </ul>
-                    </article>
-                @endforeach
+            <div class="mb-4">
+                <a href="#form-esurat" class="btn btn-gov-outline btn-sm">
+                    &larr; Kembali ke Formulir (Data Isian Tetap Tersimpan)
+                </a>
             </div>
+
+            @foreach ($jenisSuratPerKategori as $kodeKategori => $grup)
+                @if (count($grup['items']) > 0)
+                    <div class="mb-5" id="kategori-{{ $kodeKategori }}">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2 mb-3 hairline-bottom">
+                            <h3 class="h5 font-editorial text-navy mb-0">Kategori: {{ $grup['label'] }}</h3>
+                            <span class="badge-status badge-status--info">{{ count($grup['items']) }} Jenis Surat</span>
+                        </div>
+                        <div class="syarat-grid">
+                            @foreach ($grup['items'] as $surat)
+                                <article class="syarat-item reveal">
+                                    <h4 class="syarat-item-title">{{ $surat['nama'] }}</h4>
+                                    <p class="text-muted-gov mb-0">{{ $surat['deskripsi'] }}</p>
+                                    <ul class="syarat-pills">
+                                        @foreach ($surat['syarat'] as $syarat)
+                                            <li>{{ $syarat }}</li>
+                                        @endforeach
+                                    </ul>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            @endforeach
         </div>
     </section>
 
@@ -297,6 +379,15 @@ document.addEventListener('DOMContentLoaded', function () {
     const syaratPanel = document.getElementById('esurat-syarat-panel');
     const syaratList = document.getElementById('esurat-syarat-list');
     const catatanFormEl = document.getElementById('esurat-catatan-form');
+    const sidebarTitle = document.getElementById('esurat-syarat-sidebar-title');
+    const sidebarEmpty = document.getElementById('esurat-syarat-sidebar-empty');
+    const sidebarDetail = document.getElementById('esurat-syarat-sidebar-detail');
+    const sidebarDesc = document.getElementById('esurat-syarat-sidebar-desc');
+    const sidebarUploadList = document.getElementById('esurat-syarat-upload-list');
+    const sidebarFisikList = document.getElementById('esurat-syarat-fisik-list');
+    const sidebarCatatan = document.getElementById('esurat-syarat-sidebar-catatan');
+    const ringkasanFisikWrap = document.getElementById('esurat-ringkasan-fisik');
+    const ringkasanFisikList = document.getElementById('esurat-ringkasan-fisik-list');
     const dynamicWrap = document.getElementById('esurat-dynamic-wrap');
     const dynamicFields = document.getElementById('esurat-dynamic-fields');
     const dynamicFilesWrap = document.getElementById('esurat-dynamic-files-wrap');
@@ -319,12 +410,33 @@ document.addEventListener('DOMContentLoaded', function () {
         if (dynamicFiles) {
             dynamicFiles.innerHTML = '';
         }
+        if (sidebarUploadList) {
+            sidebarUploadList.innerHTML = '';
+        }
+        if (sidebarFisikList) {
+            sidebarFisikList.innerHTML = '';
+        }
+        if (ringkasanFisikList) {
+            ringkasanFisikList.innerHTML = '';
+        }
 
         if (!def) {
             syaratPanel.classList.add('d-none');
             dynamicWrap.classList.add('d-none');
             if (dynamicFilesWrap) {
                 dynamicFilesWrap.classList.add('d-none');
+            }
+            if (ringkasanFisikWrap) {
+                ringkasanFisikWrap.classList.add('d-none');
+            }
+            if (sidebarTitle) {
+                sidebarTitle.textContent = 'Persyaratan Dokumen';
+            }
+            if (sidebarEmpty) {
+                sidebarEmpty.classList.remove('d-none');
+            }
+            if (sidebarDetail) {
+                sidebarDetail.classList.add('d-none');
             }
             return;
         }
@@ -352,6 +464,50 @@ document.addEventListener('DOMContentLoaded', function () {
                 catatanFormEl.textContent = '';
                 catatanFormEl.classList.add('d-none');
             }
+        }
+
+        // Update Panel Syarat Berkas di samping form
+        if (sidebarTitle && sidebarEmpty && sidebarDetail) {
+            sidebarTitle.textContent = def.nama || 'Persyaratan Dokumen';
+            if (sidebarDesc) {
+                sidebarDesc.textContent = def.deskripsi || '';
+            }
+            if (sidebarUploadList) {
+                syaratItems.forEach(function (teks) {
+                    const li = document.createElement('li');
+                    li.textContent = teks;
+                    sidebarUploadList.appendChild(li);
+                });
+            }
+            if (sidebarFisikList) {
+                const fisikItems = (def.syarat && def.syarat.length > 0)
+                    ? def.syarat
+                    : ['KTP asli pemohon', 'Kartu Keluarga (KK) asli'];
+                fisikItems.forEach(function (teks) {
+                    const li = document.createElement('li');
+                    li.textContent = teks;
+                    sidebarFisikList.appendChild(li);
+                });
+                if (ringkasanFisikWrap && ringkasanFisikList) {
+                    fisikItems.forEach(function (teks) {
+                        const li = document.createElement('li');
+                        li.textContent = teks;
+                        ringkasanFisikList.appendChild(li);
+                    });
+                    ringkasanFisikWrap.classList.remove('d-none');
+                }
+            }
+            if (sidebarCatatan) {
+                if (def.catatan_form) {
+                    sidebarCatatan.textContent = def.catatan_form;
+                    sidebarCatatan.classList.remove('d-none');
+                } else {
+                    sidebarCatatan.textContent = '';
+                    sidebarCatatan.classList.add('d-none');
+                }
+            }
+            sidebarEmpty.classList.add('d-none');
+            sidebarDetail.classList.remove('d-none');
         }
 
         // Render input unggah berkas tambahan selain KTP & KK

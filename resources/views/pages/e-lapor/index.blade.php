@@ -40,25 +40,28 @@
                     $urlLacakTiket = route('elapor.tracking', ['tiket' => $tiket['tiket']]);
                     $waUrlLapor = ! empty($adminWhatsapp)
                         ? 'https://wa.me/' . $adminWhatsapp . '?text=' . urlencode(
-                            "Halo Admin Desa Sukomulyo, saya telah mengirim laporan E-Lapor.\n" .
+                            "Halo Admin Desa Sukomulyo, saya telah mengirim E-Lapor.\n" .
                             "Nomor Tiket: {$tiket['tiket']}\n" .
-                            "Kategori: {$tiket['kategori']}\n" .
                             "Lacak status: {$urlLacakTiket}"
                         )
                         : null;
                 @endphp
-                <div class="alert alert-success border rounded-2 p-4 mb-4" role="status">
+                <div class="alert alert-success border border-success rounded-3 p-4 mb-4 shadow-sm" role="status" aria-live="polite">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                         <strong class="text-navy">Laporan Berhasil Diterima</strong>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge-status badge-status--info">Nomor Tiket: {{ $tiket['tiket'] }}</span>
                             <x-copy-code-button
                                 :code="$tiket['tiket']"
+                                label="Salin Kode"
                                 aria-label="Salin nomor tiket {{ $tiket['tiket'] }}" />
                         </div>
                     </div>
-                    <p class="small mb-3">
+                    <p class="small mb-1">
                         Judul: <strong>{{ $tiket['judul'] }}</strong> ({{ $tiket['kategori'] }})
+                    </p>
+                    <p class="small text-muted-gov mb-3">
+                        <strong>Penting:</strong> Simpan nomor tiket ini dengan baik untuk melacak tindak lanjut. Apabila kode hilang, silakan hubungi Kantor Desa Sukomulyo.
                     </p>
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <a href="{{ $urlLacakTiket }}" class="btn btn-gov-primary btn-sm">
@@ -181,6 +184,21 @@
                 </div>
 
                 <aside class="col-lg-5 reveal">
+                    <div class="layanan-sidebar-block" id="lacak-tiket-cepat">
+                        <span class="home-eyebrow">Pantau Pengaduan</span>
+                        <h3 class="h5 font-editorial text-navy mb-2">Lacak Tiket Laporan Pengaduan</h3>
+                        <p class="small text-muted-gov mb-3">
+                            Sudah pernah mengirim laporan? Masukkan nomor tiket Anda untuk memantau status verifikasi dan tanggapan perangkat desa.
+                        </p>
+                        <form action="{{ route('elapor.tracking') }}" method="GET" class="d-grid gap-2">
+                            <label for="tiket_cepat" class="form-label fw-semibold small text-navy mb-0">Nomor Tiket Laporan</label>
+                            <input type="text" id="tiket_cepat" name="tiket" class="form-control" placeholder="Contoh: LPR-20270102-ABCD1234" required>
+                            <button type="submit" class="btn btn-gov-primary w-100 mt-1">
+                                Lacak Tiket Laporan
+                            </button>
+                        </form>
+                    </div>
+
                     <div class="layanan-sidebar-block">
                         <span class="home-eyebrow">Mekanisme Penanganan</span>
                         <h3 class="h5 font-editorial text-navy mb-3">Alur Tindak Lanjut E-Lapor</h3>

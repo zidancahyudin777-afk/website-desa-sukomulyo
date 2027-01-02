@@ -71,7 +71,10 @@ class LayananPotensiTest extends TestCase
         $this->get('/layanan/e-lapor/lacak?tiket=' . $tiket)
             ->assertOk()
             ->assertSee($tiket)
-            ->assertSee('Lampu jalan padam di simpang dusun');
+            ->assertSee('Infrastruktur &amp; Jalan Lingkungan', false)
+            ->assertSee('W**** S*** M****')
+            ->assertDontSee('Lampu jalan padam di simpang dusun')
+            ->assertDontSee('081234567890');
 
         $this->get('/layanan/e-lapor/lacak?tiket=DEMO-LPR-001')
             ->assertOk()

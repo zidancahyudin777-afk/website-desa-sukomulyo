@@ -59,7 +59,7 @@
                                 $badgeClass = str_starts_with($log->aksi, 'update_') ? 'badge-status--info' : 'badge-status--warning';
                             @endphp
                             <tr>
-                                <td class="small text-muted-gov">{{ $log->created_at ? $log->created_at->format('d/m/Y H:i:s') . ' WITA' : '-' }}</td>
+                                <td class="small text-muted-gov">{{ $log->created_at ? $log->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i:s') . ' WITA' : '-' }}</td>
                                 <td class="fw-semibold text-navy">{{ $log->user?->name ?? 'Sistem' }}</td>
                                 <td><span class="badge-status {{ $badgeClass }}">{{ $aksiList[$log->aksi] ?? ucwords(str_replace('_', ' ', (string) $log->aksi)) }}</span></td>
                                 <td class="small text-muted-gov">{{ $log->ringkasan ?? '-' }}</td>

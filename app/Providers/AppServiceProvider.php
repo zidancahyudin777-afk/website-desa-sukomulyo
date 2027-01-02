@@ -42,7 +42,22 @@ class AppServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('tracking', function (Request $request) {
-            return Limit::perMinute(30)->by($request->ip());
+            $kode = strtoupper(preg_replace('/[^A-Z0-9\-]/', '', trim((string) ($request->query('kode') ?: $request->query('tiket') ?: ''))) ?? '');
+            $pesan429 = static fn () => response(
+                'Terlalu banyak percobaan pelacakan. Mohon tunggu 1 menit sebelum mencoba kembali.',
+                429,
+                ['Content-Type' => 'text/plain; charset=UTF-8']
+            );
+
+            $limits = [
+                Limit::perMinute(15)->by('track-ip:' . $request->ip())->response($pesan429),
+            ];
+
+            if ($kode !== '') {
+                $limits[] = Limit::perMinute(5)->by('track-code:' . $request->ip() . '|' . $kode)->response($pesan429);
+            }
+
+            return $limits;
         });
 
         RateLimiter::for('admin-login', function (Request $request) {

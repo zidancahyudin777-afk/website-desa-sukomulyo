@@ -75,11 +75,11 @@
                         </div>
                         <div>
                             <span class="tracking-dl-label">Waktu Laporan</span>
-                            <p class="tracking-dl-value text-muted-gov">{{ $pengaduan->created_at ? $pengaduan->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
+                            <p class="tracking-dl-value text-muted-gov">{{ $pengaduan->created_at ? $pengaduan->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
                         </div>
                         <div>
                             <span class="tracking-dl-label">Pembaruan Terakhir</span>
-                            <p class="tracking-dl-value text-muted-gov">{{ $pengaduan->updated_at ? $pengaduan->updated_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
+                            <p class="tracking-dl-value text-muted-gov">{{ $pengaduan->updated_at ? $pengaduan->updated_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
                         </div>
                     </div>
                 </div>

@@ -56,7 +56,27 @@ class LayananController extends Controller
 
     private function kodeAcak(string $prefix): string
     {
-        return $prefix . '-' . now()->format('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
+        return $prefix . '-' . now('Asia/Makassar')->format('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
+    }
+
+    private function samarNama(?string $nama): string
+    {
+        $bersih = trim((string) $nama);
+        if ($bersih === '' || strcasecmp($bersih, 'Warga (Anonim)') === 0) {
+            return 'Warga (Tersamar)';
+        }
+
+        $bagian = preg_split('/\s+/u', $bersih) ?: [];
+        $tersamar = array_map(static function (string $kata): string {
+            $panjang = mb_strlen($kata, 'UTF-8');
+            if ($panjang <= 1) {
+                return $kata . '***';
+            }
+
+            return mb_substr($kata, 0, 1, 'UTF-8') . str_repeat('*', max(2, $panjang - 1));
+        }, $bagian);
+
+        return implode(' ', $tersamar);
     }
 
     private function hashNilai(string $value): string
@@ -67,6 +87,41 @@ class LayananController extends Controller
     private function jenisSuratConfig(): array
     {
         return config('surat.jenis', self::JENIS_SURAT);
+    }
+
+    /**
+     * Kelompokkan daftar jenis surat berdasarkan 5 kategori utama.
+     * Surat dengan kategori tidak dikenal otomatis masuk ke 'lainnya'.
+     *
+     * @return array<string, array{label: string, items: array<string, array<string, mixed>>}>
+     */
+    private function jenisSuratPerKategori(): array
+    {
+        $kategoriMap = config('surat.kategori', [
+            'umum' => 'Umum',
+            'kependudukan' => 'Kependudukan',
+            'pernikahan' => 'Pernikahan',
+            'pertanahan' => 'Pertanahan',
+            'lainnya' => 'Lainnya',
+        ]);
+
+        $grouped = [];
+        foreach ($kategoriMap as $kodeKategori => $labelKategori) {
+            $grouped[$kodeKategori] = [
+                'label' => $labelKategori,
+                'items' => [],
+            ];
+        }
+
+        foreach ($this->jenisSuratConfig() as $slug => $item) {
+            $kat = (string) ($item['kategori'] ?? 'lainnya');
+            if (! array_key_exists($kat, $grouped)) {
+                $kat = 'lainnya';
+            }
+            $grouped[$kat]['items'][$slug] = $item;
+        }
+
+        return $grouped;
     }
 
     private function simpanBerkasPrivat(UploadedFile $file, string $folder): string
@@ -109,6 +164,7 @@ class LayananController extends Controller
     {
         return view('pages.e-surat.index', [
             'jenisSuratList' => $this->jenisSuratConfig(),
+            'jenisSuratPerKategori' => $this->jenisSuratPerKategori(),
             'adminWhatsapp' => $this->adminWhatsappNumber(),
         ]);
     }
@@ -289,7 +345,7 @@ class LayananController extends Controller
                 'data_tambahan' => $dataTambahan !== [] ? $dataTambahan : null,
                 'status' => 'menunggu',
                 'ip_hash' => $this->hashNilai((string) $request->ip()),
-                'persetujuan_pada' => now(),
+                'persetujuan_pada' => now('Asia/Makassar'),
             ]);
         } catch (\Throwable $e) {
             foreach ($savedPaths as $orphanPath) {
@@ -305,7 +361,8 @@ class LayananController extends Controller
                 'jenis_surat' => $jenisConfig[$permohonan->jenis_surat]['nama'] ?? $permohonan->jenis_surat,
                 'nama_lengkap' => $permohonan->nama_lengkap,
                 'dusun' => $permohonan->dusun,
-                'waktu' => ($permohonan->created_at?->format('d/m/Y H:i') ?? now()->format('d/m/Y H:i')) . ' WITA',
+                'berkas_fisik' => $definisi['syarat'] ?? ['KTP asli pemohon', 'Kartu Keluarga (KK) asli'],
+                'waktu' => ($permohonan->created_at?->timezone('Asia/Makassar')->format('d/m/Y H:i') ?? now('Asia/Makassar')->format('d/m/Y H:i')) . ' WITA',
             ]);
     }
 
@@ -326,27 +383,35 @@ class LayananController extends Controller
                     'selesai' => 'Selesai',
                     'ditolak' => 'Ditolak',
                 ];
+                $keteranganPublik = [
+                    'menunggu' => 'Permohonan telah tercatat di sistem dan menunggu verifikasi berkas oleh perangkat desa.',
+                    'diproses' => 'Permohonan sedang dalam tahap verifikasi berkas dan pencetakan oleh perangkat desa.',
+                    'selesai' => 'Surat telah selesai diproses dan siap diambil di Kantor Desa Sukomulyo dengan membawa berkas asli.',
+                    'ditolak' => 'Permohonan belum dapat diproses. Silakan hubungi Kantor Desa Sukomulyo untuk informasi lebih lanjut.',
+                ];
 
                 $jenisConfig = $this->jenisSuratConfig();
                 $hasil = [
                     'kode' => $record->kode_referensi,
                     'jenis_surat' => $jenisConfig[$record->jenis_surat]['nama'] ?? $record->jenis_surat,
-                    'nama_lengkap' => $record->nama_lengkap,
-                    'dusun' => $record->dusun,
+                    'nama_tersamar' => $this->samarNama($record->nama_lengkap),
+                    'status_kode' => $record->status,
                     'status' => $statusLabels[$record->status] ?? ucfirst($record->status),
-                    'tanggal' => $record->created_at ? $record->created_at->format('d/m/Y H:i') . ' WITA' : '-',
-                    'catatan' => $record->catatan_petugas ?: 'Permohonan telah tercatat di sistem dan menunggu verifikasi berkas oleh perangkat desa.',
+                    'tanggal' => $record->created_at ? $record->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-',
+                    'keterangan_publik' => $keteranganPublik[$record->status] ?? $keteranganPublik['menunggu'],
                 ];
             } else {
                 $tidakDitemukan = true;
             }
         }
 
-        return view('pages.e-surat.tracking', [
-            'kodeInput' => $kodeInput,
-            'hasil' => $hasil,
-            'tidakDitemukan' => $tidakDitemukan,
-        ]);
+        return response()
+            ->view('pages.e-surat.tracking', [
+                'kodeInput' => $kodeInput,
+                'hasil' => $hasil,
+                'tidakDitemukan' => $tidakDitemukan,
+            ])
+            ->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     public function elapor()
@@ -413,7 +478,7 @@ class LayananController extends Controller
             'kontak_encrypted' => $this->bersihkanTeks($validated['kontak_pelapor']),
             'status' => 'diterima',
             'ip_hash' => $this->hashNilai((string) $request->ip()),
-            'persetujuan_pada' => now(),
+            'persetujuan_pada' => now('Asia/Makassar'),
         ]);
 
         return redirect()
@@ -422,6 +487,7 @@ class LayananController extends Controller
                 'tiket' => $laporan->nomor_tiket,
                 'judul' => $laporan->judul_laporan,
                 'kategori' => self::KATEGORI_LAPORAN[$laporan->kategori_laporan],
+                'waktu' => ($laporan->created_at?->timezone('Asia/Makassar')->format('d/m/Y H:i') ?? now('Asia/Makassar')->format('d/m/Y H:i')) . ' WITA',
             ]);
     }
 
@@ -442,26 +508,33 @@ class LayananController extends Controller
                     'selesai' => 'Selesai',
                     'ditolak' => 'Ditolak',
                 ];
+                $keteranganPublik = [
+                    'diterima' => 'Laporan telah diterima sistem dan menunggu peninjauan perangkat desa.',
+                    'diproses' => 'Laporan sedang ditindaklanjuti oleh perangkat desa terkait.',
+                    'selesai' => 'Penanganan laporan telah selesai. Terima kasih atas partisipasi Anda.',
+                    'ditolak' => 'Laporan belum dapat ditindaklanjuti. Silakan hubungi Kantor Desa Sukomulyo untuk konfirmasi.',
+                ];
 
                 $hasil = [
                     'tiket' => $record->nomor_tiket,
-                    'judul' => $record->judul_laporan,
                     'kategori' => self::KATEGORI_LAPORAN[$record->kategori_laporan] ?? $record->kategori_laporan,
-                    'lokasi' => $record->lokasi,
-                    'pelapor' => $record->nama_pelapor,
+                    'nama_tersamar' => $this->samarNama($record->nama_pelapor),
+                    'status_kode' => $record->status,
                     'status' => $statusLabels[$record->status] ?? ucfirst($record->status),
-                    'tanggal' => $record->created_at ? $record->created_at->format('d/m/Y H:i') . ' WITA' : '-',
-                    'catatan' => $record->tanggapan_admin ?: 'Laporan telah tersimpan di sistem dan menunggu peninjauan perangkat desa.',
+                    'tanggal' => $record->created_at ? $record->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-',
+                    'keterangan_publik' => $keteranganPublik[$record->status] ?? $keteranganPublik['diterima'],
                 ];
             } else {
                 $tidakDitemukan = true;
             }
         }
 
-        return view('pages.e-lapor.tracking', [
-            'kodeInput' => $kodeInput,
-            'hasil' => $hasil,
-            'tidakDitemukan' => $tidakDitemukan,
-        ]);
+        return response()
+            ->view('pages.e-lapor.tracking', [
+                'kodeInput' => $kodeInput,
+                'hasil' => $hasil,
+                'tidakDitemukan' => $tidakDitemukan,
+            ])
+            ->header('X-Robots-Tag', 'noindex, nofollow');
     }
 }

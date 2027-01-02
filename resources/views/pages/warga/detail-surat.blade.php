@@ -56,7 +56,7 @@
                         </div>
                         <div>
                             <span class="tracking-dl-label">Waktu Pengajuan</span>
-                            <p class="tracking-dl-value">{{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
+                            <p class="tracking-dl-value">{{ $surat->created_at ? $surat->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
                         </div>
                         <div style="grid-column: 1 / -1;">
                             <span class="tracking-dl-label">Alamat</span>

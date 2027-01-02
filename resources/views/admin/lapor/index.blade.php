@@ -81,7 +81,7 @@
                                     <div class="small text-muted-gov">{{ $lapor->judul_laporan }}</div>
                                 </td>
                                 <td class="small">{{ $kategoriLaporan[$lapor->kategori_laporan] ?? $lapor->kategori_laporan }}</td>
-                                <td class="small text-muted-gov">{{ $lapor->created_at ? $lapor->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
+                                <td class="small text-muted-gov">{{ $lapor->created_at ? $lapor->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
                                 <td>
                                     <span class="badge-status {{ $badgeClass }}">{{ $statusList[$lapor->status] ?? ucfirst($lapor->status) }}</span>
                                 </td>

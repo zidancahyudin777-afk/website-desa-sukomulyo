@@ -24,8 +24,14 @@
                     <label for="filter_jenis" class="form-label fw-semibold small text-navy mb-1">Jenis Surat</label>
                     <select name="jenis" id="filter_jenis" class="form-select">
                         <option value="">Semua Jenis</option>
-                        @foreach ($jenisSurat as $slug => $item)
-                            <option value="{{ $slug }}" @selected(($jenisAktif ?? '') === $slug)>{{ $item['nama'] }}</option>
+                        @foreach ($jenisSuratPerKategori as $grup)
+                            @if (count($grup['items']) > 0)
+                                <optgroup label="{{ $grup['label'] }}">
+                                    @foreach ($grup['items'] as $slug => $item)
+                                        <option value="{{ $slug }}" @selected(($jenisAktif ?? '') === $slug)>{{ $item['nama'] }}</option>
+                                    @endforeach
+                                </optgroup>
+                            @endif
                         @endforeach
                         <option value="lainnya" @selected(($jenisAktif ?? '') === 'lainnya')>Lainnya / Data Lama</option>
                     </select>
@@ -82,7 +88,7 @@
                                     <div class="small text-muted-gov">{{ $surat->dusun }}</div>
                                 </td>
                                 <td>{{ $jenisSurat[$surat->jenis_surat]['nama'] ?? $surat->jenis_surat }}</td>
-                                <td class="small text-muted-gov">{{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
+                                <td class="small text-muted-gov">{{ $surat->created_at ? $surat->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</td>
                                 <td>
                                     <span class="badge-status {{ $badgeClass }}">{{ $statusList[$surat->status] ?? ucfirst($surat->status) }}</span>
                                 </td>

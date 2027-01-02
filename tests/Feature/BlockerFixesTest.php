@@ -45,10 +45,13 @@ class BlockerFixesTest extends TestCase
 
         $this->get(route('layanan.status-permohonan', ['kode' => 'SRT-20261228-DUMMY001']))
             ->assertOk()
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
             ->assertSee('SRT-20261228-DUMMY001')
-            ->assertSee('Budi Santoso')
+            ->assertSee('B*** S******')
             ->assertSee('Sedang Diproses')
-            ->assertSee('Berkas sedang diverifikasi Kasi Pelayanan.')
+            ->assertDontSee('Budi Santoso')
+            ->assertDontSee('Berkas sedang diverifikasi Kasi Pelayanan.')
             ->assertDontSee('6409010101900001')
             ->assertDontSee('081234567890');
 

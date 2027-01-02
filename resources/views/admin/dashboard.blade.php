@@ -125,7 +125,7 @@
                                 <td class="fw-semibold text-navy">{{ $surat->kode_referensi }}</td>
                                 <td>
                                     <div class="fw-semibold">{{ $surat->nama_lengkap }}</div>
-                                    <div class="small text-muted-gov">{{ $surat->dusun }} &bull; {{ $surat->created_at ? $surat->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</div>
+                                    <div class="small text-muted-gov">{{ $surat->dusun }} &bull; {{ $surat->created_at ? $surat->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</div>
                                 </td>
                                 <td>{{ $jenisSurat[$surat->jenis_surat]['nama'] ?? $surat->jenis_surat }}</td>
                                 <td><span class="badge-status {{ $badgeClass }}">{{ ucfirst($surat->status) }}</span></td>

@@ -55,13 +55,33 @@
         @if ($daftarJenisSurat->isNotEmpty())
             @php
                 $totalJenisSurat = $daftarJenisSurat->count();
-                $jenisUnggulan = $daftarJenisSurat->take(5);
+                $kategoriMap = config('surat.kategori', [
+                    'umum' => 'Umum',
+                    'kependudukan' => 'Kependudukan',
+                    'pernikahan' => 'Pernikahan',
+                    'pertanahan' => 'Pertanahan',
+                    'lainnya' => 'Lainnya',
+                ]);
+                $ringkasPerKategori = [];
+                foreach ($kategoriMap as $kodeKategori => $labelKategori) {
+                    $ringkasPerKategori[$kodeKategori] = [
+                        'label' => $labelKategori,
+                        'items' => [],
+                    ];
+                }
+                foreach ($daftarJenisSurat as $itemSurat) {
+                    $kat = (string) ($itemSurat['kategori'] ?? 'lainnya');
+                    if (! array_key_exists($kat, $ringkasPerKategori)) {
+                        $kat = 'lainnya';
+                    }
+                    $ringkasPerKategori[$kat]['items'][] = $itemSurat['nama'];
+                }
             @endphp
             <div class="home-syarat-panel mt-4 reveal">
                 <div class="home-syarat-panel-head">
                     <div>
                         <h3 class="home-syarat-panel-title">Jenis Surat &amp; Syarat Berkas Utama</h3>
-                        <p class="small text-muted-gov mb-0 mt-1">{{ $totalJenisSurat }} jenis surat tersedia secara daring.</p>
+                        <p class="small text-muted-gov mb-0 mt-1">{{ $totalJenisSurat }} jenis surat tersedia secara daring. Dikelompokkan dalam {{ count($ringkasPerKategori) }} kategori.</p>
                     </div>
                     <a href="{{ $link('esurat.index', '#layanan-publik') }}#daftar-persyaratan" class="home-text-link">
                         <span>Lihat semua jenis surat dan persyaratan</span>
@@ -69,18 +89,17 @@
                     </a>
                 </div>
                 <div class="home-syarat-list">
-                    @foreach ($jenisUnggulan as $itemSurat)
+                    @foreach ($ringkasPerKategori as $grup)
                         @php
-                            $syaratRingkas = collect($itemSurat['syarat_berkas'] ?? [])
-                                ->pluck('label')
-                                ->filter()
-                                ->implode(', ');
+                            $jumlah = count($grup['items']);
+                            $contoh = implode(', ', array_slice($grup['items'], 0, 3));
+                            if ($jumlah > 3) {
+                                $contoh .= ', dan ' . ($jumlah - 3) . ' lainnya';
+                            }
                         @endphp
                         <div class="home-syarat-row">
-                            <span class="home-syarat-name">{{ $itemSurat['nama'] }}</span>
-                            @if ($syaratRingkas !== '')
-                                <span class="home-syarat-docs">Syarat: {{ $syaratRingkas }}</span>
-                            @endif
+                            <span class="home-syarat-name">{{ $grup['label'] }} ({{ $jumlah }} jenis)</span>
+                            <span class="home-syarat-docs">{{ $contoh }}</span>
                         </div>
                     @endforeach
                 </div>

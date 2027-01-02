@@ -51,7 +51,7 @@
                         </div>
                         <div>
                             <span class="tracking-dl-label">Waktu Laporan</span>
-                            <p class="tracking-dl-value">{{ $laporan->created_at ? $laporan->created_at->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
+                            <p class="tracking-dl-value">{{ $laporan->created_at ? $laporan->created_at->timezone('Asia/Makassar')->format('d/m/Y H:i') . ' WITA' : '-' }}</p>
                         </div>
                         <div style="grid-column: 1 / -1;">
                             <span class="tracking-dl-label">Lokasi Kejadian</span>

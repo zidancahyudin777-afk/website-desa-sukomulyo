@@ -9,6 +9,9 @@
     <meta name="description" content="@yield('meta_description', 'Portal Web Terpadu Pemerintah Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur. Informasi publik, layanan E-Surat, dan E-Lapor.')">
     <meta name="keywords" content="@yield('meta_keywords', 'Desa Sukomulyo, Kecamatan Sepaku, Penajam Paser Utara, Kalimantan Timur, Pemerintah Desa, E-Surat, E-Lapor')">
     <meta name="author" content="Pemerintah Desa Sukomulyo">
+    @hasSection('meta_robots')
+        <meta name="robots" content="@yield('meta_robots')">
+    @endif
 
     {{-- Open Graph Dasar --}}
     <meta property="og:locale" content="id_ID">
