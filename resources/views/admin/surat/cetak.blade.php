@@ -186,6 +186,15 @@
             text-decoration: underline;
         }
 
+        .materai-box {
+            display: inline-block;
+            border: 1px dashed #64748b;
+            padding: 4px 10px;
+            font-size: 8.5pt;
+            color: #475569;
+            font-style: normal;
+        }
+
         @media print {
             body {
                 background: #ffffff;
@@ -291,7 +300,13 @@
             <div class="ttd-box">
                 <div>Sukomulyo, {{ $tanggalFormatted }}</div>
                 <div>{{ $cetakValues['jabatan_penandatangan'] ?? 'Kepala Desa Sukomulyo' }}</div>
-                <div class="ttd-space">(Tanda Tangan &amp; Stempel)</div>
+                <div class="ttd-space">
+                    @if (! empty($cetakMeta['ruang_materai']))
+                        <span class="materai-box">Materai jika diperlukan</span>
+                    @else
+                        (Tanda Tangan &amp; Stempel)
+                    @endif
+                </div>
                 <div class="ttd-nama">{{ $cetakValues['nama_penandatangan'] ?? 'Mustain B., S.Pd.I' }}</div>
             </div>
         </div>

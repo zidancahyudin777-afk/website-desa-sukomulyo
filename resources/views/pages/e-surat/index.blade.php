@@ -112,6 +112,7 @@
                                     <div class="p-3 rounded-2 border bg-light">
                                         <div class="small fw-semibold text-navy mb-1">Syarat &amp; Berkas untuk Jenis Surat Terpilih:</div>
                                         <ul class="small text-muted-gov mb-0 ps-3" id="esurat-syarat-list"></ul>
+                                        <p class="small text-navy fw-semibold mt-2 mb-0 d-none" id="esurat-catatan-form"></p>
                                     </div>
                                 </div>
 
@@ -295,6 +296,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const selectJenis = document.getElementById('jenis_surat');
     const syaratPanel = document.getElementById('esurat-syarat-panel');
     const syaratList = document.getElementById('esurat-syarat-list');
+    const catatanFormEl = document.getElementById('esurat-catatan-form');
     const dynamicWrap = document.getElementById('esurat-dynamic-wrap');
     const dynamicFields = document.getElementById('esurat-dynamic-fields');
     const dynamicFilesWrap = document.getElementById('esurat-dynamic-files-wrap');
@@ -340,6 +342,16 @@ document.addEventListener('DOMContentLoaded', function () {
             syaratPanel.classList.remove('d-none');
         } else {
             syaratPanel.classList.add('d-none');
+        }
+
+        if (catatanFormEl) {
+            if (def.catatan_form) {
+                catatanFormEl.textContent = def.catatan_form;
+                catatanFormEl.classList.remove('d-none');
+            } else {
+                catatanFormEl.textContent = '';
+                catatanFormEl.classList.add('d-none');
+            }
         }
 
         // Render input unggah berkas tambahan selain KTP & KK

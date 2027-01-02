@@ -72,8 +72,8 @@ class AdminController extends Controller
     public function dashboard()
     {
         return view('admin.dashboard', [
-            'daftarSurat' => PermohonanSurat::latest()->take(5)->get(),
-            'daftarPengaduan' => PengaduanWarga::latest()->take(5)->get(),
+            'daftarSurat' => PermohonanSurat::latest('created_at')->orderByDesc('id')->take(5)->get(),
+            'daftarPengaduan' => PengaduanWarga::latest('created_at')->orderByDesc('id')->take(5)->get(),
             'jenisSurat' => config('surat.jenis', LayananController::JENIS_SURAT),
             'kategoriLaporan' => LayananController::KATEGORI_LAPORAN,
             'statistik' => [

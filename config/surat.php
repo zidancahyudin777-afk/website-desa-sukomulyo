@@ -155,6 +155,7 @@ return [
         'sktm_rt' => 'Surat Keterangan Tidak Mampu dari RT/RW',
         'surat_kehilangan_polisi' => 'Surat Kehilangan dari Kepolisian',
         'surat_lahir_bidan' => 'Surat Keterangan Lahir dari RS/Bidan',
+        'materai' => 'Foto Materai Rp10.000 (Opsional, dibawa saat penandatanganan/pengambilan bila diminta instansi tujuan)',
     ],
 
     /*
@@ -514,7 +515,7 @@ return [
             'format_nomor' => '331 / ... / DS-SM / ' . date('Y'),
             'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini telah melaporkan kehilangan barang/dokumen:',
             'redaksi_penutup' => 'Demikian Surat Keterangan Kehilangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
-            'deskripsi' => 'Untuk pengurusan penggantian dokumen atau keterangan resmi kehilangan barang dengan surat kehilangan kepolisian.',
+            'deskripsi' => 'Khusus keterangan kehilangan barang atau dokumen umum dengan surat kehilangan kepolisian (untuk kehilangan KK gunakan Surat Keterangan Hilang Kartu Keluarga).',
             'fields' => array_merge($fieldsPemohonUmum(true), [
                 [
                     'nama' => 'barang_hilang',
@@ -703,6 +704,440 @@ return [
                 'Surat Pengantar RT/RW',
                 'Fotokopi / foto Kartu Keluarga (KK)',
                 'Fotokopi / foto KTP pemohon',
+            ],
+        ],
+
+        /* =====================================================================
+         * 11 JENIS SURAT BARU (GOOGLE DOCS KELOMPOK TAB 1 — TOTAL 24 JENIS)
+         * ===================================================================== */
+
+        'rekomendasi_beasiswa' => [
+            'nama' => 'Surat Rekomendasi Beasiswa',
+            'judul_surat' => 'SURAT REKOMENDASI BEASISWA',
+            'format_nomor' => '420 / ... / DS-SM / ' . date('Y'),
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, memberikan rekomendasi kepada warga tersebut di bawah ini untuk mengajukan program beasiswa pendidikan:',
+            'redaksi_penutup' => 'Demikian Surat Rekomendasi Beasiswa ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Rekomendasi Pemerintah Desa bagi pelajar atau mahasiswa yang mengajukan program beasiswa.',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'nama_beasiswa',
+                    'label' => 'Nama Program Beasiswa / Instansi',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: Beasiswa Kaltim Tuntas / KIP Kuliah',
+                ],
+                [
+                    'nama' => 'asal_sekolah_kampus',
+                    'label' => 'Asal Sekolah / Perguruan Tinggi',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: SMAN 1 Sepaku / Universitas ...',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '420 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, memberikan rekomendasi kepada warga tersebut di bawah ini untuk mengajukan program beasiswa pendidikan:',
+                'Demikian Surat Rekomendasi Beasiswa ini dibuat dengan sebenarnya agar dapat dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => [
+                ['kode' => 'ktp', 'label' => 'Foto / Scan KTP Pemohon', 'wajib' => true],
+                ['kode' => 'kk', 'label' => 'Foto / Scan Kartu Keluarga (KK)', 'wajib' => true],
+            ],
+            'syarat' => [
+                'Fotokopi / foto KTP pemohon',
+                'Fotokopi / foto Kartu Keluarga (KK)',
+            ],
+        ],
+
+        'pernyataan_tanggungan' => [
+            'nama' => 'Surat Pernyataan Tanggungan',
+            'judul_surat' => 'SURAT PERNYATAAN TANGGUNGAN',
+            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini menanggung biaya hidup/pendidikan anak yang tercantum berikut:',
+            'redaksi_penutup' => 'Demikian Surat Pernyataan Tanggungan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Pernyataan resmi tanggungan anak/keluarga untuk keperluan administrasi pendidikan, tunjangan, atau instansi.',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'nama_anak',
+                    'label' => 'Nama Anak / Tanggungan',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Tuliskan nama lengkap anak yang menjadi tanggungan',
+                ],
+                [
+                    'nama' => 'hubungan_keluarga',
+                    'label' => 'Hubungan Keluarga (Opsional)',
+                    'tipe' => 'text',
+                    'wajib' => false,
+                    'placeholder' => 'Contoh: Anak Kandung',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '470 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini menanggung biaya hidup/pendidikan anak yang tercantum berikut:',
+                'Demikian Surat Pernyataan Tanggungan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => $berkasUmum,
+            'syarat' => [
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+                'Fotokopi / foto KTP pemohon',
+            ],
+        ],
+
+        'pernyataan_status' => [
+            'nama' => 'Surat Pernyataan Status Perkawinan',
+            'judul_surat' => 'SURAT PERNYATAAN STATUS PERKAWINAN',
+            'format_nomor' => '474.2 / ... / DS-SM / ' . date('Y'),
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya mengenai status perkawinan yang bersangkutan (Belum Pernah Menikah, Janda, Duda, atau Sudah Menikah) sebagaimana tercantum berikut:',
+            'redaksi_penutup' => 'Demikian Surat Pernyataan Status Perkawinan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Pernyataan resmi status perkawinan yang dinyatakan (Belum Pernah Menikah, Janda, Duda, atau Sudah Menikah) untuk keperluan administrasi.',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'status_dinyatakan',
+                    'label' => 'Status Perkawinan yang Dinyatakan',
+                    'tipe' => 'select',
+                    'wajib' => true,
+                    'opsi' => ['Belum Pernah Menikah', 'Janda', 'Duda', 'Sudah Menikah'],
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '474.2 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya mengenai status perkawinan yang bersangkutan (Belum Pernah Menikah, Janda, Duda, atau Sudah Menikah) sebagaimana tercantum berikut:',
+                'Demikian Surat Pernyataan Status Perkawinan ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dapat dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => $berkasUmum,
+            'syarat' => [
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+                'Fotokopi / foto KTP pemohon',
+            ],
+        ],
+
+        'pernyataan_berpisah' => [
+            'nama' => 'Surat Pernyataan Berpisah',
+            'judul_surat' => 'SURAT PERNYATAAN BERPISAH',
+            'format_nomor' => '474.2 / ... / DS-SM / ' . date('Y'),
+            'ruang_materai' => true,
+            'catatan_form' => 'Keterangan: Surat ini adalah surat pernyataan berpisah tempat tinggal atau hidup terpisah, bukan akta cerai dan bukan putusan pengadilan.',
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah berpisah tempat tinggal atau hidup terpisah dengan pasangannya. Surat pernyataan ini bukan akta cerai dan bukan putusan pengadilan:',
+            'redaksi_penutup' => 'Demikian Surat Pernyataan Berpisah tempat tinggal atau hidup terpisah ini dibuat dengan sebenarnya (bukan akta cerai dan bukan putusan pengadilan) serta diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Surat pernyataan berpisah tempat tinggal atau hidup terpisah (bukan akta cerai dan bukan putusan pengadilan).',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'nama_pasangan',
+                    'label' => 'Nama Pasangan',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Nama lengkap pasangan sesuai KTP/KK',
+                ],
+                [
+                    'nama' => 'tanggal_berpisah',
+                    'label' => 'Tanggal Berpisah',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: 15 Mei 2024',
+                ],
+                [
+                    'nama' => 'keterangan_berpisah',
+                    'label' => 'Keterangan Tambahan (Opsional)',
+                    'tipe' => 'textarea',
+                    'wajib' => false,
+                    'placeholder' => 'Keterangan singkat tambahan bila diperlukan',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '474.2 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah berpisah tempat tinggal atau hidup terpisah dengan pasangannya. Surat pernyataan ini bukan akta cerai dan bukan putusan pengadilan:',
+                'Demikian Surat Pernyataan Berpisah tempat tinggal atau hidup terpisah ini dibuat dengan sebenarnya (bukan akta cerai dan bukan putusan pengadilan) serta diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => array_merge($berkasUmum, [
+                ['kode' => 'materai', 'label' => 'Foto Materai Rp10.000 (Opsional; materai dibawa saat penandatanganan/pengambilan bila diminta instansi tujuan)', 'wajib' => false],
+            ]),
+            'syarat' => [
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+                'Fotokopi / foto KTP pemohon',
+                'Materai Rp10.000 dibawa saat penandatanganan atau pengambilan bila diminta instansi tujuan',
+            ],
+        ],
+
+        'pernyataan_nikah_siri' => [
+            'nama' => 'Surat Pernyataan Nikah Siri',
+            'judul_surat' => 'SURAT PERNYATAAN NIKAH SIRI',
+            'format_nomor' => '474.2 / ... / DS-SM / ' . date('Y'),
+            'ruang_materai' => true,
+            'catatan_form' => 'Keterangan: Ini adalah surat pernyataan, bukan buku atau akta nikah, dan perkawinan belum tercatat di Dukcapil.',
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah melangsungkan pernikahan secara agama (nikah siri) dan perkawinan tersebut belum tercatat di Dukcapil. Dokumen ini adalah surat pernyataan, bukan buku atau akta nikah:',
+            'redaksi_penutup' => 'Demikian Surat Pernyataan Nikah Siri ini dibuat dengan sebenarnya (bukan buku atau akta nikah, dan perkawinan belum tercatat di Dukcapil) serta diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Surat pernyataan nikah secara agama (bukan buku atau akta nikah, dan perkawinan belum tercatat di Dukcapil).',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'nama_pasangan',
+                    'label' => 'Nama Pasangan',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Nama lengkap pasangan sesuai KTP/KK',
+                ],
+                [
+                    'nama' => 'tanggal_nikah_siri',
+                    'label' => 'Tanggal Pelaksanaan Nikah Siri',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: 10 Agustus 2023',
+                ],
+                [
+                    'nama' => 'tempat_nikah_siri',
+                    'label' => 'Tempat Pelaksanaan Nikah Siri',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: Desa Sukomulyo, Kecamatan Sepaku',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '474.2 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa warga tersebut di bawah ini telah melangsungkan pernikahan secara agama (nikah siri) dan perkawinan tersebut belum tercatat di Dukcapil. Dokumen ini adalah surat pernyataan, bukan buku atau akta nikah:',
+                'Demikian Surat Pernyataan Nikah Siri ini dibuat dengan sebenarnya (bukan buku atau akta nikah, dan perkawinan belum tercatat di Dukcapil) serta diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => array_merge($berkasUmum, [
+                ['kode' => 'materai', 'label' => 'Foto Materai Rp10.000 (Opsional; materai dibawa saat penandatanganan/pengambilan bila diminta instansi tujuan)', 'wajib' => false],
+            ]),
+            'syarat' => [
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+                'Fotokopi / foto KTP pemohon',
+                'Materai Rp10.000 dibawa saat penandatanganan atau pengambilan bila diminta instansi tujuan',
+            ],
+        ],
+
+        'pernyataan_tidak_memiliki_kk_ijazah' => [
+            'nama' => 'Surat Pernyataan Tidak Memiliki KK / Ijazah',
+            'judul_surat' => 'SURAT PERNYATAAN TIDAK MEMILIKI KK / IJAZAH',
+            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'ruang_materai' => true,
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya dokumen mana yang belum atau tidak dimiliki oleh pemohon (Kartu Keluarga (KK) atau Ijazah) sesuai keterangan berikut:',
+            'redaksi_penutup' => 'Demikian Surat Pernyataan Tidak Memiliki KK / Ijazah ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Pernyataan resmi yang menegaskan dokumen mana yang tidak dimiliki pemohon, yaitu Kartu Keluarga (KK) atau Ijazah.',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'dokumen_tidak_dimiliki',
+                    'label' => 'Dokumen yang Tidak Dimiliki (KK atau Ijazah)',
+                    'tipe' => 'select',
+                    'wajib' => true,
+                    'opsi' => ['Kartu Keluarga (KK)', 'Ijazah', 'Kartu Keluarga (KK) dan Ijazah'],
+                ],
+                [
+                    'nama' => 'alasan_tidak_memiliki',
+                    'label' => 'Alasan / Keterangan',
+                    'tipe' => 'textarea',
+                    'wajib' => true,
+                    'placeholder' => 'Jelaskan secara singkat alasan tidak memiliki dokumen tersebut',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '470 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya dokumen mana yang belum atau tidak dimiliki oleh pemohon (Kartu Keluarga (KK) atau Ijazah) sesuai keterangan berikut:',
+                'Demikian Surat Pernyataan Tidak Memiliki KK / Ijazah ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => array_merge($berkasUmum, [
+                ['kode' => 'materai', 'label' => 'Foto Materai Rp10.000 (Opsional; materai dibawa saat penandatanganan/pengambilan bila diminta instansi tujuan)', 'wajib' => false],
+            ]),
+            'syarat' => [
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+                'Fotokopi / foto KTP pemohon',
+                'Materai Rp10.000 dibawa saat penandatanganan atau pengambilan bila diminta instansi tujuan',
+            ],
+        ],
+
+        'pernyataan_tidak_memiliki_slip_gaji' => [
+            'nama' => 'Surat Pernyataan Tidak Memiliki Slip Gaji',
+            'judul_surat' => 'SURAT PERNYATAAN TIDAK MEMILIKI SLIP GAJI',
+            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'ruang_materai' => true,
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa orang tua dari pemohon bekerja pada sektor non-formal sehingga tidak memiliki slip gaji resmi, dengan keterangan sebagai berikut:',
+            'redaksi_penutup' => 'Demikian Surat Pernyataan Tidak Memiliki Slip Gaji ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Pernyataan bagi orang tua pekerja sektor non-formal yang tidak memiliki slip gaji resmi.',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'nama_orang_tua',
+                    'label' => 'Nama Orang Tua',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Nama lengkap ayah/ibu sesuai KTP/KK',
+                ],
+                [
+                    'nama' => 'pekerjaan_orang_tua',
+                    'label' => 'Pekerjaan Orang Tua',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: Petani / Buruh Harian / Pedagang',
+                ],
+                [
+                    'nama' => 'perkiraan_penghasilan_orang_tua',
+                    'label' => 'Perkiraan Penghasilan Orang Tua per Bulan',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: Rp 2.000.000',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '401 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini menyatakan dengan sebenarnya bahwa orang tua dari pemohon bekerja pada sektor non-formal sehingga tidak memiliki slip gaji resmi, dengan keterangan sebagai berikut:',
+                'Demikian Surat Pernyataan Tidak Memiliki Slip Gaji ini dibuat dengan sebenarnya dan diketahui oleh Pemerintah Desa Sukomulyo untuk dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => array_merge($berkasUmum, [
+                ['kode' => 'materai', 'label' => 'Foto Materai Rp10.000 (Opsional; materai dibawa saat penandatanganan/pengambilan bila diminta instansi tujuan)', 'wajib' => false],
+            ]),
+            'syarat' => [
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+                'Fotokopi / foto KTP pemohon',
+                'Materai Rp10.000 dibawa saat penandatanganan atau pengambilan bila diminta instansi tujuan',
+            ],
+        ],
+
+        'sktm_listrik_kuliah' => [
+            'nama' => 'Surat Keterangan Tidak Mampu (Listrik / Kuliah)',
+            'judul_surat' => 'SURAT KETERANGAN TIDAK MAMPU (LISTRIK / KULIAH)',
+            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'ruang_materai' => true,
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini tergolong keluarga kurang mampu untuk tujuan keringanan listrik atau keperluan kuliah:',
+            'redaksi_penutup' => 'Demikian Surat Keterangan Tidak Mampu (Listrik / Kuliah) ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.',
+            'deskripsi' => 'Untuk pengajuan keringanan listrik (PLN) atau keperluan kuliah (UKT/beasiswa); wajib memilih salah satu tujuan.',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'tujuan_penggunaan',
+                    'label' => 'Tujuan Penggunaan (Pilih Salah Satu)',
+                    'tipe' => 'select',
+                    'wajib' => true,
+                    'opsi' => [
+                        'Keringanan Listrik (PLN)',
+                        'Keperluan Kuliah / UKT / Beasiswa',
+                    ],
+                ],
+                [
+                    'nama' => 'keterangan_tujuan',
+                    'label' => 'Detail Tujuan (Opsional)',
+                    'tipe' => 'text',
+                    'wajib' => false,
+                    'placeholder' => 'Contoh: ID Pelanggan PLN / Nama Perguruan Tinggi',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '401 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini tergolong keluarga kurang mampu untuk tujuan keringanan listrik atau keperluan kuliah:',
+                'Demikian Surat Keterangan Tidak Mampu (Listrik / Kuliah) ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => array_merge($berkasUmum, [
+                ['kode' => 'materai', 'label' => 'Foto Materai Rp10.000 (Opsional; materai dibawa saat penandatanganan/pengambilan bila diminta instansi tujuan)', 'wajib' => false],
+            ]),
+            'syarat' => [
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+                'Fotokopi / foto KTP pemohon',
+                'Materai Rp10.000 dibawa saat penandatanganan atau pengambilan bila diminta instansi tujuan',
+            ],
+        ],
+
+        'rumah_tidak_layak' => [
+            'nama' => 'Surat Keterangan Rumah Tidak Layak Huni',
+            'judul_surat' => 'SURAT KETERANGAN RUMAH TIDAK LAYAK HUNI',
+            'format_nomor' => '401 / ... / DS-SM / ' . date('Y'),
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa tempat tinggal warga tersebut di bawah ini termasuk kategori Rumah Tidak Layak Huni (RTLH):',
+            'redaksi_penutup' => 'Demikian Surat Keterangan Rumah Tidak Layak Huni ini dibuat dengan sebenarnya untuk keperluan pengajuan bantuan perbaikan rumah sebagaimana mestinya.',
+            'deskripsi' => 'Untuk keperluan pengajuan program bantuan perbaikan Rumah Tidak Layak Huni (RTLH).',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'kondisi_rumah',
+                    'label' => 'Kondisi Rumah Saat Ini',
+                    'tipe' => 'textarea',
+                    'wajib' => true,
+                    'placeholder' => 'Jelaskan kondisi atap, dinding, lantai, atau kerusakan rumah',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '401 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa tempat tinggal warga tersebut di bawah ini termasuk kategori Rumah Tidak Layak Huni (RTLH):',
+                'Demikian Surat Keterangan Rumah Tidak Layak Huni ini dibuat dengan sebenarnya untuk keperluan pengajuan bantuan perbaikan rumah sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => $berkasUmum,
+            'syarat' => [
+                'Fotokopi / foto KTP pemohon',
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+            ],
+        ],
+
+        'perubahan_pekerjaan' => [
+            'nama' => 'Surat Keterangan Perubahan Pekerjaan',
+            'judul_surat' => 'SURAT KETERANGAN PERUBAHAN PEKERJAAN',
+            'format_nomor' => '470 / ... / DS-SM / ' . date('Y'),
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini mengalami perubahan data pekerjaan:',
+            'redaksi_penutup' => 'Demikian Surat Keterangan Perubahan Pekerjaan ini dibuat dengan sebenarnya untuk keperluan pembaruan data KTP/KK di Dinas Dukcapil sebagaimana mestinya.',
+            'deskripsi' => 'Pengantar pembaruan kolom pekerjaan pada KTP elektronik dan Kartu Keluarga.',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'pekerjaan_sebelumnya',
+                    'label' => 'Pekerjaan Sebelumnya (di KTP/KK)',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: Pelajar / Mahasiswa',
+                ],
+                [
+                    'nama' => 'pekerjaan_sekarang',
+                    'label' => 'Pekerjaan Sekarang',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => 'Contoh: Karyawan Swasta / Wiraswasta',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '470 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa warga tersebut di bawah ini mengalami perubahan data pekerjaan:',
+                'Demikian Surat Keterangan Perubahan Pekerjaan ini dibuat dengan sebenarnya untuk keperluan pembaruan data KTP/KK di Dinas Dukcapil sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => $berkasUmum,
+            'syarat' => [
+                'Fotokopi / foto KTP pemohon',
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
+            ],
+        ],
+
+        'hilang_kk' => [
+            'nama' => 'Surat Keterangan Hilang Kartu Keluarga (KK)',
+            'judul_surat' => 'SURAT KETERANGAN HILANG KARTU KELUARGA',
+            'format_nomor' => '471.1 / ... / DS-SM / ' . date('Y'),
+            'redaksi_pembuka' => 'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa Kartu Keluarga (KK) milik warga tersebut di bawah ini dilaporkan hilang:',
+            'redaksi_penutup' => 'Demikian Surat Keterangan Hilang Kartu Keluarga ini dibuat dengan sebenarnya untuk keperluan pengurusan penerbitan kembali Kartu Keluarga di Dinas Dukcapil sebagaimana mestinya.',
+            'deskripsi' => 'Khusus keterangan kehilangan Kartu Keluarga (KK) untuk pengurusan penerbitan ulang KK di Dukcapil (bukan barang umum).',
+            'fields' => array_merge($fieldsPemohonUmum(true), [
+                [
+                    'nama' => 'nomor_kk',
+                    'label' => 'Nomor Kartu Keluarga (KK)',
+                    'tipe' => 'text',
+                    'wajib' => true,
+                    'placeholder' => '16 digit Nomor KK',
+                ],
+                [
+                    'nama' => 'alasan_hilang_kk',
+                    'label' => 'Alasan / Kronologi Kehilangan KK',
+                    'tipe' => 'textarea',
+                    'wajib' => true,
+                    'placeholder' => 'Jelaskan secara singkat penyebab atau perkiraan waktu kehilangan KK',
+                ],
+            ]),
+            'cetak_fields' => $cetakFieldsStandar(
+                '471.1 / ... / DS-SM / ' . date('Y'),
+                'Yang bertanda tangan di bawah ini Kepala Desa Sukomulyo, Kecamatan Sepaku, Kabupaten Penajam Paser Utara, menerangkan dengan sebenarnya bahwa Kartu Keluarga (KK) milik warga tersebut di bawah ini dilaporkan hilang:',
+                'Demikian Surat Keterangan Hilang Kartu Keluarga ini dibuat dengan sebenarnya untuk keperluan pengurusan penerbitan kembali Kartu Keluarga di Dinas Dukcapil sebagaimana mestinya.'
+            ),
+            'syarat_berkas' => $berkasUmum,
+            'syarat' => [
+                'Fotokopi / foto KTP pemohon',
+                'Fotokopi / foto Kartu Keluarga (KK)',
+                'Surat Pengantar RT/RW',
             ],
         ],
     ],

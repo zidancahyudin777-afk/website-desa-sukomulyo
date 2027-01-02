@@ -54,13 +54,15 @@ class EsuratDelapanJenisBaruTest extends TestCase
         return $data;
     }
 
-    public function test_kematian_tidak_aktif_dan_total_13_jenis_surat_terdaftar(): void
+    public function test_kematian_tidak_aktif_dan_total_24_jenis_surat_terdaftar(): void
     {
         $jenis = config('surat.jenis', []);
 
-        $this->assertCount(13, $jenis);
+        $this->assertCount(24, $jenis);
         $this->assertArrayNotHasKey('kematian', $jenis);
         $this->assertArrayNotHasKey('surat_kematian', $jenis);
+        $this->assertArrayNotHasKey('pdam', $jenis);
+        $this->assertArrayNotHasKey('penghasilan_wali', $jenis);
 
         $this->post(route('esurat.store'), $this->basePayload('kematian'))
             ->assertSessionHasErrors(['jenis_surat']);
@@ -329,10 +331,10 @@ class EsuratDelapanJenisBaruTest extends TestCase
     {
         $home = $this->get(route('home'));
         $home->assertOk()
-            ->assertSee('13 jenis surat tersedia secara daring.')
+            ->assertSee('24 jenis surat tersedia secara daring.')
             ->assertSee('Lihat semua jenis surat dan persyaratan');
 
-        // Hanya 5 baris ringkas di beranda, bukan 13 baris penuh
+        // Hanya 5 baris ringkas di beranda, bukan 24 baris penuh
         $this->assertSame(5, substr_count($home->getContent(), 'class="home-syarat-row"'));
 
         // Daftar lengkap 13 jenis tetap tampil di halaman E-Surat
